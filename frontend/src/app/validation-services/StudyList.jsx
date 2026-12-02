@@ -5,6 +5,7 @@ import styles from "./validationServices.module.css";
 
 export default function StudyList({ studies }) {
   const [active, setActive] = useState("");
+  const [visibleCards, setVisibleCards] = useState(() => new Set());
 
   useEffect(() => {
     let highlightTimer;
@@ -41,5 +42,26 @@ export default function StudyList({ studies }) {
     };
   }, []);
 
-  return <div className={styles.list}>{studies.map(([slug, title, image, bullets]) => <article id={slug} key={slug} className={`${styles.card} ${active === slug ? styles.cardActive : ""}`}><img src={`/validation%20section/${encodeURIComponent(image)}`} alt={title} /><div className={styles.cardBody}><h3>{title}</h3><ul>{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></div></article>)}</div>;
+  useEffect(() => {
+    const cards = Array.from(document.querySelectorAll("[data-study-card]"));
+    if (!cards.length || !("IntersectionObserver" in window)) {
+      setVisibleCards(new Set(cards.map((card) => card.id)));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      setVisibleCards((current) => {
+        const next = new Set(current);
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) next.add(entry.target.id);
+        });
+        return next;
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, [studies]);
+
+  return <div className={styles.list}>{studies.map(([slug, title, image, bullets], index) => <article id={slug} data-study-card key={slug} style={{ "--reveal-delay": `${index * 70}ms` }} className={`${styles.card} ${visibleCards.has(slug) ? styles.cardVisible : ""} ${active === slug ? styles.cardActive : ""}`}><img src={`/validation%20section/${encodeURIComponent(image)}`} alt={title} /><div className={styles.cardBody}><h3>{title}</h3><ul>{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></div></article>)}</div>;
 }

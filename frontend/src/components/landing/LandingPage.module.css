@@ -3298,3 +3298,27 @@
     object-position: center;
   }
 }
+.footer .footerBottomBar .footerBottom { min-width: 0; }
+
+@media (max-width: 640px) {
+  .footer .footerBottomBar { padding-bottom: 58px; }
+  .footer .footerBottomBar .footerBottom {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+    padding: 14px 16px 12px;
+    text-align: center;
+  }
+  .footer .footerBottom .footerCopyright {
+    max-width: 260px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .footer .footerBottom .footerSocials {
+    justify-self: center;
+    margin: 0;
+    gap: 8px;
+  }
+  .footer .footerBottom .footerSocials a { width: 38px; height: 38px; }
+}

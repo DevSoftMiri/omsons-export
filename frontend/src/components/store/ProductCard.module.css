@@ -228,7 +228,7 @@
   margin-top: 8px;
   padding: 10px 0;
   border-radius: 9px;
-  background: linear-gradient(180deg, #7567e8 0%, #6257d8 100%);
+  background: linear-gradient(180deg, #0f79bd 0%, #0066b0 100%);
   color: #fff;
   text-align: center;
   text-decoration: none;
@@ -236,7 +236,8 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  transition: filter 0.15s ease;
+  box-shadow: 0 5px 12px rgba(0, 102, 176, 0.18);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
 }
 
 @media (max-width: 720px) {
@@ -251,7 +252,9 @@
 }
 
 .button:hover {
-  filter: brightness(0.97);
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 18px rgba(0, 102, 176, 0.28);
 }
 
 @keyframes shineSweep {

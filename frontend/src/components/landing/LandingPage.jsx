@@ -258,7 +258,7 @@ export default function LandingPage() {
                 ["Adsorption test", "Adsorption Test.png"],
                 ["Throughput study", "Throughput Study1.png"],
               ].map(([label, image], index) => (
-                <Reveal as={Link} href="/under-development" key={label} className={styles.validationItem} delay={(index % 3) + 1}>
+                <Reveal as={Link} href={`/validation-services#${label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`} key={label} className={styles.validationItem} delay={(index % 3) + 1}>
                   <img src={`/validation%20section/${encodeURIComponent(image).replace(/%2F/g, "/")}`} alt="" />
                   <span>{label}</span>
                   <span className={styles.validationArrow} aria-hidden="true">↗</span>
@@ -266,7 +266,7 @@ export default function LandingPage() {
               ))}
             </div>
             <Reveal delay={2}>
-              <Link href="/under-development" className={styles.validationButton}>Explore validation services <span aria-hidden="true">→</span></Link>
+              <Link href="/validation-services" className={styles.validationButton}>Explore validation services <span aria-hidden="true">→</span></Link>
             </Reveal>
           </Reveal>
           <Reveal className={styles.validationVisual} delay={2}>

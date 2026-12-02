@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { appRoutes } from "@/lib/routes";
@@ -42,6 +42,31 @@ export default function ProductCatalogClient({
   const [itemsPerPage, setItemsPerPage] = useState(initialLimit);
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
   const [showDifferencesOnly, setShowDifferencesOnly] = useState(false);
+  const sidebarRef = useRef(null);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [pathname]);
+
+  useEffect(() => {
+    const sidebar = sidebarRef.current;
+    if (!sidebar) return undefined;
+
+    const storageKey = "omsons:catalog-sidebar-scroll";
+    const savedScrollTop = window.sessionStorage.getItem(storageKey);
+    if (savedScrollTop) {
+      requestAnimationFrame(() => {
+        sidebar.scrollTop = Number(savedScrollTop) || 0;
+      });
+    }
+
+    const rememberScroll = () => {
+      window.sessionStorage.setItem(storageKey, String(sidebar.scrollTop));
+    };
+
+    sidebar.addEventListener("scroll", rememberScroll, { passive: true });
+    return () => sidebar.removeEventListener("scroll", rememberScroll);
+  }, [pathname]);
 
   const categoryOptions = useMemo(() => {
     const counts = products.reduce((map, product) => {
@@ -274,6 +299,7 @@ export default function ProductCatalogClient({
       <section className={styles.layout}>
         <div className={styles.sidebarColumn}>
           <aside
+            ref={sidebarRef}
             className={`${styles.sidebar} ${isFilterDrawerOpen ? styles.sidebarOpen : ""}`}
             aria-label="Product filters"
           >

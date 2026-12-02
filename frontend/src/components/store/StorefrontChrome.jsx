@@ -7,6 +7,7 @@ import HomeNavbar from "@/components/landing/HomeNavbar";
 import SearchAutocomplete from "./SearchAutocomplete";
 import { appRoutes } from "@/lib/routes";
 import styles from "./StorefrontChrome.module.css";
+import Footer from "@/components/landing/Footer";
 
 export default function StorefrontChrome({ children }) {
   const [isCompact, setIsCompact] = useState(false);
@@ -86,21 +87,7 @@ export default function StorefrontChrome({ children }) {
         <div className={styles.container}>{children}</div>
       </main>
 
-      <footer className={styles.footer} id="footer">
-        <div className={styles.footerInner}>
-          {footerColumns.slice(0, 4).map((column) => (
-            <div key={column.title} className={styles.footerColumn}>
-              <h3>{column.title}</h3>
-              {column.links.map((link) => (
-                <a key={link} href="#">
-                  {link}
-                </a>
-              ))}
-            </div>
-          ))}
-        </div>
-        <div className={styles.footerBottom}>© 2026 Omson. All rights reserved.</div>
-      </footer>
-    </div>
+      <Footer />    </div>
   );
 }
+

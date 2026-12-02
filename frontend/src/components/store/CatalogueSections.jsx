@@ -147,7 +147,7 @@ export default function CatalogueSections({ categories = [], singleSection = fal
                                       key={column}
                                       className="whitespace-nowrap border-r border-sky-500 px-4 py-3 text-left text-sm font-semibold last:border-r-0"
                                     >
-                                      {column}
+                                      {formatUnitHeader(column)}
                                     </th>
                                   ))}
                                 </tr>
@@ -191,6 +191,13 @@ function getCategoryColumns(category) {
   }
 
   return [...new Set((category.products || []).flatMap((product) => product.tableColumns || []))];
+}
+
+function formatUnitHeader(header) {
+  return String(header || "").replace(
+    /\s+(mL|ml|mm|cm|kg|Kg|mg|g|G|L|Hz|bar|psi|rpm|V|W|N|%|min|s|S|h|H|PC|Pcs|in)$/,
+    " ($1)"
+  );
 }
 
 function getProductDisplayImage(product) {

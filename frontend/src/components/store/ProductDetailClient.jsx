@@ -54,6 +54,27 @@ const DEFAULT_OPEN_SECTIONS = {
   downloads: false,
 };
 
+function displayTableHeader(header, product) {
+  const isVolumetricFlask = /volumetric\s+flask/i.test(`${product?.name || ""} ${product?.category?.name || ""}`);
+  if (!isVolumetricFlask) return formatUnitHeader(header);
+  if (/^height\s*mm$/i.test(header)) return "Dia x Height (mm)";
+  if (/^tolerance\s*mL$/i.test(header)) return "Tolerance (±ml)";
+  if (/^capacity(?:\s*mL)?$/i.test(header)) return "Capacity (ml)";
+  return formatUnitHeader(header);
+}
+
+function formatUnitHeader(header) {
+  const toleranceMatch = String(header || "").match(
+    /^tolerance\s+(mL|ml|mm|cm|kg|Kg|mg|g|G|L|Hz|bar|psi|rpm|V|W|N|%|min|s|S|h|H|PC|Pcs|in)$/
+  );
+  if (toleranceMatch) return `Tolerance (±${toleranceMatch[1]})`;
+
+  return String(header || "").replace(
+    /\s+(mL|ml|mm|cm|kg|Kg|mg|g|G|L|Hz|bar|psi|rpm|V|W|N|%|min|s|S|h|H|PC|Pcs|in)$/,
+    " ($1)"
+  );
+}
+
 export default function ProductDetailClient({ product, relatedProducts = [] }) {
   const tableColumns = product.tableColumns || product.category?.tableColumns || [];
   const visibleRows = (product.rows || []).filter((row) =>
@@ -341,7 +362,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                           <thead>
                             <tr>
                               {visibleColumns.map((header) => (
-                                <th key={header}>{header}</th>
+                                <th key={header}>{displayTableHeader(header, product)}</th>
                               ))}
                               <th>Enquiry</th>
                             </tr>

@@ -241,6 +241,40 @@ export default function LandingPage() {
         </div>
       </section>
 
+      <section className={styles.validationSection}>
+        <div className={styles.sectionInner}>
+          <Reveal className={styles.validationContent}>
+            <Reveal as="p" className={styles.sectionLabel}>Filter validation</Reveal>
+            <Reveal as="h2" className={styles.sectionTitle} delay={1}>Validation services</Reveal>
+            <Reveal as="p" className={styles.sectionSubtitle} delay={2}>
+              End-to-end validation for pharmaceutical and biopharma manufacturers, from study design to final report.
+            </Reveal>
+            <div className={styles.validationList}>
+              {[
+                ["Microbial retention studies", "Microbial Retention Studies.png"],
+                ["Product-wetted filter integrity", "Product Wetted Filter Integrity.png"],
+                ["Physicochemical compatibility", "Physicochemical Compatibility Test.png"],
+                ["Extractables study", "Extractable Study.png"],
+                ["Adsorption test", "Adsorption Test.png"],
+                ["Throughput study", "Throughput Study1.png"],
+              ].map(([label, image], index) => (
+                <Reveal as={Link} href="/under-development" key={label} className={styles.validationItem} delay={(index % 3) + 1}>
+                  <img src={`/validation%20section/${encodeURIComponent(image).replace(/%2F/g, "/")}`} alt="" />
+                  <span>{label}</span>
+                  <span className={styles.validationArrow} aria-hidden="true">↗</span>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal delay={2}>
+              <Link href="/under-development" className={styles.validationButton}>Explore validation services <span aria-hidden="true">→</span></Link>
+            </Reveal>
+          </Reveal>
+          <Reveal className={styles.validationVisual} delay={2}>
+            <img src="/validation%20section/validation%20image%20main.jpeg" alt="Validation services in a pharmaceutical manufacturing environment" />
+          </Reveal>
+        </div>
+      </section>
+
       <section className={styles.statsSection} data-counter-section>
         <div className={styles.sectionInner}>
           <Reveal as="p" className={styles.sectionLabel} style={{ textAlign: "center" }}>

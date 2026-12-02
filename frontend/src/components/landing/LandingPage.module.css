@@ -2178,10 +2178,10 @@
   box-sizing: border-box;
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
-  column-gap: 20px;
-  row-gap: 6px;
+  column-gap: 16px;
+  row-gap: 4px;
   min-height: 0;
-  padding: 10px 18px;
+  padding: 8px 14px;
   border: 1px solid #dbe5ef;
   border-right: 1px solid #dbe5ef;
   border-radius: 12px;
@@ -2200,8 +2200,8 @@
   background: transparent;
 }
 .whyIcon img { width: 48px; height: 48px; object-fit: contain; transition: filter 0.25s ease, transform 0.25s ease, drop-shadow 0.25s ease; }
-.whyCard h3 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 800; }
-.whyCard p { margin: 0; font-size: 14px; line-height: 1.35; }
+.whyCard h3 { margin: 0; font-size: 17px; line-height: 1.1; font-weight: 800; }
+.whyCard p { margin: 0; font-size: 14px; line-height: 1.25; }
 .whyBadge { position: absolute; top: 14px; right: 18px; padding: 3px 8px; border-radius: 10px; background: #2f70b9; color: #fff; font-size: 10px; font-weight: 800; }
 .whyStandards {
   grid-column: 1 / -1;

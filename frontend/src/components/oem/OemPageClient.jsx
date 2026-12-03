@@ -67,7 +67,7 @@ export default function OemPageClient() {
   }, []);
   useEffect(() => {
     let cancelled = false;
-    fetch("/omsons_catalogue_fixed.json")
+    fetch("/omsons_catalogue_verified.json")
       .then((response) => response.json())
       .then((catalogue) => {
         if (cancelled) return;

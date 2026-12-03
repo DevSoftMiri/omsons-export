@@ -3,6 +3,17 @@
 import { useEffect, useState } from "react";
 import styles from "./validationServices.module.css";
 
+const membraneChecks = [
+  ["ft-memmfg", "In-house membrane manufacturing", "Made and controlled in-house", "Advanced processes give consistent membrane quality and performance."],
+  ["ft-inspect", "Membrane inspection", "Visual quality control", "Membrane sheets are inspected for uniformity, surface defects and consistency."],
+  ["ft-memtest", "In-house membrane testing", "Precision at every step", "Testing confirms membrane integrity, pore-size consistency and performance."],
+  ["ft-memfilt", "Membrane filtration test", "Filtration performance", "Membranes are tested for efficient retention and consistent results."],
+  ["ft-syringe", "Syringe filter testing", "Performance testing", "Syringe filters undergo controlled testing for reliable filtration."],
+  ["ft-capsule", "Capsule filter testing", "Integrity and pressure testing", "Capsules are tested under controlled pressure for reliable operation."],
+  ["ft-cart", "Cartridge filter testing", "Quality you can measure", "Cartridges undergo integrity and performance checks before approval."],
+  ["ft-burst", "Burst pressure test", "Strength under pressure", "Filters are checked for pressure resistance and structural integrity."],
+];
+
 export default function StudyList({ studies }) {
   const [active, setActive] = useState("");
   const [visibleCards, setVisibleCards] = useState(() => new Set());
@@ -63,5 +74,5 @@ export default function StudyList({ studies }) {
     return () => observer.disconnect();
   }, [studies]);
 
-  return <div className={styles.list}>{studies.map(([slug, title, image, bullets], index) => <article id={slug} data-study-card key={slug} style={{ "--reveal-delay": `${index * 70}ms` }} className={`${styles.card} ${visibleCards.has(slug) ? styles.cardVisible : ""} ${active === slug ? styles.cardActive : ""}`}><img src={`/validation%20section/${encodeURIComponent(image)}`} alt={title} /><div className={styles.cardBody}><h3>{title}</h3><ul>{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></div></article>)}</div>;
+  return <><div className={styles.list}>{studies.map(([slug, title, image, bullets], index) => <article id={slug} data-study-card key={slug} style={{ "--reveal-delay": `${index * 70}ms` }} className={`${styles.card} ${visibleCards.has(slug) ? styles.cardVisible : ""} ${active === slug ? styles.cardActive : ""}`}><img src={`/validation%20section/${encodeURIComponent(image)}`} alt={title} /><div className={styles.cardBody}><h3>{title}</h3><ul>{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></div></article>)}</div><section className={styles.membraneSection}><div className={styles.membraneHeader}><div><p>Filtration quality and testing</p><h2>From membrane<br />to final filter</h2></div><p>In-house membrane manufacturing and testing at every stage, so the filters you validate perform the same in your process.</p></div><div className={styles.membraneGrid}>{membraneChecks.map(([image, title, subtitle, text]) => <article className={styles.membraneCard} key={title}><img src={`/omsons-validation-page-2/${image}.jpg`} alt={title} /><div><h3>{title}</h3><strong>{subtitle}</strong><p>{text}</p></div></article>)}</div></section></>;
 }

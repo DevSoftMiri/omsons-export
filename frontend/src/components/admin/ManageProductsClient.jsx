@@ -493,6 +493,34 @@ export default function ManageProductsClient() {
                 className={`${inputClassName} min-h-28`}
               />
             </Field>
+            <Field label="Parent Category">
+              <input value={form.parentCategory} onChange={(event) => setForm((current) => ({ ...current, parentCategory: event.target.value }))} className={inputClassName} />
+            </Field>
+            <Field label="Subcategory">
+              <input value={form.subcategory} onChange={(event) => setForm((current) => ({ ...current, subcategory: event.target.value }))} className={inputClassName} />
+            </Field>
+            <Field label="Catalogue Series">
+              <input value={form.catalogueSeries} onChange={(event) => setForm((current) => ({ ...current, catalogueSeries: event.target.value }))} className={inputClassName} />
+            </Field>
+            <Field label="Sterility Description">
+              <textarea value={form.sterilityDescription} onChange={(event) => setForm((current) => ({ ...current, sterilityDescription: event.target.value }))} rows={4} className={`${inputClassName} min-h-28`} placeholder="Use one labelled statement per line" />
+            </Field>
+          </div>
+        </section>
+
+        <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="flex items-start justify-between gap-4">
+            <div><p className="text-xs font-bold uppercase tracking-[0.28em] text-sky-700">Product Specification Cards</p><p className="mt-2 text-sm text-slate-500">These compact cards appear beneath the product feature points.</p></div>
+            <button type="button" onClick={() => setForm((current) => ({ ...current, specificationCards: [...current.specificationCards, { label: "", value: "" }] }))} className={secondaryButtonClassName}>Add Card</button>
+          </div>
+          <div className="mt-5 grid gap-3 md:grid-cols-2">
+            {form.specificationCards.map((card, index) => (
+              <div key={`spec-card-${index}`} className="grid gap-3 rounded-[22px] border border-slate-200 bg-slate-50 p-4 md:grid-cols-[1fr_1fr_auto]">
+                <input value={card.label} placeholder="Label" onChange={(event) => setForm((current) => ({ ...current, specificationCards: current.specificationCards.map((item, itemIndex) => itemIndex === index ? { ...item, label: event.target.value } : item) }))} className={inputClassName} />
+                <input value={card.value} placeholder="Value" onChange={(event) => setForm((current) => ({ ...current, specificationCards: current.specificationCards.map((item, itemIndex) => itemIndex === index ? { ...item, value: event.target.value } : item) }))} className={inputClassName} />
+                <button type="button" onClick={() => setForm((current) => ({ ...current, specificationCards: current.specificationCards.filter((_, itemIndex) => itemIndex !== index) }))} className="rounded-full border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">Remove</button>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -1469,6 +1497,18 @@ function createEmptyForm(columns = []) {
     slug: "",
     tableColumns: columns,
     description: "",
+    parentCategory: "",
+    subcategory: "",
+    catalogueSeries: "",
+    catalogueNumbers: [""],
+    variantCount: 0,
+    capacity: "",
+    material: "",
+    standards: "",
+    qr: "",
+    otherSpecificationBadges: [""],
+    specificationCards: [{ label: "", value: "" }],
+    sterilityDescription: "",
     imageUrl: "",
     imagePublicId: "",
     galleryImages: [],
@@ -1516,6 +1556,18 @@ function createFormFromProduct(product) {
       ? product.tableColumns
       : product.category?.tableColumns || [],
     description: product.description || "",
+    parentCategory: product.parentCategory || "",
+    subcategory: product.subcategory || "",
+    catalogueSeries: product.catalogueSeries || "",
+    catalogueNumbers: product.catalogueNumbers?.length ? product.catalogueNumbers : [""],
+    variantCount: product.variantCount || 0,
+    capacity: product.capacity || "",
+    material: product.material || "",
+    standards: product.standards || "",
+    qr: product.qr || "",
+    otherSpecificationBadges: product.otherSpecificationBadges?.length ? product.otherSpecificationBadges : [""],
+    specificationCards: product.specificationCards?.length ? product.specificationCards : [{ label: "", value: "" }],
+    sterilityDescription: product.sterilityDescription || "",
     imageUrl: product.imageUrl || "",
     imagePublicId: product.imagePublicId || "",
     galleryImages: product.galleryImages?.length ? product.galleryImages : [],

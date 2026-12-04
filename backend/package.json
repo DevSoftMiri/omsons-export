@@ -8,6 +8,7 @@
     "start": "node src/server.js",
     "seed:admin": "node src/scripts/seedAdmin.js",
     "seed:catalogue": "node src/scripts/seedCatalogue.js",
+    "import:final-catalogue": "node src/scripts/importFinalCatalogue.js",
     "normalize:taxonomy": "node src/scripts/normalizeExcelTaxonomy.js",
     "migrate:database": "node src/scripts/migrateDatabase.js"
   },

@@ -56,15 +56,40 @@ const DEFAULT_OPEN_SECTIONS = {
 
 function displayTableHeader(header, product) {
   const isVolumetricFlask = /volumetric\s+flask/i.test(`${product?.name || ""} ${product?.category?.name || ""}`);
-  if (!isVolumetricFlask) return formatUnitHeader(header);
+  const normalizedHeader = formatUnitHeader(header);
+  if (!isVolumetricFlask) return normalizedHeader;
+  if (/^height\s*\(?mm\)?$/i.test(normalizedHeader)) return "Dia x Height (mm)";
+  if (/^tolerance\s*\(?±?\s*mL\)?$/i.test(normalizedHeader)) return "Tolerance (±mL)";
+  if (/^capacity\s*\(?mL\)?$/i.test(normalizedHeader)) return "Capacity (mL)";
   if (/^height\s*mm$/i.test(header)) return "Dia x Height (mm)";
   if (/^tolerance\s*mL$/i.test(header)) return "Tolerance (±ml)";
   if (/^capacity(?:\s*mL)?$/i.test(header)) return "Capacity (ml)";
   return formatUnitHeader(header);
 }
 
+function deriveCapacity(rows) {
+  const values = rows
+    .map((row) => row.values?.Capacity || row.values?.["Capacity mL"] || row.values?.["Capacity (mL)"])
+    .filter(Boolean)
+    .map((value) => String(value).trim());
+  if (!values.length) return "";
+  const numeric = values.map(Number).filter(Number.isFinite);
+  if (numeric.length === values.length) return `${Math.min(...numeric)}–${Math.max(...numeric)} mL`;
+  return `${values[0]}${values.length > 1 ? `–${values[values.length - 1]}` : ""}`;
+}
+
 function formatUnitHeader(header) {
-  const toleranceMatch = String(header || "").match(
+  const raw = String(header || "")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/Â±/g, "±")
+    .replace(/\s+/g, " ")
+    .trim();
+  const units = "mL|mm|cm|kg|mg|g|L|Hz|bar|psi|rpm|V|W|N|%|min|s|h|PC|Pcs|in";
+  const toleranceMatch = raw.match(new RegExp(`^tolerance\\s*(?:\\(\\s*)?(?:±\\s*)?(${units})(?:\\s*\\))?$`, "i"));
+  if (toleranceMatch) return `Tolerance (±${toleranceMatch[1]})`;
+  return raw.replace(new RegExp(`\\s*\\(?\\s*(${units})\\s*\\)?$`, "i"), " ($1)");
+
+  const legacyToleranceMatch = String(header || "").match(
     /^tolerance\s+(mL|ml|mm|cm|kg|Kg|mg|g|G|L|Hz|bar|psi|rpm|V|W|N|%|min|s|S|h|H|PC|Pcs|in)$/
   );
   if (toleranceMatch) return `Tolerance (±${toleranceMatch[1]})`;
@@ -114,6 +139,20 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [openSections, setOpenSections] = useState(DEFAULT_OPEN_SECTIONS);
   const sections = useMemo(() => SECTION_DEFINITIONS, []);
+  const catalogueNumbers = product.catalogueNumbers?.length
+    ? product.catalogueNumbers
+    : visibleRows.map((row) => row.values?.["Cat. No."]).filter(Boolean);
+  const capacityValue = product.capacity || deriveCapacity(visibleRows);
+  const variantCount = product.variantCount || catalogueNumbers.length || visibleRows.length;
+  const specificationCards = product.specificationCards?.length
+    ? product.specificationCards
+    : [
+        capacityValue ? { label: "Capacity", value: capacityValue } : null,
+        variantCount ? { label: "Sizes", value: variantCount } : null,
+        product.material ? { label: "Material", value: product.material } : null,
+        product.standards ? { label: "Standard", value: product.standards } : null,
+        product.qr ? { label: "Verified", value: product.qr } : null,
+      ].filter(Boolean);
 
   function toggleSection(sectionId) {
     setOpenSections((current) => ({
@@ -131,7 +170,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
     if (typeof document !== "undefined") {
       document.getElementById(sectionId)?.scrollIntoView({
         behavior: "smooth",
-        block: "start",
+        block: "center",
       });
     }
   }
@@ -182,15 +221,20 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
             ) : null}
           </div>
 
-          <div className={styles.centerColumn}>
+          <div className={`${styles.centerColumn} ${styles.referenceProductCard}`}>
             <div className={styles.taxonomy}>
-              {product.category?.name ? <span>{product.category.name}</span> : null}
-              {(product.technicalTags || []).map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
+              {product.subcategory || product.category?.name ? <span>{product.subcategory || product.category.name}</span> : null}
+              {product.catalogueSeries ? <span>{product.catalogueSeries}</span> : null}
             </div>
 
             <h1 className={styles.title}>{product.name}</h1>
+
+            {(product.catalogueSeries || product.parentCategory || product.subcategory) ? (
+              <p className={styles.catalogueLine}>
+                {product.subcategory || product.parentCategory}
+                {product.catalogueSeries ? ` · ${product.catalogueSeries}` : ""}
+              </p>
+            ) : null}
 
             {heroSummarySection?.title ? (
               <p className={styles.heroSubheading}>{heroSummarySection.title}</p>
@@ -212,6 +256,23 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               <p className={styles.intro}>{product.description}</p>
             ) : null}
 
+            {product.sterilityDescription ? (
+              <div className={styles.sterilityDescription}>
+                {product.sterilityDescription.split(/\n+/).map((item) => {
+                  const [label, ...copy] = item.split(":");
+                  return <p key={item}><strong>{label}:</strong>{copy.join(":")}</p>;
+                })}
+              </div>
+            ) : null}
+
+            {product.bulletPoints?.length ? (
+              <ol className={styles.featurePoints}>
+                {product.bulletPoints.slice(0, 5).map((point, index) => (
+                  <li key={`${point}-${index}`}><span>{String(index + 1).padStart(2, "0")}</span><div>{point}</div></li>
+                ))}
+              </ol>
+            ) : null}
+
             {product.icons?.length ? (
               <div className={styles.iconRail}>
                 {product.icons.map((icon, index) => (
@@ -228,24 +289,15 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
             ) : null}
 
             <div className={styles.detailStack}>
-              {leadPointSections.map((section) => (
-                <section key={`${section.title}-${section.sortOrder}`} className={styles.detailSection}>
-                  <h2 className={styles.sectionHeading}>{section.title}</h2>
-                  {section.contentType === "points" ? (
-                    <ul className={styles.pointList}>
-                      {section.points.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className={styles.sectionParagraph}>{section.paragraph}</p>
-                  )}
-                </section>
-              ))}
+              {specificationCards.length ? (
+                <div className={styles.productBadges}>
+                  {specificationCards.map((card, index) => <span key={`${card.label}-${index}`}><strong>{card.value}</strong><small>{card.label}</small></span>)}
+                </div>
+              ) : null}
             </div>
           </div>
 
-          <aside className={styles.assistanceBox}>
+          <aside className={`${styles.assistanceBox} ${styles.hiddenAssistanceBox}`}>
             <p className={styles.assistanceEyebrow}>Need Assistance?</p>
             <h2 className={styles.assistanceTitle}>Support for {product.name}</h2>
             <p className={styles.assistanceCopy}>

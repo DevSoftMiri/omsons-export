@@ -4,6 +4,7 @@ import { getOptimizedImageUrl, getResponsiveImageSources } from "@/lib/image-url
 import styles from "./ProductCard.module.css";
 
 export default function ProductCard({ product, priority = false }) {
+  const productName = getProductDisplayName(product);
   const image = getProductCardImage(product);
   const rowCount = product.rowCount ?? product.rows?.length ?? 0;
   const categoryLabel = product.category?.name || "Catalogue product";
@@ -21,7 +22,7 @@ export default function ProductCard({ product, priority = false }) {
             src={getOptimizedImageUrl(image, 480)}
             srcSet={getResponsiveImageSources(image)}
             sizes="(max-width: 720px) 92vw, (max-width: 1100px) 42vw, 300px"
-            alt={product.name}
+            alt={productName}
             className={styles.image}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
@@ -38,7 +39,7 @@ export default function ProductCard({ product, priority = false }) {
           <span className={styles.badge}>{categoryLabel}</span>
           {rowCount ? <span className={`${styles.badge} ${styles.status}`}>{rowCount} rows</span> : null}
         </div>
-        <h3 className={styles.title}>{product.name}</h3>
+        <h3 className={styles.title}>{productName}</h3>
         <div className={styles.meta}>
           <span>{`Cat. No. ${catNo}`}</span>
           <span>{rowCount} variant{rowCount !== 1 ? "s" : ""}</span>
@@ -58,4 +59,10 @@ function getProductCardImage(product) {
   const preferredImage = galleryImages[0] || "";
 
   return product.imageUrl || preferredImage || "/omsons-germany-logo.png";
+}
+
+function getProductDisplayName(product) {
+  return String(product?.name || "").trim().toLowerCase() === "thimbles" || product?.slug === "thimbles"
+    ? "Glass Microfibre Thimbles"
+    : product?.name;
 }

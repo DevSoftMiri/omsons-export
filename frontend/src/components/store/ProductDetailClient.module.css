@@ -19,10 +19,12 @@
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.98fr) minmax(18rem, 0.78fr);
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   gap: 1.35rem;
   align-items: start;
 }
+
+.hiddenAssistanceBox { display: none !important; }
 
 .leftColumn,
 .assistanceBox,
@@ -53,6 +55,29 @@
   background: #ffffff;
   box-shadow: 0 10px 28px rgba(18, 45, 92, 0.06);
 }
+
+.referenceProductCard { align-self: start; min-width: 0; max-height: calc(100vh - 7rem); overflow-y: auto; padding: clamp(1rem, 2vw, 1.45rem) clamp(1rem, 2vw, 1.4rem) 1.1rem; border-radius: 1.6rem; background: #fff; scrollbar-width: thin; scrollbar-color: #b8cce8 transparent; }
+.referenceProductCard .taxonomy { gap: 0; }
+.referenceProductCard .taxonomy span { padding: 0.65rem 1rem; border-radius: 999px; background: #edf4ff; font-size: 0.78rem; letter-spacing: 0.04em; }
+.referenceProductCard .title { margin-top: 0.8rem; font-size: clamp(1.85rem, 2.65vw, 2.65rem); line-height: 1.04; letter-spacing: -0.045em; }
+.referenceProductCard .catalogueLine { margin-top: 0.65rem; }
+.referenceProductCard .intro { font-size: 0.9rem; line-height: 1.5; }
+.referenceProductCard .featurePoints { margin-top: 1.25rem; gap: 0; padding: 0; border-top: 1px solid #dbe4f0; border-bottom: 0; }
+.referenceProductCard .featurePoints li { min-height: 2.45rem; padding: 0.5rem 0; border-bottom: 1px solid #e6edf6; font-size: 0.82rem; }
+.referenceProductCard .featurePoints li span { padding-top: 0.1rem; }
+.referenceProductCard .productBadges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 0.7rem; }
+.referenceProductCard .productBadges span { flex: 0 1 8.5rem; min-width: 4.25rem; min-height: 2.55rem; padding: 0.55rem 0.65rem; background: #edf6fb; color: #0f3f96; transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+.referenceProductCard .productBadges span:hover { background: linear-gradient(135deg, #123f96 0%, #0872ba 55%, #19a7d8 100%); color: #fff; transform: translateY(-2px); box-shadow: 0 7px 16px rgba(8, 70, 160, 0.25); }
+.referenceProductCard .productBadges span:hover small { color: #dceeff; }
+@media (max-width: 768px) { .referenceProductCard .productBadges { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (min-width: 1181px) {
+  .leftColumn { min-width: 0; }
+  .galleryShell { padding-bottom: 0.55rem; }
+}
+.sterilityDescription { display: grid; gap: 0.28rem; margin-top: 0.8rem; padding: 0.65rem 0; border-top: 1px solid #dbe4f0; border-bottom: 1px solid #dbe4f0; }
+.sterilityDescription p { margin: 0; color: #405678; font-size: 0.72rem; line-height: 1.25; }
+.sterilityDescription strong { color: #163f82; }
 
 .galleryShell {
   padding-bottom: 0.95rem;
@@ -129,6 +154,16 @@
   letter-spacing: -0.02em;
   font-weight: 800;
 }
+
+.catalogueLine { margin: 0.45rem 0 0; color: #0f3f96; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.featurePoints { display: grid; gap: 0.55rem; margin: 1rem 0 0; padding: 0.8rem 0; border-top: 1px solid #dbe4f0; border-bottom: 1px solid #dbe4f0; list-style: none; }
+.featurePoints li { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: 0.65rem; align-items: start; color: #253b5d; font-size: 0.82rem; line-height: 1.38; }
+.featurePoints li span { color: #0f3f96; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; }
+.productBadges { display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; margin-top: 0.9rem; }
+.productBadges span { display: grid; flex: 1 1 7.5rem; gap: 0.18rem; min-width: 0; padding: 0.5rem 0.6rem; border-radius: 0.6rem; background: #edf4ff; color: #0f3f96; overflow-wrap: anywhere; }
+.productBadges strong { min-width: 0; font-size: 0.72rem; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; }
+.productBadges small { min-width: 0; color: #557092; font-size: 0.6rem; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
 
 .heroSubheading {
   margin: 0.55rem 0 0;
@@ -633,6 +668,17 @@
   min-height: 2rem;
   padding: 0.45rem 0.85rem;
   font-size: 0.78rem;
+  border: 1px solid #0b4aa2;
+  background: linear-gradient(135deg, #123f96 0%, #0872ba 55%, #19a7d8 100%);
+  box-shadow: 0 5px 12px rgba(8, 70, 160, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.tableButton:hover {
+  background: linear-gradient(135deg, #0b327c 0%, #075f9f 55%, #078fc5 100%);
+  box-shadow: 0 8px 18px rgba(8, 70, 160, 0.32);
+  filter: saturate(1.12);
+  transform: translateY(-2px);
 }
 
 .resourceGrid {

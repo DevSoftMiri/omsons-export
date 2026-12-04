@@ -1,6 +1,32 @@
 {
   "products": [
     {
+      "name": "Glassware Dryer 20 Position, Thermo-Dry Fusion Series",
+      "slug": "glassware-dryer-20-position-thermo-dry-fusion-series",
+      "catalogueIds": ["TDF-20"],
+      "categoryName": "Lab Instruments",
+      "categorySlug": "lab-instruments",
+      "description": "Glassware Dryer 20 Position",
+      "points": [],
+      "imagePath": "",
+      "variants": [
+        {
+          "name": "Glassware Dryer 20 Position, Thermo-Dry Fusion Series",
+          "slug": "glassware-dryer-20-position-thermo-dry-fusion-series",
+          "catalogueId": "TDF-20",
+          "specs": {
+            "description": "Glassware Dryer 20 Position",
+            "hobs": "20",
+            "temperatureRange": "Ambient to 80°C",
+            "timerRange": "100 minutes",
+            "powerRatingW": "600",
+            "voltage": "230V"
+          },
+          "packUnit": "1"
+        }
+      ]
+    },
+    {
       "name": "Nylon Syringe Filters, Non-Sterile",
       "slug": "nylon-syringe-filters-non-sterile",
       "catalogueIds": [
@@ -83228,30 +83254,37 @@
           "slug": "kit-with-mercury-free-thermometer",
           "catalogueId": "5404.100.01",
           "specs": {
-            "description": "Hydrometer M-50 SP (0.700 to 0.750 g/mL),"
+            "description": "Hydrometer M-50 SP (0.700 to 0.750 g/mL), Hydrometer M-50 SP (0.750 to 0.800 g/mL), Hydrometer M-50 SP (0.800 to 0.850 g/mL), Thermometer (Range -10°C to 50°C, Least count 0.25), OMSONS Filter Paper No. 2 (90mm), Water Paste (100gms), Oil Paste (Dip Paste) (100gms), Borosilicate Glass Jar (500mL), First Aid Box"
           },
           "packUnit": "1"
         }
       ]
     },
     {
-      "name": "Kit with Mercury Thermometer",
-      "slug": "kit-with-mercury-thermometer",
+      "name": "Density Petroleum Kits, M-50 with First Aid Box, with Certificate",
+      "slug": "density-petroleum-kits-m-50-first-aid-box-with-certificate",
       "catalogueIds": [
         "5404.101.01"
       ],
-      "categoryName": "Thermometer",
-      "categorySlug": "thermometer",
-      "description": "",
-      "points": [],
+      "categoryName": "Hydrometers",
+      "categorySlug": "hydrometers",
+      "subcategoryName": "Petroleum Measurement",
+      "description": "Density Petroleum Kit M-50 with First Aid Box, Mercury Thermometer and calibration certificate.",
+      "points": [
+        "With Certificate.",
+        "Validity from 1 to 5 Years.",
+        "Calibration Certificate for Density Hydrometers & Thermometers.",
+        "Traceable from N.P.L. Certificate.",
+        "All goods packed in a convenient Leather case pack."
+      ],
       "imagePath": "./assets/export catalogue images/5404.101.jpg",
       "variants": [
         {
-          "name": "Kit with Mercury Thermometer",
-          "slug": "kit-with-mercury-thermometer",
+          "name": "Density Petroleum Kits, M-50 with First Aid Box, with Certificate",
+          "slug": "density-petroleum-kits-m-50-first-aid-box-with-certificate",
           "catalogueId": "5404.101.01",
           "specs": {
-            "description": "Hydrometer M-50 SP (0.700 to 0.750 g/mL),"
+            "description": "Hydrometer M-50 SP (0.700 to 0.750 g/mL), Hydrometer M-50 SP (0.750 to 0.800 g/mL), Hydrometer M-50 SP (0.800 to 0.850 g/mL), Thermometer (Range -10°C to 50°C, Least count 0.25), OMSONS Filter Paper No. 2 (90mm), Water Paste (100gms), Oil Paste (Dip Paste) (100gms), Borosilicate Glass Jar (500mL), First Aid Box"
           },
           "packUnit": "1"
         }

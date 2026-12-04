@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import styles from "./ProductGallery.module.css";
 
 export default function ProductGallery({ product }) {
@@ -9,10 +9,16 @@ export default function ProductGallery({ product }) {
       ? product.galleryImages.filter((image) => String(image || "").trim())
       : [];
     const combined = [product.imageUrl, ...galleryImages].filter((image) => String(image || "").trim());
-    return [...new Set(combined)];
+    return [...new Set(combined)].length
+      ? [...new Set(combined)]
+      : ["/omsons-germany-logo.png"];
   }, [product.galleryImages, product.imageUrl]);
 
   const [activeImage, setActiveImage] = useState(images[0] || "/omsons-germany-logo.png");
+
+  useEffect(() => {
+    setActiveImage(images[0] || "/omsons-germany-logo.png");
+  }, [images]);
 
   return (
     <section className={styles.wrap}>
@@ -20,7 +26,7 @@ export default function ProductGallery({ product }) {
         <img src={activeImage} alt={product.name} className={styles.mainImage} />
       </div>
 
-      {images.length > 1 ? (
+      {images.length ? (
         <div className={styles.thumbnailRow}>
           {images.map((imageUrl) => (
             <button

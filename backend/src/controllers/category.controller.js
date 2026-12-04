@@ -31,7 +31,7 @@ const getCatalogueCategories = asyncHandler(async (req, res) => {
   const categoryIds = categories.map((category) => category._id);
   const productsQuery = Product.find({ categoryId: { $in: categoryIds }, isActive: true });
   if (summaryOnly) {
-    productsQuery.select("name slug imageUrl galleryImages categoryId description bulletPoints technicalTags tableColumns isActive sortOrder");
+    productsQuery.select("name slug imageUrl galleryImages categoryId parentCategory subcategory catalogueSeries capacity material standards sterility description bulletPoints technicalTags tableColumns isActive sortOrder");
   }
   const products = await productsQuery
     .sort({ sortOrder: 1, createdAt: 1 })

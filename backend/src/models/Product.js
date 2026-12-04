@@ -45,6 +45,14 @@ const productDownloadSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const productSpecificationCardSchema = new mongoose.Schema(
+  {
+    label: { type: String, required: true, trim: true },
+    value: { type: String, required: true, trim: true },
+  },
+  { _id: false }
+);
+
 const productSchema = new mongoose.Schema(
   {
     categoryId: {
@@ -55,6 +63,18 @@ const productSchema = new mongoose.Schema(
     },
     name: { type: String, required: true, trim: true },
     slug: { type: String, required: true, unique: true, trim: true },
+    parentCategory: { type: String, default: "", trim: true },
+    subcategory: { type: String, default: "", trim: true },
+    catalogueSeries: { type: String, default: "", trim: true },
+    catalogueNumbers: [{ type: String, trim: true }],
+    variantCount: { type: Number, default: 0 },
+    capacity: { type: String, default: "", trim: true },
+    material: { type: String, default: "", trim: true },
+    standards: { type: String, default: "", trim: true },
+    qr: { type: String, default: "", trim: true },
+    otherSpecificationBadges: [{ type: String, trim: true }],
+    specificationCards: [productSpecificationCardSchema],
+    sterilityDescription: { type: String, default: "", trim: true },
     tableColumns: [{ type: String, required: true, trim: true }],
     description: { type: String, default: "", trim: true },
     bulletPoints: [{ type: String, trim: true }],

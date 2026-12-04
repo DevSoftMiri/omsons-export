@@ -7,7 +7,10 @@ const slugify = require("../utils/slugify");
 const cloudinary = require("../config/cloudinary");
 
 const getAllProducts = asyncHandler(async (_req, res) => {
-  const products = await fetchProducts({});
+  // The storefront must only expose active catalogue entries. Keeping inactive
+  // records in this response makes the public product count and filters include
+  // old/imported products that are not meant to be shown.
+  const products = await fetchProducts({ isActive: true });
   res.json({ success: true, products });
 });
 
@@ -441,6 +444,18 @@ async function normalizeProductPayload(payload = {}, currentProductId = null) {
       slug,
       tableColumns,
       description: String(payload.description || "").trim(),
+      parentCategory: String(payload.parentCategory || "").trim(),
+      subcategory: String(payload.subcategory || "").trim(),
+      catalogueSeries: String(payload.catalogueSeries || "").trim(),
+      catalogueNumbers: normalizeStringArray(payload.catalogueNumbers),
+      variantCount: Number(payload.variantCount || 0),
+      capacity: String(payload.capacity || "").trim(),
+      material: String(payload.material || "").trim(),
+      standards: String(payload.standards || "").trim(),
+      qr: String(payload.qr || "").trim(),
+      otherSpecificationBadges: normalizeStringArray(payload.otherSpecificationBadges),
+      specificationCards: normalizeSpecificationCards(payload.specificationCards),
+      sterilityDescription: String(payload.sterilityDescription || "").trim(),
       bulletPoints: normalizeStringArray(payload.bulletPoints),
       imageUrl: String(payload.imageUrl || "").trim(),
       imagePublicId: String(payload.imagePublicId || "").trim(),
@@ -481,6 +496,18 @@ function serializeProduct(product, rows = [], category = null) {
     _id: product._id,
     name: product.name,
     slug: product.slug,
+    parentCategory: product.parentCategory || "",
+    subcategory: product.subcategory || product.category?.name || "",
+    catalogueSeries: product.catalogueSeries || "",
+    catalogueNumbers: product.catalogueNumbers || [],
+    variantCount: product.variantCount || 0,
+    capacity: product.capacity || "",
+    material: product.material || "",
+    standards: product.standards || "",
+    qr: product.qr || "",
+    otherSpecificationBadges: product.otherSpecificationBadges || [],
+    specificationCards: product.specificationCards || [],
+    sterilityDescription: product.sterilityDescription || "",
     tableColumns: product.tableColumns || categoryRecord?.tableColumns || [],
     description: product.description || "",
     bulletPoints: product.bulletPoints || [],
@@ -601,6 +628,13 @@ function normalizeDownloads(downloads) {
       return { name, url };
     })
     .filter(Boolean);
+}
+
+function normalizeSpecificationCards(cards) {
+  if (!Array.isArray(cards)) return [];
+  return cards
+    .map((card) => ({ label: String(card?.label || "").trim(), value: String(card?.value || "").trim() }))
+    .filter((card) => card.label && card.value);
 }
 
 function serializeDownloads(downloads) {

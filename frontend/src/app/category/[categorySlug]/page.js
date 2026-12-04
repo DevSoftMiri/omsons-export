@@ -1,13 +1,14 @@
 import { Suspense } from "react";
 import StorefrontChrome from "@/components/store/StorefrontChrome";
 import ProductCatalogClient from "@/components/store/ProductCatalogClient";
-import { fetchCategories, fetchCategory } from "@/lib/storefront";
+import { fetchCategories, fetchCategory, fetchNavbar } from "@/lib/storefront";
 
 export default async function CategoryPage({ params }) {
   const { categorySlug } = await params;
-  const [selectedCategory, categories] = await Promise.all([
+  const [selectedCategory, categories, navbars] = await Promise.all([
     fetchCategory(categorySlug),
     fetchCategories(),
+    fetchNavbar(),
   ]);
 
   if (!selectedCategory) {
@@ -22,6 +23,7 @@ export default async function CategoryPage({ params }) {
         <ProductCatalogClient
           products={products}
           categories={categories}
+          navbars={navbars}
           title={selectedCategory.name}
           description={
             selectedCategory.description ||

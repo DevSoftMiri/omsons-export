@@ -181,6 +181,7 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
     }
 
     setOpenDesktopMenu(slug);
+    window.dispatchEvent(new CustomEvent("omsons:header-category-open", { detail: { slug } }));
   }
 
   function scheduleCloseMenu() {

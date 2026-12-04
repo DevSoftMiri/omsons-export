@@ -7,14 +7,46 @@ import { appRoutes } from "@/lib/routes";
 import ProductCard from "./ProductCard";
 import { getOptimizedImageUrl } from "@/lib/image-url";
 import styles from "./ProductCatalogClient.module.css";
+import { getCategoryDescription } from "@/lib/categoryDescriptions";
+import { getNavbarPreviewData, omsonsNavbarPreset } from "@/lib/navbarPreset";
 
 const PAGE_SIZE_OPTIONS = [16, 24, 32, 48, 64];
 const MAX_COMPARISON_PRODUCTS = 4;
 const COMPARISON_CATEGORY_SLUG = "filters-membrane";
+const MAIN_CATEGORIES = ["Lab Glassware", "Lab Instruments", "Filters & Membrane", "Hydrometers", "Metalware", "Plasticware", "Rubberware", "Thermometers"];
+const MAIN_CATEGORY_HINTS = {
+  "lab-glassware": ["beakers", "bottles", "burettes", "columns", "condensers", "cylinders", "desiccator", "dishes", "distillation", "boiling-flasks", "volumetric-flasks", "funnels", "pipettes", "accessories", "viscometers", "adapters"],
+  "lab-instruments": ["kjeldahl-digestion-units", "hotplates", "hotplate-with-magnetic-stirrer", "heating-mantles", "heating-mantles-with-stirrer", "vortex-mixer", "glassware-dryer"],
+  "filters-membrane": ["syringe-filters", "double-layered-syringe-filters", "capsule-filter", "membrane-disc-filter", "filter-funnel-manifolds", "micro-filter-funnel", "cartridge-filters", "canisters", "thimbles"],
+  hydrometers: ["petroleum-measurement", "wine-beer-hydrometers", "ethanol-kits", "battery-hydrometers", "density-hydrometers", "specific-gravity-glass-hydrometers-general-purpose", "baume-glass-hydrometers", "twaddle-glass-hydrometers", "brix-glass-hydrometers", "soil-glass-hydrometers", "sikes-glass-hydrometers", "glass-alcoholometers", "lactometer", "urinometers", "brass-baume-hydrometers"],
+  metalware: ["burette-clamps", "laboratory-jacks", "retort-clamps", "bossheads", "rectangular-stands", "retort-rings", "tripod-stands", "spatulas", "burners", "tongs", "forceps", "test-tube-holder"],
+  plasticware: ["beakers", "measuring-cylinders", "burettes", "volumetric-flasks", "measuring-jugs", "aspirator-bottles", "dropping-bottles", "carboys", "reagent-bottles", "wash-bottles", "desiccators", "conical-flasks", "separating-funnels", "sample-container-bottle", "funnels", "cryo-vials", "laboratory-trays", "petri-dishes", "spatula", "forceps", "pipette-stands", "test-tube-stands", "stoppers", "screw-caps", "pipette-pumps"],
+  rubberware: ["pipette-bulbs", "safety-rings", "flask-stands", "sleeves", "tubings", "filtration-cones", "turnover-flange-septa", "corks-stoppers"],
+  thermometers: ["petroleum-glass-thermometers", "glass-thermometers-general-purpose", "minus-range-glass-thermometers", "precision-glass-thermometers", "ip-astm-glass-thermometers", "cold-chain-vaccine-thermometers", "hygrometers-wet-dry-bulb", "maximum-minimum-thermometers", "room-thermometers", "closed-cup-thermometers-cct", "soil-thermometers", "whirling-hygrometers", "sample-container-bottle"],
+};
+const FILTER_ALIASES = {
+  category: ["category", "category name"],
+  form: ["form", "shape", "type", "product type"],
+  capacity: ["capacity", "capacity ml", "capacity (ml)", "capacity (l)", "volume"],
+  material: ["material", "construction material"],
+  standard: ["standard", "standards", "iso", "astm", "ip", "usp"],
+  class: ["class", "grade", "accuracy class"],
+  sterility: ["sterility", "sterile", "sterilization", "sterilisation"],
+  "pack quantity": ["pack unit", "pack quantity", "packunit", "pack", "quantity"],
+  dimensions: ["dimensions", "dimension", "size"],
+  length: ["length", "length mm", "overall length", "height", "approx height"],
+  diameter: ["diameter", "disc diameter", "outer diameter", "inner diameter"],
+  temperature: ["temperature", "temperature range", "max temperature", "maximum temperature"],
+  power: ["power", "power rating", "power rating w", "input power"],
+  voltage: ["voltage", "voltage v"],
+  speed: ["speed", "speed range", "max speed", "stirring speed", "rpm"],
+  timer: ["timer", "timer range"],
+};
 
 export default function ProductCatalogClient({
   products = [],
   categories = [],
+  navbars = [],
   title = "All Products",
   description = "",
   activeCategorySlug = "all",
@@ -42,7 +74,31 @@ export default function ProductCatalogClient({
   const [itemsPerPage, setItemsPerPage] = useState(initialLimit);
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
   const [showDifferencesOnly, setShowDifferencesOnly] = useState(false);
+  const [activeFilters, setActiveFilters] = useState({});
+  const [expandedMainCategories, setExpandedMainCategories] = useState({ "lab-glassware": true });
+  const [openFilterGroup, setOpenFilterGroup] = useState("");
   const sidebarRef = useRef(null);
+  const filterBarRef = useRef(null);
+
+  useEffect(() => {
+    if (!openFilterGroup) return undefined;
+
+    const closeOnOutsideClick = (event) => {
+      if (!filterBarRef.current?.contains(event.target)) {
+        setOpenFilterGroup("");
+      }
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setOpenFilterGroup("");
+    };
+
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [openFilterGroup]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -78,22 +134,59 @@ export default function ProductCatalogClient({
     const normalized = categories
       .map((category) => ({
         slug: category.slug,
-        label: category.name,
-        count: counts.has(category.slug)
-          ? counts.get(category.slug)
-          : Number(category.productCount) || 0,
+        label: ["adaptors", "adapters"].includes(String(category.slug || "").toLowerCase())
+          ? "Adaptors"
+          : category.name,
+        count: Math.max(counts.get(category.slug) || 0, Number(category.productCount) || 0),
       }))
+      .filter((category) => !(["adapters", "desiccator", "hydrometer"].includes(category.slug) && category.count === 0))
       .sort((left, right) => left.label.localeCompare(right.label));
 
     return [{ slug: "all", label: "All Products", count: products.length }, ...normalized];
   }, [categories, products]);
 
+  const categoryTree = useMemo(() => buildHeaderCategoryTree(getNavbarPreviewData(omsonsNavbarPreset), products, categoryOptions, selectedCategory), [products, categoryOptions, selectedCategory]);
+  const availableProducts = useMemo(
+    () => selectedCategory === "all" ? products : products.filter((product) => product.category?.slug === selectedCategory),
+    [products, selectedCategory]
+  );
+  const filterGroups = useMemo(() => buildFilterGroups(availableProducts), [availableProducts]);
+
+  useEffect(() => {
+    const activeGroup = categoryTree.find((group) => group.active);
+    if (activeGroup) {
+      setExpandedMainCategories((current) => current[activeGroup.slug] ? current : { ...current, [activeGroup.slug]: true });
+    }
+  }, [categoryTree]);
+
+  useEffect(() => {
+    const openMatchingCategory = (event) => {
+      const requestedSlug = String(event.detail?.slug || "");
+      const group = categoryTree.find((item) => item.slug === requestedSlug);
+      if (!group) return;
+      setExpandedMainCategories((current) => ({ ...current, [group.slug]: true }));
+    };
+    window.addEventListener("omsons:header-category-open", openMatchingCategory);
+    return () => window.removeEventListener("omsons:header-category-open", openMatchingCategory);
+  }, [categoryTree]);
+
+  useEffect(() => {
+    setActiveFilters((current) => {
+      const validKeys = new Set(filterGroups.map((group) => group.key));
+      const next = Object.fromEntries(Object.entries(current).filter(([key, values]) => validKeys.has(key) && values?.length));
+      return Object.keys(next).length === Object.keys(current).length ? current : next;
+    });
+  }, [filterGroups]);
+
   const filteredProducts = useMemo(() => {
     let result = [...products];
 
-    if (selectedCategory !== "all") {
-      result = result.filter((product) => product.category?.slug === selectedCategory);
-    }
+    if (selectedCategory !== "all") result = result.filter((product) => product.category?.slug === selectedCategory);
+
+    result = result.filter((product) => Object.entries(activeFilters).every(([key, values]) => {
+      if (!values?.length) return true;
+      return getProductFilterValues(product, key, FILTER_ALIASES[key] || [key]).some((value) => values.includes(value));
+    }));
 
     if (query.trim()) {
       const normalizedQuery = query.trim().toLowerCase();
@@ -119,7 +212,7 @@ export default function ProductCatalogClient({
     }
 
     return result;
-  }, [products, query, searchType, selectedCategory]);
+  }, [products, query, searchType, selectedCategory, activeFilters]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / itemsPerPage));
   const safePage = Math.min(page, totalPages);
@@ -226,11 +319,9 @@ export default function ProductCatalogClient({
 
   function handleQuery(event) {
     const value = event.target.value;
-
-    startTransition(() => {
-      setQuery(value);
-      setPage(1);
-    });
+    // Keep typing responsive; only the URL synchronization is non-urgent.
+    setQuery(value);
+    setPage(1);
   }
 
   function handleItemsPerPageChange(event) {
@@ -250,6 +341,7 @@ export default function ProductCatalogClient({
       setPage(1);
       setItemsPerPage(PAGE_SIZE_OPTIONS[0]);
       setShowDifferencesOnly(false);
+      setActiveFilters({});
       setIsFilterDrawerOpen(false);
     });
   }
@@ -271,11 +363,15 @@ export default function ProductCatalogClient({
       </div>
 
       <section className={styles.hero}>
-        <div>
+        <div className={styles.heroContent}>
           <p className={styles.eyebrow}>Product Catalogue</p>
           <h1 className={styles.title}>{displayedTitle}</h1>
+        </div>
+
+        <div className={styles.heroDescription}>
+          <span className={styles.heroDescriptionLabel}>Category overview</span>
           <p className={styles.subtitle}>
-            {description || `${filteredProducts.length.toLocaleString()} products available.`}
+            {getCategoryDescription(displayedTitle) || description || `${filteredProducts.length.toLocaleString()} products available.`}
           </p>
         </div>
 
@@ -287,12 +383,6 @@ export default function ProductCatalogClient({
           >
             Open Filters
           </button>
-          <input
-            className={styles.search}
-            value={query}
-            onChange={handleQuery}
-            placeholder="Search by name, slug or category..."
-          />
         </div>
       </section>
 
@@ -304,9 +394,9 @@ export default function ProductCatalogClient({
             aria-label="Product filters"
           >
             <div className={styles.sidebarHeader}>
-              <div>
-                <p className={styles.groupTitle}>Filters</p>
-                <h2 className={styles.sidebarTitle}>Refine Products</h2>
+              <div className={styles.sidebarCategoryHeading}>
+                <h2 className={styles.groupTitle}>Categories</h2>
+                <span className={styles.groupCount}>{categoryOptions.filter((item) => item.slug !== "all").length}</span>
               </div>
               <button
                 type="button"
@@ -317,45 +407,22 @@ export default function ProductCatalogClient({
               </button>
             </div>
 
-            <div className={styles.group}>
-              <h2 className={styles.groupTitle}>Availability</h2>
-              <label className={styles.checkbox}>
-                <input type="checkbox" disabled />
-                <span>In Stock Only</span>
-              </label>
-            </div>
-
-            <div className={styles.group}>
-              <div className={styles.groupHeader}>
-                <h2 className={styles.groupTitle}>Categories</h2>
-                <span className={styles.groupCount}>{categoryOptions.length}</span>
-              </div>
+            <div className={`${styles.group} ${styles.categoryPanel}`}>
               <div className={styles.categoryScroller}>
-                {categoryOptions.map((category) => {
-                  const isActive = category.slug === selectedCategory;
-
-                  return (
-                    <button
-                      key={category.slug}
-                      type="button"
-                      className={`${styles.categoryButton} ${
-                        isActive ? styles.categoryButtonActive : ""
-                      }`}
-                      onClick={() => handleCategory(category.slug)}
-                      onMouseEnter={() => prefetchCategory(category.slug)}
-                    >
-                      <span className={styles.indicator} />
-                      <span className={styles.categoryLabel}>{category.label}</span>
-                      <span className={styles.count}>{category.count}</span>
-                    </button>
-                  );
-                })}
+                {categoryTree.map((group) => <div key={group.slug} className={styles.categoryBranch}>
+                  {group.slug === "all" ? <button type="button" className={`${styles.mainCategoryButton} ${selectedCategory === "all" ? styles.mainCategoryActive : ""}`} onClick={() => handleCategory("all")}><span>{group.label}</span><span className={styles.count}>{group.count}</span></button> : <>
+                  <button type="button" className={`${styles.mainCategoryButton} ${group.active ? styles.mainCategoryActive : ""}`} onClick={() => setExpandedMainCategories((current) => ({ ...current, [group.slug]: !current[group.slug] }))}>
+                    <span>{group.label}</span><span className={styles.expandIcon}>{expandedMainCategories[group.slug] ? "−" : "+"}</span>
+                  </button>
+                  {expandedMainCategories[group.slug] ? <div className={styles.subcategoryList}>
+                    {group.children.map((category) => <button key={category.slug} type="button" className={`${styles.subcategoryButton} ${category.slug === selectedCategory ? styles.subcategoryActive : ""}`} onClick={() => handleCategory(category.slug)} onMouseEnter={() => prefetchCategory(category.slug)}><span>{category.label}</span><span>{category.count}</span></button>)}
+                    <button type="button" className={styles.viewAllButton} onClick={() => setExpandedMainCategories((current) => ({ ...current, [group.slug]: false }))}>View less</button>
+                  </div> : null}
+                  </>}
+                </div>)}
               </div>
             </div>
 
-            <button type="button" className={styles.resetButton} onClick={resetFilters}>
-              Reset Filters
-            </button>
           </aside>
         </div>
 
@@ -369,6 +436,15 @@ export default function ProductCatalogClient({
         ) : null}
 
         <div className={styles.results}>
+          <div ref={filterBarRef} className={styles.filterBar}>
+            <span className={styles.filterBarTitle}>Filters</span>
+            {filterGroups.map((group) => <div key={group.key} className={styles.filterDropdown}>
+              <button type="button" className={`${styles.filterDropdownButton} ${activeFilters[group.key]?.length ? styles.filterDropdownActive : ""}`} onClick={() => setOpenFilterGroup((current) => current === group.key ? "" : group.key)}>{group.label}<span className={styles.filterChevron} aria-hidden="true" /></button>
+              {openFilterGroup === group.key ? <div className={styles.filterDropdownMenu}>{group.options.map((option) => <label key={option.value} className={styles.filterOption}><input type="checkbox" checked={activeFilters[group.key]?.includes(option.value) || false} onChange={() => setActiveFilters((current) => { const next = new Set(current[group.key] || []); next.has(option.value) ? next.delete(option.value) : next.add(option.value); return { ...current, [group.key]: [...next] }; })} /><span>{option.label}</span><small>{option.count}</small></label>)}</div> : null}
+            </div>)}
+            <input className={styles.filterSearch} value={query} onChange={handleQuery} placeholder="Search catalogue number or product" />
+            <button type="button" className={styles.clearFilters} onClick={() => { setActiveFilters({}); setQuery(""); }}>Clear all</button>
+          </div>
           {showComparisonPanel ? (
             <section className={styles.comparisonCard} aria-label="Product comparison">
             <div className={styles.comparisonHeader}>
@@ -556,6 +632,167 @@ export default function ProductCatalogClient({
 
 function normalizeSearchType(value) {
   return ["all", "products", "categories"].includes(value) ? value : "all";
+}
+
+function buildHeaderCategoryTree(navbars, products, categories, selectedCategory) {
+  const categoryMap = new Map(categories.filter((item) => item.slug !== "all").map((item) => [normalizeCategoryName(item.label), item]));
+  const categoryForHeaderItem = (item) => {
+    const target = normalizeCategoryName(item.name);
+    const exact = categoryMap.get(target);
+    if (exact) return exact;
+    const aliases = {
+      "lab glassware": ["laboratory glassware"],
+      "filters and membrane": ["filters and membranes", "filter and membrane"],
+      "glassware dryer": ["glassware dryer 20 position thermo dry fusion series"],
+      "syringe filters sterile non sterile": ["syringe filters"],
+      "double layered syringe filters sterile non sterile": ["double layered syringe filters"],
+      "membrane disc filter sterile non sterile": ["membrane disc filter"],
+    };
+    for (const alias of aliases[target] || []) {
+      const match = categoryMap.get(alias);
+      if (match) return match;
+    }
+    return [...categoryMap.values()].find((category) => {
+      const label = normalizeCategoryName(category.label);
+      return label.startsWith(`${target} `) || target.startsWith(`${label} `);
+    }) || null;
+  };
+  const productsByCategory = new Map();
+  const parentByCategory = new Map();
+  products.forEach((product) => {
+    const slug = product.category?.slug;
+    if (slug) {
+      productsByCategory.set(slug, (productsByCategory.get(slug) || 0) + 1);
+      if (product.parentCategory) parentByCategory.set(slug, product.parentCategory);
+    }
+  });
+  const groups = (navbars || []).filter((navbar) => normalizeCategoryName(navbar.title) !== "sinteredware").map((navbar) => {
+    const children = (navbar.submenus || []).flatMap((submenu) => submenu.items || []).map((item) => {
+      const category = categoryForHeaderItem(item);
+      return category && category.count > 0 ? category : null;
+    }).filter((item, index, list) => item && list.findIndex((candidate) => candidate.slug === item.slug) === index);
+    return {
+      slug: navbar.slug || normalizeCategoryName(navbar.title).replace(/\s+/g, "-"),
+      label: navbar.title,
+      count: children.reduce((total, item) => total + Math.max(productsByCategory.get(item.slug) || 0, item.count || 0), 0),
+      children,
+      active: children.some((item) => item.slug === selectedCategory),
+    };
+  });
+  const parentGroupAliases = {
+    filtration: "filters and membrane",
+    "filters membrane": "filters and membrane",
+    "filters and membranes": "filters and membrane",
+    "laboratory instruments": "lab instruments",
+    "laboratory glassware": "lab glassware",
+  };
+  const assigned = new Set(groups.flatMap((group) => group.children.map((category) => category.slug)));
+  for (const category of categories) {
+    if (category.slug === "all" || !category.count || assigned.has(category.slug)) continue;
+    const rawParent = parentByCategory.get(category.slug) || inferMainCategory(category.slug, category.label);
+    const parent = parentGroupAliases[normalizeCategoryName(rawParent)] || rawParent;
+    const group = groups.find((item) => {
+      const groupName = normalizeCategoryName(item.label);
+      const parentName = normalizeCategoryName(parent);
+      return groupName === parentName || groupName.includes(parentName) || parentName.includes(groupName);
+    });
+    if (!group) continue;
+    group.children.push(category);
+    group.count += category.count;
+    group.active ||= category.slug === selectedCategory;
+  }
+  const totalCatalogueCount = categories.filter((item) => item.slug !== "all").reduce((total, item) => total + (Number(item.count) || 0), 0);
+  return [{ slug: "all", label: "All Products", count: totalCatalogueCount || products.length, children: [], active: selectedCategory === "all" }, ...groups];
+}
+
+function normalizeCategoryName(value) {
+  return String(value || "").toLowerCase().replace(/&/g, "and").replace(/adapters/g, "adaptors").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function buildCategoryTree(products, categories, selectedCategory) {
+  const children = new Map(categories.filter((item) => item.slug !== "all").map((item) => [item.slug, item]));
+  const groups = new Map();
+  products.forEach((product) => {
+    const child = children.get(product.category?.slug);
+    if (!child) return;
+    const parentLabel = product.parentCategory || product.category?.parentCategory || inferMainCategory(child.slug, child.label);
+    const parentSlug = parentLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    if (!groups.has(parentSlug)) groups.set(parentSlug, { slug: parentSlug, label: parentLabel, count: 0, children: [] });
+    const group = groups.get(parentSlug);
+    group.count += 1;
+    if (!group.children.some((item) => item.slug === child.slug)) group.children.push(child);
+  });
+  children.forEach((child) => {
+    if (!child.count || [...groups.values()].some((group) => group.children.some((item) => item.slug === child.slug))) return;
+    const fallbackLabel = inferMainCategory(child.slug, child.label);
+    const fallbackSlug = fallbackLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    if (!groups.has(fallbackSlug)) groups.set(fallbackSlug, { slug: fallbackSlug, label: fallbackLabel, count: 0, children: [] });
+    const group = groups.get(fallbackSlug);
+    group.count += child.count;
+    group.children.push(child);
+  });
+  return [...groups.values()].map((group) => ({ ...group, active: group.children.some((item) => item.slug === selectedCategory) })).sort((a, b) => MAIN_CATEGORIES.indexOf(a.label) - MAIN_CATEGORIES.indexOf(b.label));
+}
+
+function inferMainCategory(slug, label) {
+  const normalized = String(slug || label || "").toLowerCase();
+  const match = Object.entries(MAIN_CATEGORY_HINTS).find(([, hints]) => hints.includes(normalized));
+  return match ? MAIN_CATEGORIES.find((name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === match[0]) || match[0] : label;
+}
+
+function buildFilterGroups(products) {
+  const fields = Object.entries(FILTER_ALIASES).map(([key, names]) => [key, key.replace(/\b\w/g, (letter) => letter.toUpperCase()), names]);
+  const hiddenColumns = new Set([
+    "cat no", "cat. no.", "catalogue number", "catalogue no", "catalogue series",
+    "capacity", "capacity ml", "pack quantity", "pack unit",
+  ]);
+  const dynamicColumns = [...new Set(products.flatMap((product) => product.tableColumns || []))]
+    .filter((column) => !hiddenColumns.has(String(column).toLowerCase().trim()))
+    .map((column) => [column.toLowerCase(), column, [column.toLowerCase()]]);
+  fields.push(...dynamicColumns.filter(([key]) => !fields.some(([fieldKey]) => fieldKey === key)));
+  const groups = fields.map(([key, label, aliases]) => {
+    const counts = new Map();
+    products.forEach((product) => {
+      const values = getProductFilterValues(product, key, aliases);
+      [...new Set(values.map((value) => String(value).trim()).filter(Boolean))].forEach((value) => counts.set(value, (counts.get(value) || 0) + 1));
+    });
+    const optionLimit = key === "category" ? 40 : 12;
+    return { key, label: formatFilterLabel(label), options: [...counts.entries()].sort().slice(0, optionLimit).map(([value, count]) => ({ value, label: value, count })) };
+  }).filter((group) => group.options.length > 1);
+
+  // Keep the horizontal bar focused on the fields buyers use most often.
+  // Remaining technical columns stay available through product details.
+  const context = products.map((product) => `${product.parentCategory || ""} ${product.subcategory || ""} ${product.category?.name || ""}`).join(" ").toLowerCase();
+  const priority = context.includes("hydrometer")
+    ? ["category", "capacity", "form", "standard", "class", "material", "length"]
+    : context.includes("thermometer")
+      ? ["category", "temperature", "standard", "class", "material", "length"]
+      : context.includes("instrument") || context.includes("dryer") || context.includes("hotplate") || context.includes("stirrer")
+        ? ["category", "temperature", "power", "voltage", "speed", "timer"]
+        : ["category", "capacity", "form", "material", "standard", "class", "sterility", "pack quantity", "dimensions", "length", "diameter"];
+  return groups
+    .sort((left, right) => {
+      const leftIndex = priority.indexOf(left.key);
+      const rightIndex = priority.indexOf(right.key);
+      return (leftIndex < 0 ? 100 : leftIndex) - (rightIndex < 0 ? 100 : rightIndex) || left.label.localeCompare(right.label);
+    })
+    .slice(0, 6);
+}
+
+function formatFilterLabel(label) {
+  return String(label)
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/[_-]+/g, " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function getProductFilterValues(product, key, aliases = [key]) {
+  if (key === "category") {
+    return [product.category?.name, product.category?.slug].map((value) => String(value || "").trim()).filter(Boolean);
+  }
+  const normalizedAliases = aliases.map((alias) => String(alias).toLowerCase().replace(/[^a-z0-9]+/g, "").trim());
+  const values = [product[key], ...(product.rows || []).flatMap((row) => Object.entries(row.values || {}).filter(([column]) => normalizedAliases.includes(column.toLowerCase().replace(/[^a-z0-9]+/g, ""))).map(([, value]) => value))];
+  return [...new Set(values.map((value) => String(value || "").trim()).filter(Boolean))];
 }
 
 function normalizePageParam(value) {

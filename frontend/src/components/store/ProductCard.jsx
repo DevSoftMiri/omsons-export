@@ -7,8 +7,29 @@ export default function ProductCard({ product, priority = false }) {
   const productName = getProductDisplayName(product);
   const image = getProductCardImage(product);
   const rowCount = product.rowCount ?? product.rows?.length ?? 0;
-  const categoryLabel = product.category?.name || "Catalogue product";
-  const catNo = product.rows?.[0]?.values?.["Cat. No."] || product.slug;
+  const catNo = product.rows?.[0]?.values?.["Cat. No."] || product.catalogueNumbers?.[0] || product.slug;
+  const capacity = product.capacity || getVariantValue(product, ["Capacity", "Capacity mL", "Capacity (mL)"]);
+  const variantCount = product.variantCount || product.catalogueNumbers?.length || rowCount || 1;
+  const secondary = firstUniqueInfo([
+    [capacity, "Capacity"],
+    [product.catalogueSeries, "Series"],
+    [product.subcategory, "Type"],
+    [product.category?.name, "Category"],
+  ]);
+  const detail = firstUniqueInfo([
+    [product.standards, "Standard"],
+    [product.material, "Material"],
+    [getVariantValue(product, ["Standard", "Standards", "Material"]), "Specification"],
+    [product.technicalTags?.[0], "Product group"],
+    [product.catalogueNumbers?.[0], "Catalogue No."],
+    [product.category?.name, "Category"],
+  ], [secondary?.value]);
+  const hasLongInfo = [secondary?.value, detail?.value].some((value) => String(value || "").length > 18);
+  const infoCards = [
+    { value: variantCount, label: "Variants" },
+    secondary ? { value: secondary.value, label: secondary.label } : detail ? { value: detail.value, label: detail.label } : null,
+    !hasLongInfo && detail ? { value: detail.value, label: detail.label } : null,
+  ].filter(Boolean);
 
   return (
     <article className={styles.card}>
@@ -35,14 +56,15 @@ export default function ProductCard({ product, priority = false }) {
         </div>
       </div>
       <div className={styles.body}>
-        <div className={styles.badgeRow}>
-          <span className={styles.badge}>{categoryLabel}</span>
-          {rowCount ? <span className={`${styles.badge} ${styles.status}`}>{rowCount} rows</span> : null}
-        </div>
         <h3 className={styles.title}>{productName}</h3>
-        <div className={styles.meta}>
+        <div className={styles.mobileMeta}>
           <span>{`Cat. No. ${catNo}`}</span>
-          <span>{rowCount} variant{rowCount !== 1 ? "s" : ""}</span>
+          {capacity ? <span>{capacity}</span> : null}
+        </div>
+        <div className={styles.infoStrip} style={{ "--info-count": infoCards.length }}>
+          {infoCards.map((item, index) => (
+            <span key={`${item.label}-${index}`}><strong>{item.value}</strong><small>{item.label}</small></span>
+          ))}
         </div>
         <Link href={appRoutes.product(product.slug)} className={styles.button}>
           View Details
@@ -50,6 +72,22 @@ export default function ProductCard({ product, priority = false }) {
       </div>
     </article>
   );
+}
+
+function getVariantValue(product, keys) {
+  const row = product.rows?.find((item) => item?.values);
+  if (!row) return "";
+  const key = keys.find((candidate) => row.values[candidate] != null && String(row.values[candidate]).trim());
+  return key ? String(row.values[key]).trim() : "";
+}
+
+function firstUniqueInfo(candidates, excludedValues = []) {
+  const excluded = new Set(excludedValues.map((value) => String(value || "").trim().toLowerCase()));
+  for (const [value, label] of candidates) {
+    const normalized = String(value || "").trim();
+    if (normalized && !excluded.has(normalized.toLowerCase())) return { value: normalized, label };
+  }
+  return null;
 }
 
 function getProductCardImage(product) {

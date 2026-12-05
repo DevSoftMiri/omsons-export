@@ -1,0 +1,4741 @@
+{
+  "generatedAt": "2026-12-05T05:31:41.577Z",
+  "source": "C:\\Users\\jainh\\Downloads\\omsons_product_table_columns_and_rows.csv",
+  "summary": {
+    "csvProducts": 810,
+    "databaseProducts": 743,
+    "databaseVariantRows": 7122,
+    "matchedProducts": 735,
+    "missingProducts": 0,
+    "productsWithMissingVariantRows": 2,
+    "productsWithMissingColumns": 186,
+    "productsWithIncompleteRowCounts": 2,
+    "databaseProductsMatchedToMultipleCsvProducts": 52
+  },
+  "missingProducts": [],
+  "missingVariantRows": [
+    {
+      "product": "Measuring Cylinders, Hex Base, Class 'A’ with Screw Thread",
+      "databaseProduct": "Measuring Cylinders, Hex Base, Class 'B’ with Screw Thread",
+      "expectedVariantRows": 18,
+      "actualVariantRows": 9,
+      "missingCatalogueNumbers": [
+        "2412.101.01",
+        "2412.101.02",
+        "2412.101.03",
+        "2412.101.04",
+        "2412.101.05",
+        "2412.101.06",
+        "2412.101.07",
+        "2412.101.08",
+        "2412.101.09"
+      ]
+    },
+    {
+      "product": "All Glass Filter Holders, Socket Type, Filtration Assembly",
+      "databaseProduct": "Clamp for Filtration Assembly",
+      "expectedVariantRows": 5,
+      "actualVariantRows": 3,
+      "missingCatalogueNumbers": [
+        "4022.100.04",
+        "4022.100.05"
+      ]
+    }
+  ],
+  "missingColumns": [
+    {
+      "product": "Flasks, Erlenmeyer, Amber, Narrow Mouth",
+      "databaseProduct": "Flasks, Erlenmeyer, Amber, Narrow Mouth",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Diameter 1 (mm)",
+        "Diameter 2 (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Diameter 1 (mm)",
+        "Diameter 2 (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "dia1Mm",
+        "dia2Mm",
+        "heightMm",
+        "packUnit",
+        "Capacity mL",
+        "Dia1 mm",
+        "Dia2 mm",
+        "Height mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Flasks, Erlenmeyer, Narrow Mouth, Clear",
+      "databaseProduct": "Flasks, Erlenmeyer, Narrow Mouth, Clear",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Flask outer diameter (mm)",
+        "Neck outer diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Flask outer diameter (mm)",
+        "Neck outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "flaskOdMm",
+        "neckOdMm",
+        "heightMm",
+        "packUnit",
+        "Capacity mL",
+        "Flask Od mm",
+        "Neck Od mm",
+        "Height mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Flasks, Erlenmeyer, Wide Mouth, Clear",
+      "databaseProduct": "Flasks, Erlenmeyer, Wide Mouth, Clear",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Flask outer diameter (mm)",
+        "Neck outer diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Flask outer diameter (mm)",
+        "Neck outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "flaskOdMm",
+        "neckOdMm",
+        "heightMm",
+        "packUnit",
+        "Capacity mL",
+        "Flask Od mm",
+        "Neck Od mm",
+        "Height mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Flasks, Filtering with glass hose connection Bottle Shape",
+      "databaseProduct": "Flasks, Filtering with glass hose connection Bottle Shape",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Diameter (mm)",
+        "Neck outer diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "diameterMm",
+        "neckOdMm",
+        "heightMm",
+        "packUnit",
+        "Capacity mL",
+        "Diameter mm",
+        "Neck Od mm",
+        "Height mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Bottle, Amber for Automatic Burette",
+      "databaseProduct": "Bottle, Amber for Automatic Burette",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Outer diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "odMm",
+        "heightMm",
+        "packUnit",
+        "Capacity mL",
+        "Connection Size",
+        "Od mm",
+        "Height mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Bottle, for Automatic Burette",
+      "databaseProduct": "Bottle, for Automatic Burette",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Outer diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "odMm",
+        "heightMm",
+        "packUnit",
+        "Capacity mL",
+        "Connection Size",
+        "Od mm",
+        "Height mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Bottles, BOD",
+      "databaseProduct": "Bottles, BOD",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Outer diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "odMm",
+        "heightMm",
+        "packUnit",
+        "Capacity mL",
+        "Od mm",
+        "Height mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Heads for Sintered Wash Bottles",
+      "databaseProduct": "Sintered Wash Bottle Heads",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Connection size"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "toleranceMl",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Pycnometers",
+      "databaseProduct": "Pycnometers",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Outer diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "odMm",
+        "heightMm",
+        "packUnit",
+        "Capacity mL",
+        "Od mm",
+        "Height mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Chromatography Columns, with Sintered Disc",
+      "databaseProduct": "Chromatography Columns, with Sintered Disc",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Diameter (mm)",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "diameterMm",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Diameter mm",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Chromatography Columns, with Socket Sintered Disc & PTFE Key",
+      "databaseProduct": "Chromatography Columns, with Socket Sintered Disc & PTFE Key",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Diameter (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "diameterMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Diameter mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Chromatography Columns, with Socket, Cone & Sintered Disc",
+      "databaseProduct": "Chromatography Columns, with Socket, Cone & Sintered Disc",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Diameter (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "diameterMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Diameter mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Chromatography Columns, with Socket, Cone, Sintered Disc & Glass Key Stopcock",
+      "databaseProduct": "Chromatography Columns, with Socket, Cone, Sintered Disc & Glass Key Stopcock",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Diameter (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "diameterMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "chemicalResistantOneSocket",
+        "Length mm",
+        "Diameter mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Fractionating Columns, Vigrex",
+      "databaseProduct": "Fractionating Columns, Vigrex",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Condensers, Air",
+      "databaseProduct": "Condensers, Air",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Condensers, Allihn (Bulb Condensers), with Glass Connectors",
+      "databaseProduct": "Condensers, Allihn (Bulb Condensers), with Glass Connectors",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Condensers, Allihn (Bulb Condensers), with Screw Thread Connectors",
+      "databaseProduct": "Condensers, Allihn (Bulb Condensers), with Screw Thread Connectors",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Condensers, Coil, with Glass Connectors (Graham Condenser)",
+      "databaseProduct": "Condensers, Coil, with Glass Connectors (Graham Condenser)",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Condensers, Coil, with Screw Thread Connectors (Graham Condenser)",
+      "databaseProduct": "Condensers, Coil, with Screw Thread Connectors (Graham Condenser)",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Condensers, Dimroth (Reflux) with Glass Connector",
+      "databaseProduct": "Condensers, Dimroth (Reflux) with Glass Connector",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Condensers, Dimroth (Reflux) with Screw Thread Connectors",
+      "databaseProduct": "Condensers, Dimroth (Reflux) with Screw Thread Connectors",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Condensers, Double Surface",
+      "databaseProduct": "Condensers, Double Surface",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Condensers, Friedrich",
+      "databaseProduct": "Condensers, Friedrich",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Condensers, Liebig, with Glass Connectors",
+      "databaseProduct": "Condensers, Liebig, with Glass Connectors",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Condensers, Liebig, with Screw Thread Connectors",
+      "databaseProduct": "Condensers, Liebig, with Screw Thread Connectors",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length (mm)",
+        "Connection size",
+        "Approx. outer diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthMm",
+        "connectionSize",
+        "approxOdMm",
+        "packUnit",
+        "Length mm",
+        "Connection Size",
+        "Approx Od mm",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Automatic Water Distillation Equipment (Cabinet Model)",
+      "databaseProduct": "Automatic Water Distillation Equipment (Cabinet Model)",
+      "expectedColumns": [
+        "Cat. No.",
+        "Output (L/h)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Output (L/h)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "outputLtrHr",
+        "packUnit",
+        "Output Ltr Hr",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Double Distillate Quality:",
+      "databaseProduct": "Double Distillate Quality:",
+      "expectedColumns": [
+        "Cat. No.",
+        "Output (L/h)",
+        "Power (kW)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Output (L/h)",
+        "Power (kW)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "outputLtrHr",
+        "powerRatingKw",
+        "packUnit",
+        "Output Ltr Hr",
+        "Power Rating Kw",
+        "Pack Unit"
+      ]
+    },
+    {
+      "product": "Double Still, Water Still, with Silica Sheathed Heater",
+      "databaseProduct": "Double Still, Water Still, with Silica Sheathed Heater",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (L)",
+        "Power (kW)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Capacity (L)",
+        "Power (kW)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityLitre",
+        "powerRatingKw",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Horizontal Single Stage Quartz Distillation, Horizontal Quartz Boiler fitted",
+      "databaseProduct": "Horizontal Single Stage Quartz Distillation, Horizontal Quartz Boiler fitted",
+      "expectedColumns": [
+        "Cat. No.",
+        "Type",
+        "Approx. output (L/h)",
+        "Power (kW)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. output (L/h)",
+        "Power (kW)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "type",
+        "outputLtrHrApprox",
+        "powerRatingKw",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Safety Cut-Off Device",
+      "databaseProduct": "Safety Cut-Off Device",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (L)",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Capacity (L)",
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityLitre",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Single Stage Distillation, with Quartz Condenser",
+      "databaseProduct": "Single Stage Distillation, with Quartz Condenser",
+      "expectedColumns": [
+        "Cat. No.",
+        "Output (L/h)",
+        "Power (kW)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Output (L/h)",
+        "Power (kW)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "outputLtrHr",
+        "powerRatingKw",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Single Stage Water Distillation Unit",
+      "databaseProduct": "Single Stage Water Distillation Unit",
+      "expectedColumns": [
+        "Cat. No.",
+        "Output (L/h)",
+        "Power (kW)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Output (L/h)",
+        "Power (kW)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "outputLtrHr",
+        "powerRatingKw",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Single Still, Water Still, with Silica Sheathed Heater",
+      "databaseProduct": "Single Still, Water Still, with Silica Sheathed Heater",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (L)",
+        "Power (kW)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Capacity (L)",
+        "Power (kW)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityLitre",
+        "powerRatingKw",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Spares for Single Stage Distillation",
+      "databaseProduct": "Spares for Single Stage Distillation",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (L)",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Capacity (L)",
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityLitre",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Spares, for Water Stills",
+      "databaseProduct": "Spares, for Water Stills",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (L)",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Capacity (L)",
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityLitre",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Water Distillation, Automatic, Electricity Heated",
+      "databaseProduct": "Water Distillation, Automatic, Electricity Heated",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (L)",
+        "Type",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Capacity (L)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityLitre",
+        "type",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "All Glass Filter Holders, Plain Neck, Filtration Assembly, with GL-45 Adapter",
+      "databaseProduct": "All Glass Filter Holders, Plain Neck, Filtration Assembly, with GL-45 Adapter",
+      "expectedColumns": [
+        "Cat. No.",
+        "Filter disc size",
+        "Capacity (mL)",
+        "Funnel capacity",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Filter disc size"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "filtrationDiscSize",
+        "capacityMl",
+        "funnelCapacity",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "All Glass Filter Holders, Socket Type, Filtration Assembly",
+      "databaseProduct": "Clamp for Filtration Assembly",
+      "expectedColumns": [
+        "Cat. No.",
+        "Filter disc size",
+        "Capacity (mL)",
+        "Funnel capacity",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Filter disc size",
+        "Capacity (mL)",
+        "Funnel capacity"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "diameterMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Buchner Funnels with Sintered Disc & Cone",
+      "databaseProduct": "Buchner Funnels with Sintered Disc & Cone",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Filter disc size",
+        "Connection size",
+        "Porosity",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Filter disc size"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "filtrationDiscSize",
+        "connectionSize",
+        "porosity",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Buchner Funnels with Sintered Disc & Cone & Vacuum Tubulation",
+      "databaseProduct": "Buchner Funnels with Sintered Disc & Cone & Vacuum Tubulation",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Filter disc size",
+        "Connection size",
+        "Porosity",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Filter disc size"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "filtrationDiscSize",
+        "connectionSize",
+        "porosity",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Cup for Filtration Assembly",
+      "databaseProduct": "Cup for Filtration Assembly",
+      "expectedColumns": [
+        "Cat. No.",
+        "Filter disc size",
+        "Capacity (mL)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Filter disc size"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "filtrationDiscSize",
+        "capacityMl",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Spare Flasks, for Filtration Assembly",
+      "databaseProduct": "Spare Flasks, for 47mm Filtration Assembly",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Connection size"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Thistle Funnels",
+      "databaseProduct": "Thistle Funnels",
+      "expectedColumns": [
+        "Cat. No.",
+        "Height (mm)",
+        "Approx. cup diameter",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. cup diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "heightMm",
+        "approxCupDia",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'A’ (3602.100)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'A’ (3602.102)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'A’ (3602.118)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'A’ (3602.120)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'A’ ASTM (3602.104.01)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'A’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'A’ ASTM (3602.106.01)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'A’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'A’ ASTM (3602.115.01)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'A’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'A’ Colour Coded (3602.101)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'A’ Colour Coded",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "volumetricF",
+        "chemicalResistantRingClass"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'A’ Colour Coded (3602.119)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'A’ Colour Coded",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "volumetricF",
+        "chemicalResistantRingClass"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'A’ Wide Mouth (3603.104)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'A’ Wide Mouth",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'A’ Wide Mouth (3603.106)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'A’ Wide Mouth",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'A’ Wide Mouth, Colour Coded",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'A’ Wide Mouth, Colour Coded",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'A’ with Screw Cap",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'A’ with Screw Cap",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Tolerance (mL)",
+        "Neck outer diameter (mm)",
+        "Thread",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "toleranceMl",
+        "neckOdMm",
+        "thread",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'B’ (3602.103)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'B’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "volumetricF"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'B’ (3602.121)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'B’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "volumetricF"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'B’ ASTM (3602.113)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'B’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'B’ ASTM (3602.114)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'B’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Class 'B’ ASTM (3602.117)",
+      "databaseProduct": "Volumetric Flasks, Amber, Class 'B’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, USP, Class 'A’ (3602.108)",
+      "databaseProduct": "Volumetric Flasks, Amber, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "chemicalResistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, USP, Class 'A’ (3602.109)",
+      "databaseProduct": "Volumetric Flasks, Amber, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "chemicalResistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, USP, Class 'A’ (3602.122)",
+      "databaseProduct": "Volumetric Flasks, Amber, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "chemicalResistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, USP, Class 'A’ (3602.123)",
+      "databaseProduct": "Volumetric Flasks, Amber, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "chemicalResistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth Class 'A’ ASTM (3602.104.02)",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth Class 'A’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth Class 'A’ ASTM (3602.106.02)",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth Class 'A’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth Class 'A’ ASTM (3602.115.02)",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth Class 'A’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth, Class 'A’ (3603.100)",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "chemicalResistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth, Class 'A’ (3603.102)",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "chemicalResistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth, Class 'A’ Colour Coded",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth, Class 'A’ Colour Coded",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ (3603.103)",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth, Class 'B’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassB"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ (3603.109)",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth, Class 'B’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassB"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ ASTM (3600.117)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ ASTM (3602.113)",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ ASTM (3602.114)",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’ (3603.107)",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "ringClassA",
+        "packUnit",
+        "volumetricF"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’ (3603.108)",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "ringClassA",
+        "packUnit",
+        "volumetricF"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’ (3603.122)",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "ringClassA",
+        "packUnit",
+        "volumetricF"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’ (3603.123)",
+      "databaseProduct": "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "ringClassA",
+        "packUnit",
+        "volumetricF"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'A’ (3600.100)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'A’ (3600.102)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'A’ (3600.118)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'A’ (3600.120)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'A’ ASTM (3600.104.01)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'A’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit",
+        "resistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'A’ ASTM (3600.105.01)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'A’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit",
+        "resistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'A’ ASTM (3600.115.01)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'A’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit",
+        "resistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'A’ with Screw Cap (3600.110)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'A’ with Screw Cap",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Tolerance (mL)",
+        "Neck outer diameter (mm)",
+        "Thread",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "toleranceMl",
+        "neckOdMm",
+        "thread",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'A’ with Screw Cap (3600.111)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'A’ with Screw Cap",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Tolerance (mL)",
+        "Neck outer diameter (mm)",
+        "Thread",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "toleranceMl",
+        "neckOdMm",
+        "thread",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'A’, EO Sterile",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'A’, EO Sterile",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'A’, Gamma Sterile",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'A’, Gamma Sterile",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'B’ (3600.103)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'B’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "volumetricF",
+        "chemicalResistantRingClassB"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'B’ (3600.121)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'B’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "volumetricF",
+        "chemicalResistantRingClassB"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'B’ ASTM (3600.109)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'B’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'B’ ASTM (3600.114)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'B’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'B’ ASTM (3600.117)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'B’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class 'B’ with Screw Cap",
+      "databaseProduct": "Volumetric Flasks, Clear, Class 'B’ with Screw Cap",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Tolerance (mL)",
+        "Neck outer diameter (mm)",
+        "Thread",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "toleranceMl",
+        "neckOdMm",
+        "thread",
+        "heightMm",
+        "packUnit",
+        "ringClassB"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class ‘A’ Colour Coded (3600.101)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class ‘A’ Colour Coded",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "volumetricF",
+        "chemicalResistantRingClass"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Class ‘A’ Colour Coded (3600.119)",
+      "databaseProduct": "Volumetric Flasks, Clear, Class ‘A’ Colour Coded",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "volumetricF",
+        "chemicalResistantRingClass"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, USP, Class 'A’ (3600.107)",
+      "databaseProduct": "Volumetric Flasks, Clear, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "chemicalResistantRingClassA",
+        "resistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, USP, Class 'A’ (3600.108)",
+      "databaseProduct": "Volumetric Flasks, Clear, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "chemicalResistantRingClassA",
+        "resistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, USP, Class 'A’ (3600.122)",
+      "databaseProduct": "Volumetric Flasks, Clear, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "chemicalResistantRingClassA",
+        "resistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, USP, Class 'A’ (3600.123)",
+      "databaseProduct": "Volumetric Flasks, Clear, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "chemicalResistantRingClassA",
+        "resistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ (3601.100)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA",
+        "chemicalResistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ (3601.102)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA",
+        "chemicalResistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ (3601.104)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA",
+        "chemicalResistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ (3601.106)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA",
+        "chemicalResistantRingClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ ASTM (3600.104.02)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ ASTM (3600.105.02)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ ASTM (3600.115.02)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ Colour Coded (3601.101)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ Colour Coded",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "chemicalResistantRingClass"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ Colour Coded (3601.105)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ Colour Coded",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "chemicalResistantRingClass"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ (3601.103)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'B’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassB"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ (3601.109)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'B’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassB"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ ASTM (3600.109)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ ASTM (3600.114)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ ASTM (3600.117)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ ASTM",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck inner diameter (mm)",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck inner diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckIdMm",
+        "heightMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’ (3601.107)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’ (3601.108)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’ (3601.122)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’ (3601.123)",
+      "databaseProduct": "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Connection size",
+        "Tolerance (mL)",
+        "Neck outer diameter",
+        "Height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Neck outer diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "connectionSize",
+        "toleranceMl",
+        "neckOd",
+        "heightMm",
+        "packUnit",
+        "ringClassA"
+      ]
+    },
+    {
+      "product": "Glassware Dryer 20 Position, Thermo-Dry Fusion Series",
+      "databaseProduct": "Glassware Dryer 20 Position, Thermo-Dry Fusion Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Positions",
+        "Temperature range",
+        "Timer range",
+        "Power (W)",
+        "Voltage",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description",
+        "Positions",
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "hobs",
+        "temperatureRange",
+        "timerRange",
+        "powerRatingW",
+        "voltage",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Heating Mantles with Six Station, Analogue, Microprocessor Based, Thermo-Lap Neo Series",
+      "databaseProduct": "Heating Mantles with Six Station, Analogue, Microprocessor Based, Thermo-Lap Neo Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Voltage",
+        "Power (W)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "voltage",
+        "powerRatingW",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Heating Mantles with Three Station, Analogue, Microprocessor Based, Thermo-Lap Neo Series",
+      "databaseProduct": "Heating Mantles with Three Station, Analogue, Microprocessor Based, Thermo-Lap Neo Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Voltage",
+        "Power (W)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "voltage",
+        "powerRatingW",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Heating Mantles, Analogue, Microprocessor Based, Thermo-Lap Classic Series",
+      "databaseProduct": "Heating Mantles, Analogue, Microprocessor Based, Thermo-Lap Classic Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Voltage",
+        "Power (W)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "voltage",
+        "powerRatingW",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Heating Mantles, Digital, Microprocessor Based, Thermo-Lap Edge Series",
+      "databaseProduct": "Heating Mantles, Digital, Microprocessor Based, Thermo-Lap Edge Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Voltage",
+        "Power (W)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "voltage",
+        "powerRatingW",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Spare Mantles with Heaters for Replacement",
+      "databaseProduct": "Spare Mantles with Heaters for Replacement",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Power (W)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "powerRatingW",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Heating Mantles with Stirrer, Analogue, Microprocessor Based, Thermo-Blend Classic Series",
+      "databaseProduct": "Heating Mantles with Stirrer, Analogue, Microprocessor Based, Thermo-Blend Classic Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Voltage",
+        "Power (W)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "voltage",
+        "powerRatingW",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Heating Mantles with Stirrer, Digital, Microprocessor Based, Thermo-Blend Edge Series",
+      "databaseProduct": "Heating Mantles with Stirrer, Digital, Microprocessor Based, Thermo-Blend Edge Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Voltage",
+        "Power (W)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "voltage",
+        "powerRatingW",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Heating Mantles with Stirrer, Three Station, Analogue, Microprocessor Based, Thermo-Blend Neo Series",
+      "databaseProduct": "Heating Mantles with Stirrer, Three Station, Analogue, Microprocessor Based, Thermo-Blend Neo Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Voltage",
+        "Power (W)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "voltage",
+        "powerRatingW",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Heat & Stir (Hot Plate), ThermoStir Eco Series",
+      "databaseProduct": "Heat & Stir (Hot Plate), ThermoStir Eco Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Stirring capacity",
+        "Max speed",
+        "Temperature range",
+        "Power (W)",
+        "Voltage",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description",
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "stirringCapacity",
+        "maxSpeed",
+        "temperatureRange",
+        "powerRatingW",
+        "voltage",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Heat & Stir (Hot Plate), ThermoStir Nova Series",
+      "databaseProduct": "Heat & Stir (Hot Plate), ThermoStir Nova Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Stirring capacity",
+        "Max speed",
+        "Max temperature",
+        "Power (W)",
+        "Voltage",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description",
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "stirringCapacity",
+        "maxSpeed",
+        "maxTemperature",
+        "powerRatingW",
+        "voltage",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Hotplate with Magnetic Stirrer, ThermoStir Classic Series",
+      "databaseProduct": "Hotplate with Magnetic Stirrer, ThermoStir Classic Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Voltage",
+        "Power (W)",
+        "Max temperature",
+        "Top plate",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "voltage",
+        "powerRatingW",
+        "maxTemperature",
+        "topPlate",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Hotplate with Magnetic Stirrer, ThermoStir Edge Series",
+      "databaseProduct": "Hotplate with Magnetic Stirrer, ThermoStir Edge Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Voltage",
+        "Power (W)",
+        "Max temperature",
+        "Top plate",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "voltage",
+        "powerRatingW",
+        "maxTemperature",
+        "topPlate",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Hotplate with Magnetic Stirrer, ThermoStir Fusion Series",
+      "databaseProduct": "Hotplate with Magnetic Stirrer, ThermoStir Fusion Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Voltage",
+        "Power (W)",
+        "Max temperature",
+        "Top plate",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "voltage",
+        "powerRatingW",
+        "maxTemperature",
+        "topPlate",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Hot Plate (Microprocessor Based), Analogue, Heat-Mate Classic Series",
+      "databaseProduct": "Hot Plate (Microprocessor Based), Analogue, Heat-Mate Classic Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Voltage",
+        "Power (W)",
+        "Max temperature",
+        "Top plate",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "voltage",
+        "powerRatingW",
+        "maxTemperature",
+        "topPlate",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Soxhlet Extraction Heating Units",
+      "databaseProduct": "Soxhlet Extraction Heating Units",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Crook’s Radiometer (Single)",
+      "databaseProduct": "Crook’s Radiometer (Single)",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "High Power Supply for Spectrum Tubes",
+      "databaseProduct": "High Power Supply for Spectrum Tubes",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Magnetic Stirrers, PTFE Coated",
+      "databaseProduct": "Magnetic Stirrers, PTFE Coated",
+      "expectedColumns": [
+        "Cat. No.",
+        "Length × diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Length × diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "lengthXDiameterMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Spectrum Discharge Tubes",
+      "databaseProduct": "Spectrum Discharge Tubes",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Vortex Mixer, Digital, VeloMix Fusion Series",
+      "databaseProduct": "Vortex Mixer, Digital, VeloMix Fusion Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Speed range",
+        "Speed accuracy",
+        "Motor type",
+        "Input power",
+        "Power (W)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description",
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "speedRange",
+        "speedAccuracy",
+        "motorType",
+        "inputPower",
+        "powerRatingW",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Vortex Mixer, VeloMix Classic Series",
+      "databaseProduct": "Vortex Mixer, VeloMix Classic Series",
+      "expectedColumns": [
+        "Cat. No.",
+        "Voltage",
+        "Power (W)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Power (W)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "voltage",
+        "powerRatingW",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Bunsen Burners",
+      "databaseProduct": "Bunsen Burners",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Meker Burners",
+      "databaseProduct": "Meker Burners",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Filter Holders, 3 Station",
+      "databaseProduct": "Filter Holders, 3 Station",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Rectangular Stands, Black",
+      "databaseProduct": "Rectangular Stands, Black",
+      "expectedColumns": [
+        "Cat. No.",
+        "Stand size (mm)",
+        "Rod length × diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Rod length × diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "standSizeMm",
+        "rodSizeMmLengthDia",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Rectangular Stands, Blue",
+      "databaseProduct": "Rectangular Stands, Blue",
+      "expectedColumns": [
+        "Cat. No.",
+        "Stand size (mm)",
+        "Rod length × diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Rod length × diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "standSizeMm",
+        "rodSizeMmLengthDia",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Test Tube Holder",
+      "databaseProduct": "Test Tube Holder",
+      "expectedColumns": [
+        "Cat. No.",
+        "Maximum test tube diameter",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Maximum test tube diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "forTestTubeMaxDia",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Test Tube Holder with Wooden Handle",
+      "databaseProduct": "Test Tube Holder with Wooden Handle",
+      "expectedColumns": [
+        "Cat. No.",
+        "Maximum test tube diameter",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Maximum test tube diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "forTestTubeMaxDia",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Tongs, for Crucibles, with Bow, MS",
+      "databaseProduct": "Tongs, for Crucibles, with Bow, MS",
+      "expectedColumns": [
+        "Cat. No.",
+        "Stand size (mm)",
+        "Rod length × diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Rod length × diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "standSizeMm",
+        "rodSizeMmLengthDia",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Tripod Stands",
+      "databaseProduct": "Tripod Stands",
+      "expectedColumns": [
+        "Cat. No.",
+        "Stand size (mm)",
+        "Rod length × diameter (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Rod length × diameter (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "standSizeMm",
+        "rodSizeMmLengthDia",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Aspirator Bottles, PP",
+      "databaseProduct": "Aspirator Bottles, PP",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (L)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Capacity (L)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityLitre",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Beakers, Euro Design, PP",
+      "databaseProduct": "Beakers, Euro Design, PP",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Approx. outer diameter × height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter × height (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "outerDiameterXHeightMmApprox",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Carboys",
+      "databaseProduct": "Carboys",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (L)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Capacity (L)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityLitre",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Carboys, with Stopcock",
+      "databaseProduct": "Carboys, with Stopcock",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (L)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Capacity (L)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityLitre",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Conical Flasks, PP",
+      "databaseProduct": "Conical Flasks, PP",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Approx. outer diameter × height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter × height (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "outerDiameterXHeightMmApprox",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Analytical Funnels, PP",
+      "databaseProduct": "Analytical Funnels, PP",
+      "expectedColumns": [
+        "Cat. No.",
+        "Size (mm)",
+        "Approx. outer diameter × height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter × height (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "sizeMm",
+        "outerDiameterXHeightMmApprox",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Separating Funnel Holders",
+      "databaseProduct": "Separating Funnel Holders",
+      "expectedColumns": [
+        "Cat. No.",
+        "Type",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit",
+        "type"
+      ]
+    },
+    {
+      "product": "Measuring Cylinders, Hexagonal Base, PP (6007.100.01)",
+      "databaseProduct": "Measuring Cylinders, Hexagonal Base, PP",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Tolerance (mL)",
+        "Approx. height × diameter",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. height × diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "toleranceMl",
+        "approxHeightXDia",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Measuring Cylinders, Hexagonal Base, PP (6007.102)",
+      "databaseProduct": "Measuring Cylinders, Hexagonal Base, PP",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Tolerance (mL)",
+        "Approx. height × diameter",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. height × diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "toleranceMl",
+        "approxHeightXDia",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Measuring Cylinders, Hexagonal Base, TPX",
+      "databaseProduct": "Measuring Cylinders, Hexagonal Base, TPX",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Tolerance (mL)",
+        "Approx. height × diameter",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. height × diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "toleranceMl",
+        "approxHeightXDia",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Measuring Jugs, Euro Design, with Handle",
+      "databaseProduct": "Measuring Jugs, Euro Design, with Handle",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Approx. outer diameter × height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter × height (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "outerDiameterXHeightMmApprox",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Flask Stands, PP, Universal",
+      "databaseProduct": "Flask Stands, PP, Universal",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Racks, PP, for Micro Centrifuge Tubes",
+      "databaseProduct": "Racks, PP, for Micro Centrifuge Tubes",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Petri-dishes, PP",
+      "databaseProduct": "Petri-dishes, PP",
+      "expectedColumns": [
+        "Cat. No.",
+        "Bottom dish diameter",
+        "Total height with lid",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Bottom dish diameter"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "bottomDishDia",
+        "totalHeightWithLid",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Pipette Stands, PP, Horizontal",
+      "databaseProduct": "Pipette Stands, PP, Horizontal",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Pipette Stands, PP, Vertical",
+      "databaseProduct": "Pipette Stands, PP, Vertical",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Reagent Bottles, HDPE, Amber, Narrow Mouth",
+      "databaseProduct": "Reagent Bottles, HDPE, Amber, Narrow Mouth",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Approx. outer diameter × height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter × height (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "outerDiameterXHeightMmApprox",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Reagent Bottles, HDPE, Amber, Wide Mouth",
+      "databaseProduct": "Reagent Bottles, HDPE, Amber, Wide Mouth",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Approx. outer diameter × height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter × height (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "outerDiameterXHeightMmApprox",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Reagent Bottles, HDPE, White, Narrow Mouth",
+      "databaseProduct": "Reagent Bottles, HDPE, White, Narrow Mouth",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Approx. outer diameter × height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter × height (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "outerDiameterXHeightMmApprox",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Reagent Bottles, HDPE, White, Wide Mouth",
+      "databaseProduct": "Reagent Bottles, HDPE, White, Wide Mouth",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Approx. outer diameter × height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter × height (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "outerDiameterXHeightMmApprox",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Reagent Bottles, LDPE, White, Narrow Mouth",
+      "databaseProduct": "Reagent Bottles, LDPE, White, Narrow Mouth",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Approx. outer diameter × height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter × height (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "outerDiameterXHeightMmApprox",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Reagent Bottles, LDPE, White, Wide Mouth",
+      "databaseProduct": "Reagent Bottles, LDPE, White, Wide Mouth",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Approx. outer diameter × height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter × height (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "outerDiameterXHeightMmApprox",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Reagent Bottles, PP, White, Narrow Mouth",
+      "databaseProduct": "Reagent Bottles, PP, White, Narrow Mouth",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Approx. outer diameter × height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter × height (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "outerDiameterXHeightMmApprox",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Reagent Bottles, PP, White, Wide Mouth",
+      "databaseProduct": "Reagent Bottles, PP, White, Wide Mouth",
+      "expectedColumns": [
+        "Cat. No.",
+        "Capacity (mL)",
+        "Approx. outer diameter × height (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Approx. outer diameter × height (mm)"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "capacityMl",
+        "outerDiameterXHeightMmApprox",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Test Tube Stands, PC, 3 Tier",
+      "databaseProduct": "Test Tube Stands, PC, 3 Tier",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Flask Stands, Universal, Silicon Rubber",
+      "databaseProduct": "Flask Stands, Universal, Silicon Rubber",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Atomizer Bulbs",
+      "databaseProduct": "Atomizer Bulbs",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Hand Protectors, Silicon",
+      "databaseProduct": "Hand Protectors, Silicon",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Sleeves, for Crucibles",
+      "databaseProduct": "Sleeves, for Crucibles",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Ground Glass Thermometers",
+      "databaseProduct": "Ground Glass Thermometers",
+      "expectedColumns": [
+        "Cat. No.",
+        "Range",
+        "Length (mm)",
+        "Scale division",
+        "Installed length (mm)",
+        "Immersion length (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Scale division"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "range",
+        "scale",
+        "installedLengthMm",
+        "immersionLengthMm",
+        "lengthMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "IP/ASTM Glass Thermometers",
+      "databaseProduct": "IP/ASTM Glass Thermometers",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Range",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "range",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "IP/ASTM Glass Thermometers, with Certificate",
+      "databaseProduct": "IP/ASTM Glass Thermometers, with Certificate",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Range",
+        "ASTM No.",
+        "IP No.",
+        "Scale division",
+        "Filling",
+        "Immersion",
+        "Length (mm)",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description",
+        "ASTM No.",
+        "IP No.",
+        "Scale division"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "range",
+        "astmNumber",
+        "ipNumber",
+        "scale",
+        "filling",
+        "immersion",
+        "lengthMm",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Sample Container Bottle (Aluminium) (5303.101)",
+      "databaseProduct": "Sample Container Bottle (Aluminium)",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    },
+    {
+      "product": "Sample Container Bottle (Aluminium) (5503.100)",
+      "databaseProduct": "Sample Container Bottle (Aluminium)",
+      "expectedColumns": [
+        "Cat. No.",
+        "Description",
+        "Pack Unit"
+      ],
+      "missingColumns": [
+        "Description"
+      ],
+      "databaseColumns": [
+        "Cat. No.",
+        "packUnit"
+      ]
+    }
+  ],
+  "incompleteRows": [
+    {
+      "product": "Measuring Cylinders, Hex Base, Class 'A’ with Screw Thread",
+      "expectedRows": 18,
+      "actualRows": 9
+    },
+    {
+      "product": "All Glass Filter Holders, Socket Type, Filtration Assembly",
+      "expectedRows": 5,
+      "actualRows": 3
+    }
+  ],
+  "duplicateProductMatches": [
+    {
+      "databaseProductId": "6b12a138fb039a0987b5e34c",
+      "csvProductNames": [
+        "Density Petroleum Kits, L-50 with First Aid Box, with Certificate — Mercury Free Thermometer",
+        "Density Petroleum Kits, L-50 with First Aid Box, with Certificate — Mercury Thermometer"
+      ]
+    },
+    {
+      "databaseProductId": "6b12a138fb039a0987b5e34a",
+      "csvProductNames": [
+        "Density Petroleum Kits, L-50, with Certificate — Mercury Free Thermometer",
+        "Density Petroleum Kits, L-50, with Certificate — Mercury Thermometer"
+      ]
+    },
+    {
+      "databaseProductId": "6b12a138fb039a0987b5e34b",
+      "csvProductNames": [
+        "Density Petroleum Kits, M-50 with First Aid Box, with Certificate — Mercury Free Thermometer",
+        "Density Petroleum Kits, M-50 with First Aid Box, with Certificate — Mercury Thermometer"
+      ]
+    },
+    {
+      "databaseProductId": "6b12a138fb039a0987b5e349",
+      "csvProductNames": [
+        "Density Petroleum Kits, M-50, with Certificate — Mercury Free Thermometer",
+        "Density Petroleum Kits, M-50, with Certificate — Mercury Thermometer"
+      ]
+    },
+    {
+      "databaseProductId": "6b12557630f0333f452da786",
+      "csvProductNames": [
+        "Adapters, Receiver, Angled, with Vacuum Tubing (1011.100)",
+        "Adapters, Receiver, Angled, with Vacuum Tubing (1011.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12558430f0333f452daa87",
+      "csvProductNames": [
+        "Rotaflow (PTFE Needle Valve) Stopcocks (6700.100)",
+        "Rotaflow (PTFE Needle Valve) Stopcocks (6703.100)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12558430f0333f452daabd",
+      "csvProductNames": [
+        "Spare Flasks, for 47mm Filtration Assembly",
+        "Spare Flasks, for Filtration Assembly"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556330f0333f452d9a4c",
+      "csvProductNames": [
+        "Boiling Flasks, Flat Bottom, Clear Single Neck, with Socket (3801.100)",
+        "Boiling Flasks, Flat Bottom, Clear Single Neck, with Socket (3801.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12554b30f0333f452d9378",
+      "csvProductNames": [
+        "Bottles, Specific Gravity (1416.100.01)",
+        "Bottles, Specific Gravity (1416.102)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12554c30f0333f452d93cb",
+      "csvProductNames": [
+        "Heads for Sintered Wash Bottles",
+        "Sintered Wash Bottle Heads"
+      ]
+    },
+    {
+      "databaseProductId": "6b12555430f0333f452d96c3",
+      "csvProductNames": [
+        "Measuring Cylinders, Hex Base, Class 'A’ with Screw Thread",
+        "Measuring Cylinders, Hex Base, Class 'B’ with Screw Thread"
+      ]
+    },
+    {
+      "databaseProductId": "6b12555430f0333f452d96e7",
+      "csvProductNames": [
+        "Measuring Cylinders, Hexagonal Base, ASTM, Class 'A’ (2400.105.01)",
+        "Measuring Cylinders, Hexagonal Base, ASTM, Class 'A’ (2401.100.01)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12555530f0333f452d9799",
+      "csvProductNames": [
+        "Mixing Cylinders, Hexagonal Base, Class 'A' (2403.100.01)",
+        "Mixing Cylinders, Hexagonal Base, Class 'A' (2403.103.01)",
+        "Mixing Cylinders, Hexagonal Base, Class 'A' (2403.106.01)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556230f0333f452d9a0f",
+      "csvProductNames": [
+        "Water Stills, with Chromium Plated Heater (3056.100)",
+        "Water Stills, with Chromium Plated Heater (3057.100)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556b30f0333f452da439",
+      "csvProductNames": [
+        "All Glass Filter Holders, Socket Type, Filtration Assembly",
+        "Clamp for Filtration Assembly"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556b30f0333f452da10c",
+      "csvProductNames": [
+        "Buchner Funnels, with Sintered Disc (6404.101.01A)",
+        "Buchner Funnels, with Sintered Disc (6404.109.01A)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556e30f0333f452da4fb",
+      "csvProductNames": [
+        "Separating Funnels, Graduated, with PTFE Stopcock (4007.100)",
+        "Separating Funnels, Graduated, with PTFE Stopcock (4007.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556f30f0333f452da50c",
+      "csvProductNames": [
+        "Separating Funnels, with Glass Stopcock (4004.100)",
+        "Separating Funnels, with Glass Stopcock (4004.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556f30f0333f452da526",
+      "csvProductNames": [
+        "Separating Funnels, with PTFE Stopcock (4006.100)",
+        "Separating Funnels, with PTFE Stopcock (4006.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556f30f0333f452da538",
+      "csvProductNames": [
+        "Separating Funnels, with Rotaflow Stopcock (4005.100)",
+        "Separating Funnels, with Rotaflow Stopcock (4005.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12557130f0333f452da5fe",
+      "csvProductNames": [
+        "Volumetric Pipettes, One Mark, ASTM, Class 'A’ (5800.103)",
+        "Volumetric Pipettes, One Mark, ASTM, Class 'A’ (5800.104)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556530f0333f452d9c0e",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Class 'A’ (3602.100)",
+        "Volumetric Flasks, Amber, Class 'A’ (3602.102)",
+        "Volumetric Flasks, Amber, Class 'A’ (3602.118)",
+        "Volumetric Flasks, Amber, Class 'A’ (3602.120)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556530f0333f452d9c4d",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Class 'A’ ASTM (3602.104.01)",
+        "Volumetric Flasks, Amber, Class 'A’ ASTM (3602.106.01)",
+        "Volumetric Flasks, Amber, Class 'A’ ASTM (3602.115.01)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556630f0333f452d9c96",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Class 'A’ Colour Coded (3602.101)",
+        "Volumetric Flasks, Amber, Class 'A’ Colour Coded (3602.119)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556630f0333f452d9cb7",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Class 'A’ Wide Mouth (3603.104)",
+        "Volumetric Flasks, Amber, Class 'A’ Wide Mouth (3603.106)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556630f0333f452d9d0b",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Class 'B’ (3602.103)",
+        "Volumetric Flasks, Amber, Class 'B’ (3602.121)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556630f0333f452d9d2c",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Class 'B’ ASTM (3602.113)",
+        "Volumetric Flasks, Amber, Class 'B’ ASTM (3602.114)",
+        "Volumetric Flasks, Amber, Class 'B’ ASTM (3602.117)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556730f0333f452d9d51",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, USP, Class 'A’ (3602.108)",
+        "Volumetric Flasks, Amber, USP, Class 'A’ (3602.109)",
+        "Volumetric Flasks, Amber, USP, Class 'A’ (3602.122)",
+        "Volumetric Flasks, Amber, USP, Class 'A’ (3602.123)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556730f0333f452d9d9f",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Wide Mouth Class 'A’ ASTM (3602.104.02)",
+        "Volumetric Flasks, Amber, Wide Mouth Class 'A’ ASTM (3602.106.02)",
+        "Volumetric Flasks, Amber, Wide Mouth Class 'A’ ASTM (3602.115.02)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556730f0333f452d9d80",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'A’ (3603.100)",
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'A’ (3603.102)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556730f0333f452d9ddf",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ (3603.103)",
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ (3603.109)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556a30f0333f452da07d",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ ASTM (3600.117)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ ASTM (3600.109)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ ASTM (3600.114)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ ASTM (3600.117)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556730f0333f452d9dfe",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ ASTM (3602.113)",
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ ASTM (3602.114)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556730f0333f452d9e17",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’ (3603.107)",
+        "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’ (3603.108)",
+        "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’ (3603.122)",
+        "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’ (3603.123)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556830f0333f452d9e6a",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Class 'A’ (3600.100)",
+        "Volumetric Flasks, Clear, Class 'A’ (3600.102)",
+        "Volumetric Flasks, Clear, Class 'A’ (3600.118)",
+        "Volumetric Flasks, Clear, Class 'A’ (3600.120)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556830f0333f452d9ea9",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Class 'A’ ASTM (3600.104.01)",
+        "Volumetric Flasks, Clear, Class 'A’ ASTM (3600.105.01)",
+        "Volumetric Flasks, Clear, Class 'A’ ASTM (3600.115.01)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556830f0333f452d9f39",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Class 'A’ with Screw Cap (3600.110)",
+        "Volumetric Flasks, Clear, Class 'A’ with Screw Cap (3600.111)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556930f0333f452d9f52",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Class 'B’ (3600.103)",
+        "Volumetric Flasks, Clear, Class 'B’ (3600.121)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556930f0333f452d9f73",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Class 'B’ ASTM (3600.109)",
+        "Volumetric Flasks, Clear, Class 'B’ ASTM (3600.114)",
+        "Volumetric Flasks, Clear, Class 'B’ ASTM (3600.117)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556830f0333f452d9ef4",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Class ‘A’ Colour Coded (3600.101)",
+        "Volumetric Flasks, Clear, Class ‘A’ Colour Coded (3600.119)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556930f0333f452d9fa8",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, USP, Class 'A’ (3600.107)",
+        "Volumetric Flasks, Clear, USP, Class 'A’ (3600.108)",
+        "Volumetric Flasks, Clear, USP, Class 'A’ (3600.122)",
+        "Volumetric Flasks, Clear, USP, Class 'A’ (3600.123)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556930f0333f452d9fd7",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ (3601.100)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ (3601.102)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ (3601.104)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ (3601.106)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556930f0333f452da012",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ ASTM (3600.104.02)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ ASTM (3600.105.02)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ ASTM (3600.115.02)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556930f0333f452da03f",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ Colour Coded (3601.101)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ Colour Coded (3601.105)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556a30f0333f452da05e",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ (3601.103)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ (3601.109)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556a30f0333f452da095",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’ (3601.107)",
+        "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’ (3601.108)",
+        "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’ (3601.122)",
+        "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’ (3601.123)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12559c30f0333f452db06e",
+      "csvProductNames": [
+        "Tongs (5223.100)",
+        "Tongs, for Beakers, SS"
+      ]
+    },
+    {
+      "databaseProductId": "6b12559c30f0333f452db08b",
+      "csvProductNames": [
+        "Tongs (5224.100)",
+        "Tongs, Straight"
+      ]
+    },
+    {
+      "databaseProductId": "6b12559e30f0333f452db0f4",
+      "csvProductNames": [
+        "Measuring Cylinders, Hexagonal Base, PP (6007.100.01)",
+        "Measuring Cylinders, Hexagonal Base, PP (6007.102)"
+      ]
+    },
+    {
+      "databaseProductId": "6b1255b630f0333f452db796",
+      "csvProductNames": [
+        "Closed Cup Thermometers (CCT) (7211.100)",
+        "Closed Cup Thermometers (CCT) (7211.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b1255b430f0333f452db772",
+      "csvProductNames": [
+        "Hygrometers, Wet & Dry Bulb",
+        "Hygrometers, Wet & Dry Bulb, with Certificate"
+      ]
+    },
+    {
+      "databaseProductId": "6b1255b730f0333f452db7bd",
+      "csvProductNames": [
+        "Sample Container Bottle (Aluminium) (5303.101)",
+        "Sample Container Bottle (Aluminium) (5503.100)"
+      ]
+    }
+  ]
+}

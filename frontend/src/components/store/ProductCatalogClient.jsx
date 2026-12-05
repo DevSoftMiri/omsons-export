@@ -65,6 +65,7 @@ export default function ProductCatalogClient({
   const initialCategory = isCategoryPage
     ? defaultCategory
     : searchParams.get("category") || defaultCategory;
+  const initialMainCategory = searchParams.get("mainCategory") || "";
   const initialPage = normalizePageParam(searchParams.get("page"));
   const initialLimit = normalizeLimitParam(searchParams.get("limit"));
 
@@ -72,6 +73,7 @@ export default function ProductCatalogClient({
   const [query, setQuery] = useState(initialQuery);
   const [searchType, setSearchType] = useState(initialSearchType);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [selectedMainCategory, setSelectedMainCategory] = useState(initialMainCategory);
   const [page, setPage] = useState(initialPage);
   const [itemsPerPage, setItemsPerPage] = useState(initialLimit);
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
@@ -224,7 +226,10 @@ export default function ProductCatalogClient({
     () => selectedCategory === "all" ? products : products.filter((product) => product.category?.slug === selectedCategory),
     [products, selectedCategory]
   );
-  const filterGroups = useMemo(() => buildFilterGroups(availableProducts), [availableProducts]);
+  const filterGroups = useMemo(
+    () => buildFilterGroups(availableProducts, !isCategoryPage),
+    [availableProducts, isCategoryPage]
+  );
 
   useEffect(() => {
     const activeGroup = categoryTree.find((group) => group.active);
@@ -255,7 +260,18 @@ export default function ProductCatalogClient({
   const filteredProducts = useMemo(() => {
     let result = [...products];
 
-    if (selectedCategory !== "all") result = result.filter((product) => product.category?.slug === selectedCategory);
+    if (selectedMainCategory) {
+      const mainGroup = categoryTree.find((group) => group.slug === selectedMainCategory);
+      const childSlugs = new Set((mainGroup?.children || []).map((category) => category.slug));
+      const parentLabel = normalizeCategoryName(mainGroup?.label || selectedMainCategory.replace(/-/g, " "));
+      const parentMatches = result.filter((product) => normalizeCategoryName(product.parentCategory) === parentLabel).length;
+      result = result.filter((product) => {
+        const productParent = normalizeCategoryName(product.parentCategory);
+        return parentMatches ? productParent === parentLabel : childSlugs.has(product.category?.slug);
+      });
+    } else if (selectedCategory !== "all") {
+      result = result.filter((product) => product.category?.slug === selectedCategory);
+    }
 
     result = result.filter((product) => Object.entries(activeFilters).every(([key, values]) => {
       if (!values?.length) return true;
@@ -286,7 +302,7 @@ export default function ProductCatalogClient({
     }
 
     return result;
-  }, [products, query, searchType, selectedCategory, activeFilters]);
+  }, [products, query, searchType, selectedCategory, selectedMainCategory, activeFilters, categoryTree]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / itemsPerPage));
   const safePage = Math.min(page, totalPages);
@@ -325,6 +341,10 @@ export default function ProductCatalogClient({
       params.set("category", selectedCategory);
     }
 
+    if (selectedMainCategory) {
+      params.set("mainCategory", selectedMainCategory);
+    }
+
     if (safePage > 1) {
       params.set("page", String(safePage));
     }
@@ -350,6 +370,7 @@ export default function ProductCatalogClient({
     selectedCategory,
     safePage,
     defaultCategory,
+    selectedMainCategory,
     itemsPerPage,
   ]);
 
@@ -376,10 +397,27 @@ export default function ProductCatalogClient({
     }
 
     startTransition(() => {
+      setSelectedMainCategory("");
       setSelectedCategory(slug);
       setPage(1);
       setIsFilterDrawerOpen(false);
     });
+  }
+
+  function handleMainCategory(group) {
+    if (isCategoryPage) {
+      router.push(`${appRoutes.products}?mainCategory=${encodeURIComponent(group.slug)}`, { scroll: true });
+      return;
+    }
+
+    startTransition(() => {
+      setSelectedMainCategory(group.slug);
+      setSelectedCategory("all");
+      setPage(1);
+      setActiveFilters({});
+      setIsFilterDrawerOpen(false);
+    });
+    setExpandedMainCategories((current) => ({ ...current, [group.slug]: true }));
   }
 
   function resetPageScroll() {
@@ -411,6 +449,7 @@ export default function ProductCatalogClient({
     startTransition(() => {
       setQuery("");
       setSearchType("all");
+      setSelectedMainCategory("");
       setSelectedCategory(defaultCategory);
       setPage(1);
       setItemsPerPage(PAGE_SIZE_OPTIONS[0]);
@@ -421,8 +460,9 @@ export default function ProductCatalogClient({
   }
 
   const activeCategoryLabel =
+    categoryTree.find((group) => group.slug === selectedMainCategory)?.label ||
     categoryOptions.find((item) => item.slug === selectedCategory)?.label || title;
-  const displayedTitle = selectedCategory === "all" ? title : activeCategoryLabel;
+  const displayedTitle = selectedMainCategory || selectedCategory !== "all" ? activeCategoryLabel : title;
   const startIndex = filteredProducts.length ? (safePage - 1) * itemsPerPage + 1 : 0;
   const endIndex = filteredProducts.length
     ? Math.min(safePage * itemsPerPage, filteredProducts.length)
@@ -449,15 +489,6 @@ export default function ProductCatalogClient({
           </p>
         </div>
 
-        <div className={styles.toolbar}>
-          <button
-            type="button"
-            className={styles.filterToggle}
-            onClick={() => setIsFilterDrawerOpen(true)}
-          >
-            Open Filters
-          </button>
-        </div>
       </section>
 
       <section className={styles.layout}>
@@ -485,7 +516,7 @@ export default function ProductCatalogClient({
               <div className={styles.categoryScroller}>
                 {categoryTree.map((group) => <div key={group.slug} className={styles.categoryBranch}>
                   {group.slug === "all" ? <button type="button" className={`${styles.mainCategoryButton} ${selectedCategory === "all" ? styles.mainCategoryActive : ""}`} onClick={() => handleCategory("all")}><span>{group.label}</span><span className={styles.count}>{group.count}</span></button> : <>
-                  <button type="button" className={`${styles.mainCategoryButton} ${group.active ? styles.mainCategoryActive : ""}`} onClick={() => setExpandedMainCategories((current) => ({ ...current, [group.slug]: !current[group.slug] }))}>
+                  <button type="button" className={`${styles.mainCategoryButton} ${group.active || selectedMainCategory === group.slug ? styles.mainCategoryActive : ""}`} onClick={() => handleMainCategory(group)}>
                     <span>{group.label}</span><span className={styles.expandIcon}>{expandedMainCategories[group.slug] ? "−" : "+"}</span>
                   </button>
                   {expandedMainCategories[group.slug] ? <div className={styles.subcategoryList}>
@@ -495,6 +526,30 @@ export default function ProductCatalogClient({
                   </>}
                 </div>)}
               </div>
+            </div>
+
+            <div className={styles.mobileFilterPanel}>
+              <h2 className={styles.mobileFilterTitle}>Product Filters</h2>
+              {filterGroups.map((group) => (
+                <div key={`mobile-${group.key}`} className={styles.mobileFilterGroup}>
+                  <h3>{group.label}</h3>
+                  {group.options.map((option) => (
+                    <label key={`mobile-${group.key}-${option.value}`} className={styles.filterOption}>
+                      <input
+                        type="checkbox"
+                        checked={activeFilters[group.key]?.includes(option.value) || false}
+                        onChange={() => setActiveFilters((current) => {
+                          const next = new Set(current[group.key] || []);
+                          next.has(option.value) ? next.delete(option.value) : next.add(option.value);
+                          return { ...current, [group.key]: [...next] };
+                        })}
+                      />
+                      <span>{option.label}</span>
+                      <small>{option.count}</small>
+                    </label>
+                  ))}
+                </div>
+              ))}
             </div>
 
           </aside>
@@ -512,6 +567,9 @@ export default function ProductCatalogClient({
         <div className={styles.results}>
           <div ref={filterBarRef} className={styles.filterBar}>
             <span className={styles.filterBarTitle}>Filters</span>
+            <button type="button" className={styles.mobileFilterButton} onClick={() => setIsFilterDrawerOpen(true)}>Filters</button>
+            <button type="button" className={styles.mobileFilterButton} onClick={() => setIsFilterDrawerOpen(true)}>Categories</button>
+            <button type="button" className={styles.clearFilters} onClick={() => { setActiveFilters({}); setQuery(""); setIsSearchOpen(false); setOpenFilterGroup(""); }}>Clear all</button>
             {filterGroups.map((group) => <div key={group.key} className={styles.filterDropdown}>
               <button type="button" className={`${styles.filterDropdownButton} ${activeFilters[group.key]?.length ? styles.filterDropdownActive : ""}`} onClick={() => { setIsSearchOpen(false); setOpenFilterGroup((current) => current === group.key ? "" : group.key); }}>{group.label}<span className={styles.filterChevron} aria-hidden="true" /></button>
               {openFilterGroup === group.key ? <div className={styles.filterDropdownMenu}>{group.options.map((option) => <label key={option.value} className={styles.filterOption}><input type="checkbox" checked={activeFilters[group.key]?.includes(option.value) || false} onChange={() => setActiveFilters((current) => { const next = new Set(current[group.key] || []); next.has(option.value) ? next.delete(option.value) : next.add(option.value); return { ...current, [group.key]: [...next] }; })} /><span>{option.label}</span><small>{option.count}</small></label>)}</div> : null}
@@ -533,7 +591,6 @@ export default function ProductCatalogClient({
                 <p className={styles.searchHint}>Search by product name, catalogue number, or specification.</p>
               </div> : null}
             </div>
-            <button type="button" className={styles.clearFilters} onClick={() => { setActiveFilters({}); setQuery(""); setIsSearchOpen(false); setOpenFilterGroup(""); }}>Clear all</button>
           </div>
           {showComparisonPanel ? (
             <section className={styles.comparisonCard} aria-label="Product comparison">
@@ -634,7 +691,7 @@ export default function ProductCatalogClient({
 
           <div className={styles.resultsBar}>
             <div className={styles.resultsSummary}>
-              <strong>{selectedCategory === "all" && !query.trim() && !Object.keys(activeFilters).length
+              <strong>{selectedCategory === "all" && !selectedMainCategory && !query.trim() && !Object.keys(activeFilters).length
                 ? totalProducts.toLocaleString()
                 : filteredProducts.length.toLocaleString()}</strong>
               <span>
@@ -800,6 +857,37 @@ function buildHeaderCategoryTree(navbars, products, categories, selectedCategory
     group.count += category.count;
     group.active ||= category.slug === selectedCategory;
   }
+
+  // Keep every configured main category visible even when a navbar child
+  // label does not exactly match the database category label.
+  for (const mainLabel of MAIN_CATEGORIES) {
+    const mainName = normalizeCategoryName(mainLabel);
+    const childSlugs = new Set(
+      products
+        .filter((product) => normalizeCategoryName(product.parentCategory) === mainName)
+        .map((product) => product.category?.slug)
+        .filter(Boolean)
+    );
+    const children = categories.filter((category) => childSlugs.has(category.slug));
+    const existing = groups.find((group) => normalizeCategoryName(group.label) === mainName);
+    if (existing) {
+      const known = new Set(existing.children.map((child) => child.slug));
+      children.forEach((child) => {
+        if (!known.has(child.slug)) existing.children.push(child);
+      });
+      existing.count = products.filter((product) => childSlugs.has(product.category?.slug)).length;
+      existing.active ||= existing.children.some((child) => child.slug === selectedCategory);
+    } else {
+      groups.push({
+        slug: mainLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        label: mainLabel,
+        count: products.filter((product) => childSlugs.has(product.category?.slug)).length,
+        children,
+        active: children.some((child) => child.slug === selectedCategory),
+      });
+    }
+  }
+
   const totalCatalogueCount = categories.filter((item) => item.slug !== "all").reduce((total, item) => total + (Number(item.count) || 0), 0);
   return [{ slug: "all", label: "All Products", count: totalCatalogueCount || products.length, children: [], active: selectedCategory === "all" }, ...groups];
 }
@@ -839,15 +927,22 @@ function inferMainCategory(slug, label) {
   return match ? MAIN_CATEGORIES.find((name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === match[0]) || match[0] : label;
 }
 
-function buildFilterGroups(products) {
-  const fields = Object.entries(FILTER_ALIASES).map(([key, names]) => [key, key.replace(/\b\w/g, (letter) => letter.toUpperCase()), names]);
+function buildFilterGroups(products, includeCategory = true) {
+  const fields = Object.entries(FILTER_ALIASES)
+    .filter(([key]) => includeCategory || key !== "category")
+    .map(([key, names]) => [key, key.replace(/\b\w/g, (letter) => letter.toUpperCase()), names]);
   const hiddenColumns = new Set([
     "cat no", "cat. no.", "catalogue number", "catalogue no", "catalogue series",
-    "capacity", "capacity ml", "pack quantity", "pack unit",
+    "pack quantity", "pack unit",
   ]);
   const dynamicColumns = [...new Set(products.flatMap((product) => product.tableColumns || []))]
-    .filter((column) => !hiddenColumns.has(String(column).toLowerCase().trim()))
-    .map((column) => [column.toLowerCase(), column, [column.toLowerCase()]]);
+    .map((column) => {
+      const label = String(column || "").trim();
+      const normalized = normalizeFilterKey(label);
+      const matchingField = fields.find(([, , aliases]) => aliases.some((alias) => normalizeFilterKey(alias) === normalized));
+      return matchingField || [normalized, label, [label]];
+    })
+    .filter(([key]) => !hiddenColumns.has(key));
   fields.push(...dynamicColumns.filter(([key]) => !fields.some(([fieldKey]) => fieldKey === key)));
   const groups = fields.map(([key, label, aliases]) => {
     const counts = new Map();
@@ -856,7 +951,7 @@ function buildFilterGroups(products) {
       [...new Set(values.map((value) => String(value).trim()).filter(Boolean))].forEach((value) => counts.set(value, (counts.get(value) || 0) + 1));
     });
     const optionLimit = key === "category" ? 40 : 12;
-    return { key, label: formatFilterLabel(label), options: [...counts.entries()].sort().slice(0, optionLimit).map(([value, count]) => ({ value, label: value, count })) };
+      return { key, label: formatFilterLabel(label), options: [...counts.entries()].sort(([left], [right]) => left.localeCompare(right, undefined, { numeric: true })).slice(0, optionLimit).map(([value, count]) => ({ value, label: value, count })) };
   }).filter((group) => group.options.length > 1);
 
   // Keep the horizontal bar focused on the fields buyers use most often.
@@ -876,6 +971,14 @@ function buildFilterGroups(products) {
       return (leftIndex < 0 ? 100 : leftIndex) - (rightIndex < 0 ? 100 : rightIndex) || left.label.localeCompare(right.label);
     })
     .slice(0, 6);
+}
+
+function normalizeFilterKey(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[._-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function formatFilterLabel(label) {

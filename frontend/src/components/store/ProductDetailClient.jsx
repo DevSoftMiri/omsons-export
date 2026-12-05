@@ -228,7 +228,6 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
           <div className={`${styles.centerColumn} ${styles.referenceProductCard}`}>
             <div className={styles.taxonomy}>
               {product.subcategory || product.category?.name ? <span>{product.subcategory || product.category.name}</span> : null}
-              {product.catalogueSeries ? <span>{product.catalogueSeries}</span> : null}
             </div>
 
             <h1 className={styles.title}>{product.name}</h1>
@@ -238,26 +237,6 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                 {product.subcategory || product.parentCategory}
                 {product.catalogueSeries ? ` · ${product.catalogueSeries}` : ""}
               </p>
-            ) : null}
-
-            {heroSummarySection?.title ? (
-              <p className={styles.heroSubheading}>{heroSummarySection.title}</p>
-            ) : null}
-
-            {heroSummarySection?.paragraph ? (
-              <div className={styles.summaryCopy}>
-                {heroSummarySection.paragraph
-                  .split(/\n+/)
-                  .map((paragraph) => paragraph.trim())
-                  .filter(Boolean)
-                  .map((paragraph, index) => (
-                    <p key={`${paragraph}-${index}`} className={styles.intro}>
-                      {paragraph}
-                    </p>
-                  ))}
-              </div>
-            ) : product.description ? (
-              <p className={styles.intro}>{product.description}</p>
             ) : null}
 
             {product.sterilityDescription ? (

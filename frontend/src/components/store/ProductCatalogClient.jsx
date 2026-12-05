@@ -77,9 +77,10 @@ export default function ProductCatalogClient({
   const [page, setPage] = useState(initialPage);
   const [itemsPerPage, setItemsPerPage] = useState(initialLimit);
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
+  const [mobileDrawerMode, setMobileDrawerMode] = useState("categories");
   const [showDifferencesOnly, setShowDifferencesOnly] = useState(false);
   const [activeFilters, setActiveFilters] = useState({});
-  const [expandedMainCategories, setExpandedMainCategories] = useState({ "lab-glassware": true });
+  const [expandedMainCategories, setExpandedMainCategories] = useState({});
   const [openFilterGroup, setOpenFilterGroup] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [nextCursor, setNextCursor] = useState(initialPagination.nextCursor || null);
@@ -232,13 +233,6 @@ export default function ProductCatalogClient({
   );
 
   useEffect(() => {
-    const activeGroup = categoryTree.find((group) => group.active);
-    if (activeGroup) {
-      setExpandedMainCategories((current) => current[activeGroup.slug] ? current : { ...current, [activeGroup.slug]: true });
-    }
-  }, [categoryTree]);
-
-  useEffect(() => {
     const openMatchingCategory = (event) => {
       const requestedSlug = String(event.detail?.slug || "");
       const group = categoryTree.find((item) => item.slug === requestedSlug);
@@ -378,6 +372,7 @@ export default function ProductCatalogClient({
     resetPageScroll();
 
     if (isCategoryPage) {
+      setIsFilterDrawerOpen(false);
       const destination = slug === "all" ? appRoutes.products : appRoutes.category(slug);
       const params = new URLSearchParams();
 
@@ -406,6 +401,7 @@ export default function ProductCatalogClient({
 
   function handleMainCategory(group) {
     if (isCategoryPage) {
+      setIsFilterDrawerOpen(false);
       router.push(`${appRoutes.products}?mainCategory=${encodeURIComponent(group.slug)}`, { scroll: true });
       return;
     }
@@ -495,7 +491,7 @@ export default function ProductCatalogClient({
         <div className={styles.sidebarColumn}>
           <aside
             ref={sidebarRef}
-            className={`${styles.sidebar} ${isFilterDrawerOpen ? styles.sidebarOpen : ""}`}
+            className={`${styles.sidebar} ${isFilterDrawerOpen ? styles.sidebarOpen : ""} ${mobileDrawerMode === "filters" ? styles.sidebarModeFilters : styles.sidebarModeCategories}`}
             aria-label="Product filters"
           >
             <div className={styles.sidebarHeader}>
@@ -530,7 +526,7 @@ export default function ProductCatalogClient({
 
             <div className={styles.mobileFilterPanel}>
               <h2 className={styles.mobileFilterTitle}>Product Filters</h2>
-              {filterGroups.map((group) => (
+              {filterGroups.length ? filterGroups.map((group) => (
                 <div key={`mobile-${group.key}`} className={styles.mobileFilterGroup}>
                   <h3>{group.label}</h3>
                   {group.options.map((option) => (
@@ -549,7 +545,7 @@ export default function ProductCatalogClient({
                     </label>
                   ))}
                 </div>
-              ))}
+              )) : <p className={styles.mobileFilterEmpty}>No filters are available for these products yet.</p>}
             </div>
 
           </aside>
@@ -567,8 +563,8 @@ export default function ProductCatalogClient({
         <div className={styles.results}>
           <div ref={filterBarRef} className={styles.filterBar}>
             <span className={styles.filterBarTitle}>Filters</span>
-            <button type="button" className={styles.mobileFilterButton} onClick={() => setIsFilterDrawerOpen(true)}>Filters</button>
-            <button type="button" className={styles.mobileFilterButton} onClick={() => setIsFilterDrawerOpen(true)}>Categories</button>
+            <button type="button" className={styles.mobileFilterButton} onClick={() => { setMobileDrawerMode("filters"); setIsFilterDrawerOpen(true); }}>Filters</button>
+            <button type="button" className={styles.mobileFilterButton} onClick={() => { setMobileDrawerMode("categories"); setIsFilterDrawerOpen(true); }}>Categories</button>
             <button type="button" className={styles.clearFilters} onClick={() => { setActiveFilters({}); setQuery(""); setIsSearchOpen(false); setOpenFilterGroup(""); }}>Clear all</button>
             {filterGroups.map((group) => <div key={group.key} className={styles.filterDropdown}>
               <button type="button" className={`${styles.filterDropdownButton} ${activeFilters[group.key]?.length ? styles.filterDropdownActive : ""}`} onClick={() => { setIsSearchOpen(false); setOpenFilterGroup((current) => current === group.key ? "" : group.key); }}>{group.label}<span className={styles.filterChevron} aria-hidden="true" /></button>
@@ -952,7 +948,7 @@ function buildFilterGroups(products, includeCategory = true) {
     });
     const optionLimit = key === "category" ? 40 : 12;
       return { key, label: formatFilterLabel(label), options: [...counts.entries()].sort(([left], [right]) => left.localeCompare(right, undefined, { numeric: true })).slice(0, optionLimit).map(([value, count]) => ({ value, label: value, count })) };
-  }).filter((group) => group.options.length > 1);
+  }).filter((group) => group.options.length > 0);
 
   // Keep the horizontal bar focused on the fields buyers use most often.
   // Remaining technical columns stay available through product details.

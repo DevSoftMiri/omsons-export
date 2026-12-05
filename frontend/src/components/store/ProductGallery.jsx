@@ -5,10 +5,15 @@ import styles from "./ProductGallery.module.css";
 
 export default function ProductGallery({ product }) {
   const images = useMemo(() => {
+    const primaryImage = String(product.imageUrl || "").trim();
     const galleryImages = Array.isArray(product.galleryImages)
       ? product.galleryImages.filter((image) => String(image || "").trim())
       : [];
-    const combined = [product.imageUrl, ...galleryImages].filter((image) => String(image || "").trim());
+    // imageUrl is the catalogue's authoritative product image. Older records
+    // may still contain guessed gallery images from the previous importer.
+    // Prefer the primary image so unrelated thumbnails cannot leak onto the
+    // product page; retain gallery images only when no primary image exists.
+    const combined = primaryImage ? [primaryImage] : galleryImages;
     return [...new Set(combined)].length
       ? [...new Set(combined)]
       : ["/omsons-germany-logo.png"];

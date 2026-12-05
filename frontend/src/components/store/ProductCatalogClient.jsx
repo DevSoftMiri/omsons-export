@@ -44,7 +44,7 @@ const FILTER_ALIASES = {
 };
 
 export default function ProductCatalogClient({
-  products = [],
+  products: initialProducts = [],
   categories = [],
   navbars = [],
   title = "All Products",
@@ -52,6 +52,7 @@ export default function ProductCatalogClient({
   activeCategorySlug = "all",
   showComparison = true,
   comparisonCategorySlug = COMPARISON_CATEGORY_SLUG,
+  initialPagination = {},
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -67,6 +68,7 @@ export default function ProductCatalogClient({
   const initialPage = normalizePageParam(searchParams.get("page"));
   const initialLimit = normalizeLimitParam(searchParams.get("limit"));
 
+  const [products, setProducts] = useState(initialProducts);
   const [query, setQuery] = useState(initialQuery);
   const [searchType, setSearchType] = useState(initialSearchType);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
@@ -77,19 +79,91 @@ export default function ProductCatalogClient({
   const [activeFilters, setActiveFilters] = useState({});
   const [expandedMainCategories, setExpandedMainCategories] = useState({ "lab-glassware": true });
   const [openFilterGroup, setOpenFilterGroup] = useState("");
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [nextCursor, setNextCursor] = useState(initialPagination.nextCursor || null);
+  const [totalProducts, setTotalProducts] = useState(Number(initialPagination.total) || initialProducts.length);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const hasHydratedCatalogue = useRef(!initialPagination.nextCursor);
   const sidebarRef = useRef(null);
   const filterBarRef = useRef(null);
 
+  async function loadMoreProducts() {
+    if (!nextCursor || isLoadingMore) return;
+    setIsLoadingMore(true);
+    try {
+      const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api";
+      const response = await fetch(`${apiBase}/products?limit=24&cursor=${encodeURIComponent(nextCursor)}`);
+      if (!response.ok) throw new Error("Unable to load more products");
+      const data = await response.json();
+      setNextCursor(data.pagination?.nextCursor || null);
+      setTotalProducts(Number(data.pagination?.total) || totalProducts);
+      // Keep existing order and avoid duplicate cards if a request is retried.
+      setProducts((current) => {
+        const existing = new Set(current.map((product) => product.slug));
+        return [...current, ...(data.products || []).filter((product) => !existing.has(product.slug))];
+      });
+    } catch (error) {
+      console.error("Unable to load more products:", error);
+    } finally {
+      setIsLoadingMore(false);
+    }
+  }
+
   useEffect(() => {
-    if (!openFilterGroup) return undefined;
+    // The first render stays small, but client-side search/filtering must work
+    // against the complete catalogue rather than only the first API chunk.
+    const needsCompleteCatalogue = Boolean(nextCursor);
+    if (!needsCompleteCatalogue || hasHydratedCatalogue.current || !nextCursor) return undefined;
+
+    let cancelled = false;
+    const hydrateCatalogue = async () => {
+      setIsLoadingMore(true);
+      const loaded = [];
+      let cursor = nextCursor;
+      try {
+        while (cursor && !cancelled) {
+          const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api";
+          const response = await fetch(`${apiBase}/products?limit=48&variants=1&cursor=${encodeURIComponent(cursor)}`);
+          if (!response.ok) throw new Error("Unable to load catalogue filters");
+          const data = await response.json();
+          loaded.push(...(data.products || []));
+          cursor = data.pagination?.nextCursor || null;
+        }
+        if (!cancelled) {
+          setProducts((current) => {
+            const existing = new Set(current.map((product) => product.slug));
+            return [...current, ...loaded.filter((product) => !existing.has(product.slug))];
+          });
+          setNextCursor(null);
+          hasHydratedCatalogue.current = true;
+        }
+      } catch (error) {
+        console.error("Unable to load catalogue filters:", error);
+      } finally {
+        if (!cancelled) setIsLoadingMore(false);
+      }
+    };
+
+    hydrateCatalogue();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeFilters, defaultCategory, nextCursor, query, selectedCategory]);
+
+  useEffect(() => {
+    if (!openFilterGroup && !isSearchOpen) return undefined;
 
     const closeOnOutsideClick = (event) => {
       if (!filterBarRef.current?.contains(event.target)) {
         setOpenFilterGroup("");
+        setIsSearchOpen(false);
       }
     };
     const closeOnEscape = (event) => {
-      if (event.key === "Escape") setOpenFilterGroup("");
+      if (event.key === "Escape") {
+        setOpenFilterGroup("");
+        setIsSearchOpen(false);
+      }
     };
 
     document.addEventListener("pointerdown", closeOnOutsideClick);
@@ -98,7 +172,7 @@ export default function ProductCatalogClient({
       document.removeEventListener("pointerdown", closeOnOutsideClick);
       document.removeEventListener("keydown", closeOnEscape);
     };
-  }, [openFilterGroup]);
+  }, [openFilterGroup, isSearchOpen]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -439,11 +513,27 @@ export default function ProductCatalogClient({
           <div ref={filterBarRef} className={styles.filterBar}>
             <span className={styles.filterBarTitle}>Filters</span>
             {filterGroups.map((group) => <div key={group.key} className={styles.filterDropdown}>
-              <button type="button" className={`${styles.filterDropdownButton} ${activeFilters[group.key]?.length ? styles.filterDropdownActive : ""}`} onClick={() => setOpenFilterGroup((current) => current === group.key ? "" : group.key)}>{group.label}<span className={styles.filterChevron} aria-hidden="true" /></button>
+              <button type="button" className={`${styles.filterDropdownButton} ${activeFilters[group.key]?.length ? styles.filterDropdownActive : ""}`} onClick={() => { setIsSearchOpen(false); setOpenFilterGroup((current) => current === group.key ? "" : group.key); }}>{group.label}<span className={styles.filterChevron} aria-hidden="true" /></button>
               {openFilterGroup === group.key ? <div className={styles.filterDropdownMenu}>{group.options.map((option) => <label key={option.value} className={styles.filterOption}><input type="checkbox" checked={activeFilters[group.key]?.includes(option.value) || false} onChange={() => setActiveFilters((current) => { const next = new Set(current[group.key] || []); next.has(option.value) ? next.delete(option.value) : next.add(option.value); return { ...current, [group.key]: [...next] }; })} /><span>{option.label}</span><small>{option.count}</small></label>)}</div> : null}
             </div>)}
-            <input className={styles.filterSearch} value={query} onChange={handleQuery} placeholder="Search catalogue number or product" />
-            <button type="button" className={styles.clearFilters} onClick={() => { setActiveFilters({}); setQuery(""); }}>Clear all</button>
+            <div className={styles.searchControl}>
+              <button type="button" className={`${styles.searchButton} ${query ? styles.searchButtonActive : ""}`} aria-expanded={isSearchOpen} onClick={() => { setOpenFilterGroup(""); setIsSearchOpen((current) => !current); }}>
+                <span className={styles.searchIcon} aria-hidden="true" />
+                <span>Search</span>
+                {query ? <span className={styles.searchBadge}>1</span> : null}
+                <span className={`${styles.filterChevron} ${isSearchOpen ? styles.searchChevronOpen : ""}`} aria-hidden="true" />
+              </button>
+              {isSearchOpen ? <div className={styles.searchPopover}>
+                <label className={styles.searchLabel} htmlFor="catalogue-search">Search catalogue</label>
+                <div className={styles.searchInputWrap}>
+                  <span className={styles.searchIcon} aria-hidden="true" />
+                  <input id="catalogue-search" className={styles.filterSearch} autoFocus value={query} onChange={handleQuery} placeholder="Catalogue number or product name" />
+                  {query ? <button type="button" className={styles.searchClearButton} onClick={() => setQuery("")} aria-label="Clear search">×</button> : null}
+                </div>
+                <p className={styles.searchHint}>Search by product name, catalogue number, or specification.</p>
+              </div> : null}
+            </div>
+            <button type="button" className={styles.clearFilters} onClick={() => { setActiveFilters({}); setQuery(""); setIsSearchOpen(false); setOpenFilterGroup(""); }}>Clear all</button>
           </div>
           {showComparisonPanel ? (
             <section className={styles.comparisonCard} aria-label="Product comparison">
@@ -544,7 +634,9 @@ export default function ProductCatalogClient({
 
           <div className={styles.resultsBar}>
             <div className={styles.resultsSummary}>
-              <strong>{filteredProducts.length.toLocaleString()}</strong>
+              <strong>{selectedCategory === "all" && !query.trim() && !Object.keys(activeFilters).length
+                ? totalProducts.toLocaleString()
+                : filteredProducts.length.toLocaleString()}</strong>
               <span>
                 products
                 {filteredProducts.length ? ` - Showing ${startIndex}-${endIndex}` : ""}
@@ -621,6 +713,13 @@ export default function ProductCatalogClient({
                 }
               >
                 Next
+              </button>
+            </div>
+          ) : null}
+          {nextCursor ? (
+            <div className={styles.pagination}>
+              <button type="button" className={styles.pageBtn} onClick={loadMoreProducts} disabled={isLoadingMore}>
+                {isLoadingMore ? "Loading products…" : "Load more products"}
               </button>
             </div>
           ) : null}

@@ -31,8 +31,8 @@ export async function fetchNavbar() {
 }
 
 export async function fetchAllProducts() {
-  const data = await request("/products", { products: [] });
-  return data?.products || [];
+  const data = await request("/products?limit=24&variants=1", { products: [], pagination: {} });
+  return { products: data?.products || [], pagination: data?.pagination || {} };
 }
 
 export async function fetchCategories() {

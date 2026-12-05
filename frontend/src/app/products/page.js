@@ -16,7 +16,8 @@ export default async function ProductsPage() {
     <StorefrontChrome>
       <Suspense fallback={null}>
         <ProductCatalogClient
-          products={products}
+          products={products.products}
+          initialPagination={products.pagination}
           categories={categories}
           navbars={navbars}
           title="All Products"

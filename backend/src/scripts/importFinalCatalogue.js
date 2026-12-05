@@ -47,23 +47,10 @@ function imageFor(product) {
 
 function galleryFor(product) {
   const primary = imageFor(product);
-  const root = path.join(IMAGE_ROOT, "Export catalogue images");
-  if (!fs.existsSync(root)) return primary ? [primary] : [];
-  const tokens = unique([product.slug, product.name].join(" ").toLowerCase().split(/[^a-z0-9]+/)).filter((token) => token.length > 3);
-  const matches = [];
-  function walk(directory) {
-    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-      const target = path.join(directory, entry.name);
-      if (entry.isDirectory()) walk(target);
-      else if (/\.(png|jpe?g|webp|gif)$/i.test(entry.name)) {
-        const normalized = entry.name.toLowerCase().replace(/[^a-z0-9]+/g, " ");
-        if (tokens.some((token) => normalized.includes(token))) matches.push(target);
-      }
-    }
-  }
-  walk(root);
-  const urls = matches.map((file) => `/${path.relative(IMAGE_ROOT, file).split(path.sep).map(encodeURIComponent).join("/")}`);
-  return unique([primary, ...urls]);
+  // The catalogue provides one authoritative image path per product. Guessing
+  // gallery images from filename words can attach unrelated products, such as
+  // accessories or instruments, to the current product page.
+  return primary ? [primary] : [];
 }
 
 function buildProducts(detailRows, featureRows, cardRows) {
@@ -98,6 +85,16 @@ function buildProducts(detailRows, featureRows, cardRows) {
 }
 
 function supplementalProducts() {
+  const kitDescriptions = {
+    m50Free: "M-50 Density Petroleum Kit with Certificate and Mercury-Free Thermometer. Includes three M-50 SP density hydrometers, a mercury-free thermometer, and petroleum testing accessories in a leather carrying case.",
+    m50Mercury: "M-50 Density Petroleum Kit with Certificate and Mercury Thermometer. Includes three M-50 SP density hydrometers, a mercury thermometer, and petroleum testing accessories in a leather carrying case.",
+    l50Free: "L-50 Density Petroleum Kit with Certificate and Mercury-Free Thermometer. Includes three L-50 SP density hydrometers, a mercury-free thermometer, and petroleum testing accessories in a leather carrying case.",
+    l50Mercury: "L-50 Density Petroleum Kit with Certificate and Mercury Thermometer. Includes three L-50 SP density hydrometers, a mercury thermometer, and petroleum testing accessories in a leather carrying case.",
+    m50FirstAidFree: "M-50 Density Petroleum Kit with First Aid Box, Certificate, and Mercury-Free Thermometer. Includes three M-50 SP density hydrometers, a mercury-free thermometer, petroleum testing accessories, and a first aid box in a leather carrying case.",
+    m50FirstAidMercury: "M-50 Density Petroleum Kit with First Aid Box, Certificate, and Mercury Thermometer. Includes three M-50 SP density hydrometers, a mercury thermometer, petroleum testing accessories, and a first aid box in a leather carrying case.",
+    l50FirstAidFree: "L-50 Density Petroleum Kit with First Aid Box, Certificate, and Mercury-Free Thermometer. Includes three L-50 SP density hydrometers, a mercury-free thermometer, petroleum testing accessories, and a first aid box in a leather carrying case.",
+    l50FirstAidMercury: "L-50 Density Petroleum Kit with First Aid Box, Certificate, and Mercury Thermometer. Includes three L-50 SP density hydrometers, a mercury thermometer, petroleum testing accessories, and a first aid box in a leather carrying case.",
+  };
   return [{
     name: "Density Petroleum Kits, M-50, with Certificate",
     slug: "density-petroleum-kits-m-50-with-certificate",
@@ -129,14 +126,14 @@ function supplementalProducts() {
     rows: [{
       values: {
         "Cat. No.": "5402.100.01",
-        Descriptions: "Hydrometer M-50 SP (0.700 to 0.750 g/mL), Hydrometer M-50 SP (0.750 to 0.800 g/mL), Hydrometer M-50 SP (0.800 to 0.850 g/mL), Thermometer (Range -10°C to 50°C), Least count 0.25, OMSONS Filter Paper No. 2 (90mm), Water Paste (100gms), Oil Paste (Dip Paste) (100gms), Borosilicate Glass Jar (500mL)",
+        Descriptions: kitDescriptions.m50Free,
         "Pack Unit": "1",
       },
       sortOrder: 1,
     }, {
       values: {
         "Cat. No.": "5402.101.01",
-        Descriptions: "Hydrometer M-50 SP (0.700 to 0.750 g/mL), Hydrometer M-50 SP (0.750 to 0.800 g/mL), Hydrometer M-50 SP (0.800 to 0.850 g/mL), Thermometer (Range -10°C to 50°C, Least count 0.25), OMSONS Filter Paper No. 2 (90mm), Water Paste (100gms), Oil Paste (Dip Paste) (100gms), Borosilicate Glass Jar (500mL)",
+        Descriptions: kitDescriptions.m50Mercury,
         "Pack Unit": "1",
       },
       sortOrder: 2,
@@ -174,14 +171,14 @@ function supplementalProducts() {
     rows: [{
       values: {
         "Cat. No.": "5403.100.01",
-        Descriptions: "Hydrometer L-50 SP (0.700 to 0.750 g/mL), Hydrometer L-50 SP (0.750 to 0.800 g/mL), Hydrometer L-50 SP (0.800 to 0.850 g/mL), Thermometer (Range -10°C to 50°C, Least count 0.25), OMSONS Filter Paper No. 2 (90mm), Water Paste (100gms), Oil Paste (Dip Paste) (100gms), Borosilicate Glass Jar (500mL)",
+        Descriptions: kitDescriptions.l50Free,
         "Pack Unit": "1",
       },
       sortOrder: 1,
     }, {
       values: {
         "Cat. No.": "5403.101.01",
-        Descriptions: "Hydrometer L-50 SP (0.700 to 0.750 g/mL), Hydrometer L-50 SP (0.750 to 0.800 g/mL), Hydrometer L-50 SP (0.800 to 0.850 g/mL), Thermometer (Range -10°C to 50°C, Least count 0.25), OMSONS Filter Paper No. 2 (90mm), Water Paste (100gms), Oil Paste (Dip Paste) (100gms), Borosilicate Glass Jar (500mL)",
+        Descriptions: kitDescriptions.l50Mercury,
         "Pack Unit": "1",
       },
       sortOrder: 2,
@@ -194,9 +191,9 @@ function supplementalProducts() {
     parentCategory: "Hydrometers",
     subcategory: "Petroleum Measurement",
     imagePath: "",
-    catalogueSeries: "Kit with Mercury Free Thermometer",
-    catalogueNumbers: ["5404.100.01"],
-    variantCount: 1,
+    catalogueSeries: "Kit with Mercury Free Thermometer / Kit with Mercury Thermometer",
+    catalogueNumbers: ["5404.100.01", "5404.101.01"],
+    variantCount: 2,
     capacity: "",
     material: "",
     standards: "",
@@ -204,6 +201,7 @@ function supplementalProducts() {
     otherSpecificationBadges: [],
     specificationCards: [
       { label: "Kit", value: "Mercury Free Thermometer" },
+      { label: "Alternative Kit", value: "Mercury Thermometer" },
       { label: "Pack Unit", value: "1" },
     ],
     sterilityDescription: "",
@@ -218,10 +216,17 @@ function supplementalProducts() {
     rows: [{
       values: {
         "Cat. No.": "5404.100.01",
-        Descriptions: "Hydrometer M-50 SP (0.700 to 0.750 g/mL), Hydrometer M-50 SP (0.750 to 0.800 g/mL), Hydrometer M-50 SP (0.800 to 0.850 g/mL), Thermometer (Range -10°C to 50°C, Least count 0.25), OMSONS Filter Paper No. 2 (90mm), Water Paste (100gms), Oil Paste (Dip Paste) (100gms), Borosilicate Glass Jar (500mL), First Aid Box",
+        Descriptions: kitDescriptions.m50FirstAidFree,
         "Pack Unit": "1",
       },
       sortOrder: 1,
+    }, {
+      values: {
+        "Cat. No.": "5404.101.01",
+        Descriptions: kitDescriptions.m50FirstAidMercury,
+        "Pack Unit": "1",
+      },
+      sortOrder: 2,
     }],
     imageUrl: "",
     galleryImages: [],
@@ -256,14 +261,14 @@ function supplementalProducts() {
     rows: [{
       values: {
         "Cat. No.": "5405.100.01",
-        Descriptions: "Hydrometer L-50 SP (0.700 to 0.750 g/mL), Hydrometer L-50 SP (0.750 to 0.800 g/mL), Hydrometer L-50 SP (0.800 to 0.850 g/mL), Thermometer (Range -10°C to 50°C, Least count 0.25), OMSONS Filter Paper No. 2 (90mm), Water Paste (100gms), Oil Paste (Dip Paste) (100gms), Borosilicate Glass Jar (500mL), First Aid Box",
+        Descriptions: kitDescriptions.l50FirstAidFree,
         "Pack Unit": "1",
       },
       sortOrder: 1,
     }, {
       values: {
         "Cat. No.": "5405.101.01",
-        Descriptions: "Hydrometer L-50 SP (0.700 to 0.750 g/mL), Hydrometer L-50 SP (0.750 to 0.800 g/mL), Hydrometer L-50 SP (0.800 to 0.850 g/mL), Thermometer (Range -10°C to 50°C, Least count 0.25), OMSONS Filter Paper No. 2 (90mm), Water Paste (100gms), Oil Paste (Dip Paste) (100gms), Borosilicate Glass Jar (500mL), First Aid Box",
+        Descriptions: kitDescriptions.l50FirstAidMercury,
         "Pack Unit": "1",
       },
       sortOrder: 2,
@@ -318,8 +323,11 @@ async function main() {
         upsert: true,
       },
     });
+    const seenCatalogueNumbers = new Set();
     for (const [rowIndex, row] of item.rows.entries()) {
       const catalogueNumber = row.values?.["Cat. No."];
+      if (catalogueNumber && seenCatalogueNumbers.has(catalogueNumber)) continue;
+      if (catalogueNumber) seenCatalogueNumbers.add(catalogueNumber);
       const rowFilter = catalogueNumber
         ? { productId, "values.Cat. No.": catalogueNumber }
         : { productId, sortOrder: rowIndex + 1 };
@@ -333,7 +341,13 @@ async function main() {
     }
   }
   if (productOperations.length) await Product.bulkWrite(productOperations, { ordered: false });
-  if (rowOperations.length) await ProductRow.bulkWrite(rowOperations, { ordered: false });
+  if (rowOperations.length) {
+    // Older imports could leave duplicate rows because ProductRow has no
+    // unique catalogue-number index. Replace only the imported products' rows;
+    // product documents and unrelated/manual products are preserved.
+    await ProductRow.deleteMany({ productId: { $in: [...new Set(productIds.values())] } });
+    await ProductRow.bulkWrite(rowOperations, { ordered: false });
+  }
   console.log(`Upserted ${categories.size} categories and ${products.length} products. Existing records were preserved.`);
   await mongoose.disconnect();
 }

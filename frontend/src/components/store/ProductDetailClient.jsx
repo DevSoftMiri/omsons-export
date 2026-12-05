@@ -101,8 +101,12 @@ function formatUnitHeader(header) {
 }
 
 export default function ProductDetailClient({ product, relatedProducts = [] }) {
-  const tableColumns = product.tableColumns || product.category?.tableColumns || [];
-  const visibleRows = (product.rows || []).filter((row) =>
+  const rawRows = deduplicateVariantRows(product.rows || []);
+  const configuredColumns = product.tableColumns || product.category?.tableColumns || [];
+  const tableColumns = configuredColumns.includes("Descriptions") || !rawRows.some((row) => hasDisplayValue(row.values?.Descriptions))
+    ? configuredColumns
+    : [...configuredColumns, "Descriptions"];
+  const visibleRows = rawRows.filter((row) =>
     tableColumns.some((column) => String(row.values?.[column] || "").trim())
   );
   const visibleColumns = tableColumns.filter((column) =>
@@ -940,6 +944,27 @@ function getYouTubeVideoId(value) {
 function hasDisplayValue(value) {
   const normalized = String(value ?? "").trim();
   return normalized !== "" && normalized !== "-";
+}
+
+function deduplicateVariantRows(rows) {
+  const rowsByCatalogueNumber = new Map();
+
+  rows.forEach((row, index) => {
+    const catalogueNumber = String(row.values?.["Cat. No."] || "").trim();
+    const key = catalogueNumber || `row-${index}`;
+    const score = Object.values(row.values || {}).filter(hasDisplayValue).length;
+    const current = rowsByCatalogueNumber.get(key);
+
+    // Older imports created several partial rows for the same catalogue
+    // number. Keep the most complete row so descriptions are not lost.
+    if (!current || score > current.score) {
+      rowsByCatalogueNumber.set(key, { row, score, index });
+    }
+  });
+
+  return [...rowsByCatalogueNumber.values()]
+    .sort((left, right) => (left.row.sortOrder || left.index) - (right.row.sortOrder || right.index))
+    .map(({ row }) => row);
 }
 
 function formatTableCellValue(value) {

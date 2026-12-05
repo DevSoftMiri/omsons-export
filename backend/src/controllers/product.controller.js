@@ -1,4 +1,5 @@
 const asyncHandler = require("../utils/asyncHandler");
+const mongoose = require("mongoose");
 const Category = require("../models/Category");
 const FeatureCard = require("../models/FeatureCard");
 const Product = require("../models/Product");
@@ -6,12 +7,45 @@ const ProductRow = require("../models/ProductRow");
 const slugify = require("../utils/slugify");
 const cloudinary = require("../config/cloudinary");
 
-const getAllProducts = asyncHandler(async (_req, res) => {
+const getAllProducts = asyncHandler(async (req, res) => {
   // The storefront must only expose active catalogue entries. Keeping inactive
   // records in this response makes the public product count and filters include
   // old/imported products that are not meant to be shown.
-  const products = await fetchProducts({ isActive: true });
-  res.json({ success: true, products });
+  const limit = Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 24, 1), 48);
+  const cursor = String(req.query.cursor || "").trim();
+  const includeVariants = req.query.variants === "1";
+  const filter = { isActive: true };
+  if (cursor && mongoose.Types.ObjectId.isValid(cursor)) filter._id = { $gt: cursor };
+
+  const products = await Product.find(filter)
+    .select("name slug parentCategory subcategory variantCount capacity material standards imageUrl galleryImages technicalTags categoryId sortOrder")
+    .populate({ path: "categoryId", select: "name slug tableColumns" })
+    .sort({ _id: 1 })
+    .limit(limit + 1)
+    .lean();
+  const hasMore = products.length > limit;
+  const pageProducts = hasMore ? products.slice(0, limit) : products;
+  const nextCursor = hasMore ? String(pageProducts[pageProducts.length - 1]._id) : null;
+  const total = await Product.countDocuments({ isActive: true });
+  const serializedProducts = pageProducts.map(serializeProductCard);
+  if (includeVariants && serializedProducts.length) {
+    const rows = await ProductRow.find({
+      productId: { $in: pageProducts.map((product) => product._id) },
+      isActive: true,
+    }).select("productId values sortOrder").sort({ sortOrder: 1 }).lean();
+    const rowsByProduct = rows.reduce((map, row) => {
+      const key = String(row.productId);
+      if (!map[key]) map[key] = [];
+      map[key].push({ _id: row._id, sortOrder: row.sortOrder || 0, values: row.values || {} });
+      return map;
+    }, {});
+    serializedProducts.forEach((product) => {
+      product.rows = rowsByProduct[String(product._id)] || [];
+      product.rowCount = product.rows.length || product.variantCount || 0;
+    });
+  }
+  res.set("Cache-Control", "public, max-age=30, s-maxage=60, stale-while-revalidate=300");
+  res.json({ success: true, products: serializedProducts, pagination: { limit, total, hasMore, nextCursor } });
 });
 
 const searchProducts = asyncHandler(async (req, res) => {
@@ -541,6 +575,31 @@ function serializeProduct(product, rows = [], category = null) {
           product.tableColumns || categoryRecord?.tableColumns || []
         ),
       })),
+  };
+}
+
+function serializeProductCard(product) {
+  const category = product.categoryId
+    ? { _id: product.categoryId._id, name: product.categoryId.name, slug: product.categoryId.slug, tableColumns: product.categoryId.tableColumns || [] }
+    : null;
+  return {
+    _id: product._id,
+    name: product.name,
+    slug: product.slug,
+    parentCategory: product.parentCategory || "",
+    subcategory: product.subcategory || category?.name || "",
+    variantCount: product.variantCount || 0,
+    capacity: product.capacity || "",
+    material: product.material || "",
+    standards: product.standards || "",
+    imageUrl: product.imageUrl || "",
+    galleryImages: product.galleryImages || [],
+    technicalTags: product.technicalTags || [],
+    tableColumns: product.tableColumns || category?.tableColumns || [],
+    categoryId: category?._id || null,
+    category,
+    rows: [],
+    rowCount: product.variantCount || 0,
   };
 }
 

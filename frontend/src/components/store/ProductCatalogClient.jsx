@@ -401,19 +401,24 @@ export default function ProductCatalogClient({
 
   function handleMainCategory(group) {
     if (isCategoryPage) {
+      if (typeof window !== "undefined" && window.matchMedia("(max-width: 900px)").matches) {
+        setExpandedMainCategories((current) => ({ ...current, [group.slug]: !current[group.slug] }));
+        return;
+      }
       setIsFilterDrawerOpen(false);
       router.push(`${appRoutes.products}?mainCategory=${encodeURIComponent(group.slug)}`, { scroll: true });
       return;
     }
 
+    const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 900px)").matches;
     startTransition(() => {
       setSelectedMainCategory(group.slug);
       setSelectedCategory("all");
       setPage(1);
       setActiveFilters({});
-      setIsFilterDrawerOpen(false);
+      if (!isMobile) setIsFilterDrawerOpen(false);
     });
-    setExpandedMainCategories((current) => ({ ...current, [group.slug]: true }));
+    setExpandedMainCategories((current) => ({ ...current, [group.slug]: !current[group.slug] }));
   }
 
   function resetPageScroll() {
@@ -463,6 +468,32 @@ export default function ProductCatalogClient({
   const endIndex = filteredProducts.length
     ? Math.min(safePage * itemsPerPage, filteredProducts.length)
     : 0;
+
+  if (activeCategorySlug === "filters-membrane") {
+    return (
+      <div className={styles.page}>
+        <div className={styles.breadcrumbs}>
+          <Link href={appRoutes.home}>Home</Link>
+          <span>/</span>
+          <span>Filters &amp; Membrane</span>
+        </div>
+
+        <section className={styles.hero}>
+          <div className={styles.heroContent}>
+            <p className={styles.eyebrow}>Product Catalogue</p>
+            <h1 className={styles.title}>Filters &amp; Membrane</h1>
+          </div>
+        </section>
+
+        <section className={styles.underDevelopment} aria-labelledby="filters-development-title">
+          <span className={styles.underDevelopmentBadge}>Coming soon</span>
+          <h2 id="filters-development-title">Website under development</h2>
+          <p>Our Filters &amp; Membrane product catalogue is currently being prepared. Please check back soon.</p>
+          <Link href={appRoutes.home} className={styles.underDevelopmentAction}>Back to home</Link>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.page}>
@@ -944,10 +975,13 @@ function buildFilterGroups(products, includeCategory = true) {
     const counts = new Map();
     products.forEach((product) => {
       const values = getProductFilterValues(product, key, aliases);
-      [...new Set(values.map((value) => String(value).trim()).filter(Boolean))].forEach((value) => counts.set(value, (counts.get(value) || 0) + 1));
+      [...new Set(values.map(normalizeFilterValue).filter(Boolean))].forEach((value) => {
+        const existing = counts.get(value.key);
+        counts.set(value.key, { label: existing?.label || value.label, count: (existing?.count || 0) + 1 });
+      });
     });
     const optionLimit = key === "category" ? 40 : 12;
-      return { key, label: formatFilterLabel(label), options: [...counts.entries()].sort(([left], [right]) => left.localeCompare(right, undefined, { numeric: true })).slice(0, optionLimit).map(([value, count]) => ({ value, label: value, count })) };
+      return { key, label: formatFilterLabel(label), options: [...counts.entries()].sort(([, left], [, right]) => left.label.localeCompare(right.label, undefined, { numeric: true })).slice(0, optionLimit).map(([value, item]) => ({ value, label: item.label, count: item.count })) };
   }).filter((group) => group.options.length > 0);
 
   // Keep the horizontal bar focused on the fields buyers use most often.
@@ -984,13 +1018,24 @@ function formatFilterLabel(label) {
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
+function normalizeFilterValue(value) {
+  const label = String(value || "")
+    .trim()
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ");
+  return {
+    key: label.toLowerCase(),
+    label: label.replace(/\b\w/g, (letter) => letter.toUpperCase()),
+  };
+}
+
 function getProductFilterValues(product, key, aliases = [key]) {
   if (key === "category") {
-    return [product.category?.name, product.category?.slug].map((value) => String(value || "").trim()).filter(Boolean);
+    return [product.category?.name].map((value) => normalizeFilterValue(value).key).filter(Boolean);
   }
   const normalizedAliases = aliases.map((alias) => String(alias).toLowerCase().replace(/[^a-z0-9]+/g, "").trim());
   const values = [product[key], ...(product.rows || []).flatMap((row) => Object.entries(row.values || {}).filter(([column]) => normalizedAliases.includes(column.toLowerCase().replace(/[^a-z0-9]+/g, ""))).map(([, value]) => value))];
-  return [...new Set(values.map((value) => String(value || "").trim()).filter(Boolean))];
+  return [...new Set(values.map((value) => normalizeFilterValue(value).key).filter(Boolean))];
 }
 
 function normalizePageParam(value) {

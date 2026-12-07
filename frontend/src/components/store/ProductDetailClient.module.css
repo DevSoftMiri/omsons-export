@@ -77,7 +77,18 @@
 .referenceProductCard .productBadges small { display: inline-block; transition: transform 0.18s ease, color 0.18s ease; transform-origin: center; }
 .referenceProductCard .productBadges span:hover strong { color: #0872ba; transform: scale(1.06); text-decoration: none; }
 .referenceProductCard .productBadges span:hover small { color: #345b8d; transform: scale(1.03); }
-@media (max-width: 768px) { .referenceProductCard .productBadges { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 768px) {
+  .referenceProductCard .productBadges {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .referenceProductCard .productBadges span {
+    min-height: 2.8rem;
+    align-content: center;
+  }
+
+}
 
 @media (min-width: 1181px) {
   .leftColumn { min-width: 0; }
@@ -1036,6 +1047,61 @@
 
   .table {
     min-width: 34rem;
+  }
+
+  .tableWrap {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    display: block;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    justify-content: flex-start;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    position: sticky;
+    right: 0;
+    z-index: 1;
+    min-width: 2.8rem;
+    width: 2.8rem;
+    padding: 0.35rem 0.25rem;
+    background: #fff;
+    box-shadow: -0.45rem 0 0.7rem rgba(18, 45, 92, 0.1);
+  }
+
+  .table th:last-child {
+    color: transparent;
+    font-size: 0;
+  }
+
+  .table tbody tr:hover td:last-child {
+    background: #eaf5fb;
+  }
+
+  .table td:last-child .tableButton {
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
+    min-height: 2rem;
+    padding: 0;
+    border-radius: 999px;
+    font-size: 0;
+    line-height: 1;
+  }
+
+  .table td:last-child .tableButton::before {
+    content: "↗";
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .table th,
+  .table td {
+    white-space: nowrap;
   }
 
   .accordionHeader,

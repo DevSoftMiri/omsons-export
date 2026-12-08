@@ -73,6 +73,12 @@ function normalizeColumn(value) {
     cataloguenumber: "catno",
     packunit: "packunit",
     lengthapprox: "approxlength",
+    dia1: "diameter1",
+    dia2: "diameter2",
+    flaskod: "flaskouterdiameter",
+    neckod: "neckouterdiameter",
+    od: "outerdiameter",
+    approxod: "approxouterdiameter",
   };
   return aliases[key] || key;
 }

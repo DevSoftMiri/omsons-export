@@ -1,0 +1,392 @@
+{
+  "source": "catalogue-audit-report.json",
+  "duplicates": [
+    {
+      "databaseProductId": "6b12a138fb039a0987b5e34c",
+      "csvProductNames": [
+        "Density Petroleum Kits, L-50 with First Aid Box, with Certificate — Mercury Free Thermometer",
+        "Density Petroleum Kits, L-50 with First Aid Box, with Certificate — Mercury Thermometer"
+      ]
+    },
+    {
+      "databaseProductId": "6b12a138fb039a0987b5e34a",
+      "csvProductNames": [
+        "Density Petroleum Kits, L-50, with Certificate — Mercury Free Thermometer",
+        "Density Petroleum Kits, L-50, with Certificate — Mercury Thermometer"
+      ]
+    },
+    {
+      "databaseProductId": "6b12a138fb039a0987b5e34b",
+      "csvProductNames": [
+        "Density Petroleum Kits, M-50 with First Aid Box, with Certificate — Mercury Free Thermometer",
+        "Density Petroleum Kits, M-50 with First Aid Box, with Certificate — Mercury Thermometer"
+      ]
+    },
+    {
+      "databaseProductId": "6b12a138fb039a0987b5e349",
+      "csvProductNames": [
+        "Density Petroleum Kits, M-50, with Certificate — Mercury Free Thermometer",
+        "Density Petroleum Kits, M-50, with Certificate — Mercury Thermometer"
+      ]
+    },
+    {
+      "databaseProductId": "6b12557630f0333f452da786",
+      "csvProductNames": [
+        "Adapters, Receiver, Angled, with Vacuum Tubing (1011.100)",
+        "Adapters, Receiver, Angled, with Vacuum Tubing (1011.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12558430f0333f452daa87",
+      "csvProductNames": [
+        "Rotaflow (PTFE Needle Valve) Stopcocks (6700.100)",
+        "Rotaflow (PTFE Needle Valve) Stopcocks (6703.100)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12558430f0333f452daabd",
+      "csvProductNames": [
+        "Spare Flasks, for 47mm Filtration Assembly",
+        "Spare Flasks, for Filtration Assembly"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556330f0333f452d9a4c",
+      "csvProductNames": [
+        "Boiling Flasks, Flat Bottom, Clear Single Neck, with Socket (3801.100)",
+        "Boiling Flasks, Flat Bottom, Clear Single Neck, with Socket (3801.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12554b30f0333f452d9378",
+      "csvProductNames": [
+        "Bottles, Specific Gravity (1416.100.01)",
+        "Bottles, Specific Gravity (1416.102)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12554c30f0333f452d93cb",
+      "csvProductNames": [
+        "Heads for Sintered Wash Bottles",
+        "Sintered Wash Bottle Heads"
+      ]
+    },
+    {
+      "databaseProductId": "6b12555430f0333f452d96c3",
+      "csvProductNames": [
+        "Measuring Cylinders, Hex Base, Class 'A’ with Screw Thread",
+        "Measuring Cylinders, Hex Base, Class 'B’ with Screw Thread"
+      ]
+    },
+    {
+      "databaseProductId": "6b12555430f0333f452d96e7",
+      "csvProductNames": [
+        "Measuring Cylinders, Hexagonal Base, ASTM, Class 'A’ (2400.105.01)",
+        "Measuring Cylinders, Hexagonal Base, ASTM, Class 'A’ (2401.100.01)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12555530f0333f452d9799",
+      "csvProductNames": [
+        "Mixing Cylinders, Hexagonal Base, Class 'A' (2403.100.01)",
+        "Mixing Cylinders, Hexagonal Base, Class 'A' (2403.103.01)",
+        "Mixing Cylinders, Hexagonal Base, Class 'A' (2403.106.01)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556230f0333f452d9a0f",
+      "csvProductNames": [
+        "Water Stills, with Chromium Plated Heater (3056.100)",
+        "Water Stills, with Chromium Plated Heater (3057.100)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556b30f0333f452da439",
+      "csvProductNames": [
+        "All Glass Filter Holders, Socket Type, Filtration Assembly",
+        "Clamp for Filtration Assembly"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556b30f0333f452da10c",
+      "csvProductNames": [
+        "Buchner Funnels, with Sintered Disc (6404.101.01A)",
+        "Buchner Funnels, with Sintered Disc (6404.109.01A)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556e30f0333f452da4fb",
+      "csvProductNames": [
+        "Separating Funnels, Graduated, with PTFE Stopcock (4007.100)",
+        "Separating Funnels, Graduated, with PTFE Stopcock (4007.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556f30f0333f452da50c",
+      "csvProductNames": [
+        "Separating Funnels, with Glass Stopcock (4004.100)",
+        "Separating Funnels, with Glass Stopcock (4004.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556f30f0333f452da526",
+      "csvProductNames": [
+        "Separating Funnels, with PTFE Stopcock (4006.100)",
+        "Separating Funnels, with PTFE Stopcock (4006.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556f30f0333f452da538",
+      "csvProductNames": [
+        "Separating Funnels, with Rotaflow Stopcock (4005.100)",
+        "Separating Funnels, with Rotaflow Stopcock (4005.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12557130f0333f452da5fe",
+      "csvProductNames": [
+        "Volumetric Pipettes, One Mark, ASTM, Class 'A’ (5800.103)",
+        "Volumetric Pipettes, One Mark, ASTM, Class 'A’ (5800.104)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556530f0333f452d9c0e",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Class 'A’ (3602.100)",
+        "Volumetric Flasks, Amber, Class 'A’ (3602.102)",
+        "Volumetric Flasks, Amber, Class 'A’ (3602.118)",
+        "Volumetric Flasks, Amber, Class 'A’ (3602.120)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556530f0333f452d9c4d",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Class 'A’ ASTM (3602.104.01)",
+        "Volumetric Flasks, Amber, Class 'A’ ASTM (3602.106.01)",
+        "Volumetric Flasks, Amber, Class 'A’ ASTM (3602.115.01)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556630f0333f452d9c96",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Class 'A’ Colour Coded (3602.101)",
+        "Volumetric Flasks, Amber, Class 'A’ Colour Coded (3602.119)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556630f0333f452d9cb7",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Class 'A’ Wide Mouth (3603.104)",
+        "Volumetric Flasks, Amber, Class 'A’ Wide Mouth (3603.106)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556630f0333f452d9d0b",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Class 'B’ (3602.103)",
+        "Volumetric Flasks, Amber, Class 'B’ (3602.121)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556630f0333f452d9d2c",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Class 'B’ ASTM (3602.113)",
+        "Volumetric Flasks, Amber, Class 'B’ ASTM (3602.114)",
+        "Volumetric Flasks, Amber, Class 'B’ ASTM (3602.117)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556730f0333f452d9d51",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, USP, Class 'A’ (3602.108)",
+        "Volumetric Flasks, Amber, USP, Class 'A’ (3602.109)",
+        "Volumetric Flasks, Amber, USP, Class 'A’ (3602.122)",
+        "Volumetric Flasks, Amber, USP, Class 'A’ (3602.123)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556730f0333f452d9d9f",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Wide Mouth Class 'A’ ASTM (3602.104.02)",
+        "Volumetric Flasks, Amber, Wide Mouth Class 'A’ ASTM (3602.106.02)",
+        "Volumetric Flasks, Amber, Wide Mouth Class 'A’ ASTM (3602.115.02)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556730f0333f452d9d80",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'A’ (3603.100)",
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'A’ (3603.102)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556730f0333f452d9ddf",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ (3603.103)",
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ (3603.109)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556a30f0333f452da07d",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ ASTM (3600.117)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ ASTM (3600.109)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ ASTM (3600.114)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ ASTM (3600.117)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556730f0333f452d9dfe",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ ASTM (3602.113)",
+        "Volumetric Flasks, Amber, Wide Mouth, Class 'B’ ASTM (3602.114)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556730f0333f452d9e17",
+      "csvProductNames": [
+        "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’ (3603.107)",
+        "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’ (3603.108)",
+        "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’ (3603.122)",
+        "Volumetric Flasks, Amber, Wide Mouth, USP, Class 'A’ (3603.123)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556830f0333f452d9e6a",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Class 'A’ (3600.100)",
+        "Volumetric Flasks, Clear, Class 'A’ (3600.102)",
+        "Volumetric Flasks, Clear, Class 'A’ (3600.118)",
+        "Volumetric Flasks, Clear, Class 'A’ (3600.120)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556830f0333f452d9ea9",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Class 'A’ ASTM (3600.104.01)",
+        "Volumetric Flasks, Clear, Class 'A’ ASTM (3600.105.01)",
+        "Volumetric Flasks, Clear, Class 'A’ ASTM (3600.115.01)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556830f0333f452d9f39",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Class 'A’ with Screw Cap (3600.110)",
+        "Volumetric Flasks, Clear, Class 'A’ with Screw Cap (3600.111)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556930f0333f452d9f52",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Class 'B’ (3600.103)",
+        "Volumetric Flasks, Clear, Class 'B’ (3600.121)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556930f0333f452d9f73",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Class 'B’ ASTM (3600.109)",
+        "Volumetric Flasks, Clear, Class 'B’ ASTM (3600.114)",
+        "Volumetric Flasks, Clear, Class 'B’ ASTM (3600.117)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556830f0333f452d9ef4",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Class ‘A’ Colour Coded (3600.101)",
+        "Volumetric Flasks, Clear, Class ‘A’ Colour Coded (3600.119)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556930f0333f452d9fa8",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, USP, Class 'A’ (3600.107)",
+        "Volumetric Flasks, Clear, USP, Class 'A’ (3600.108)",
+        "Volumetric Flasks, Clear, USP, Class 'A’ (3600.122)",
+        "Volumetric Flasks, Clear, USP, Class 'A’ (3600.123)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556930f0333f452d9fd7",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ (3601.100)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ (3601.102)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ (3601.104)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ (3601.106)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556930f0333f452da012",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ ASTM (3600.104.02)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ ASTM (3600.105.02)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ ASTM (3600.115.02)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556930f0333f452da03f",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ Colour Coded (3601.101)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'A’ Colour Coded (3601.105)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556a30f0333f452da05e",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ (3601.103)",
+        "Volumetric Flasks, Clear, Wide Mouth, Class 'B’ (3601.109)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12556a30f0333f452da095",
+      "csvProductNames": [
+        "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’ (3601.107)",
+        "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’ (3601.108)",
+        "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’ (3601.122)",
+        "Volumetric Flasks, Clear, Wide Mouth, USP, Class 'A’ (3601.123)"
+      ]
+    },
+    {
+      "databaseProductId": "6b12559c30f0333f452db06e",
+      "csvProductNames": [
+        "Tongs (5223.100)",
+        "Tongs, for Beakers, SS"
+      ]
+    },
+    {
+      "databaseProductId": "6b12559c30f0333f452db08b",
+      "csvProductNames": [
+        "Tongs (5224.100)",
+        "Tongs, Straight"
+      ]
+    },
+    {
+      "databaseProductId": "6b12559e30f0333f452db0f4",
+      "csvProductNames": [
+        "Measuring Cylinders, Hexagonal Base, PP (6007.100.01)",
+        "Measuring Cylinders, Hexagonal Base, PP (6007.102)"
+      ]
+    },
+    {
+      "databaseProductId": "6b1255b630f0333f452db796",
+      "csvProductNames": [
+        "Closed Cup Thermometers (CCT) (7211.100)",
+        "Closed Cup Thermometers (CCT) (7211.101)"
+      ]
+    },
+    {
+      "databaseProductId": "6b1255b430f0333f452db772",
+      "csvProductNames": [
+        "Hygrometers, Wet & Dry Bulb",
+        "Hygrometers, Wet & Dry Bulb, with Certificate"
+      ]
+    },
+    {
+      "databaseProductId": "6b1255b730f0333f452db7bd",
+      "csvProductNames": [
+        "Sample Container Bottle (Aluminium) (5303.101)",
+        "Sample Container Bottle (Aluminium) (5503.100)"
+      ]
+    }
+  ]
+}

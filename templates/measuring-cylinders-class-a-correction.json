@@ -1,0 +1,27 @@
+{
+  "source": "Printed catalogue page 212 (PDF page 244)",
+  "name": "Measuring Cylinders, Hex Base, Class A with Screw Thread",
+  "slug": "measuring-cylinders-hex-base-class-a-with-screw-thread",
+  "categorySlug": "cylinders",
+  "tableColumns": [
+    "Cat. No.",
+    "Capacity (mL)",
+    "Graduation (mL)",
+    "Tolerance (±mL)",
+    "Approx. diameter (mm)",
+    "Approx. height (mm)",
+    "Certificate type",
+    "Pack Unit"
+  ],
+  "rows": [
+    { "Cat. No.": "2412.101.01", "Capacity (mL)": "5", "Graduation (mL)": "0.10", "Tolerance (±mL)": "0.05", "Approx. diameter (mm)": "13", "Approx. height (mm)": "132", "Certificate type": "Class A Batch Certificate", "Pack Unit": "1" },
+    { "Cat. No.": "2412.101.02", "Capacity (mL)": "10", "Graduation (mL)": "0.20", "Tolerance (±mL)": "0.10", "Approx. diameter (mm)": "16", "Approx. height (mm)": "156", "Certificate type": "Class A Batch Certificate", "Pack Unit": "1" },
+    { "Cat. No.": "2412.101.03", "Capacity (mL)": "25", "Graduation (mL)": "0.50", "Tolerance (±mL)": "0.25", "Approx. diameter (mm)": "22", "Approx. height (mm)": "190", "Certificate type": "Class A Batch Certificate", "Pack Unit": "1" },
+    { "Cat. No.": "2412.101.04", "Capacity (mL)": "50", "Graduation (mL)": "1.00", "Tolerance (±mL)": "0.50", "Approx. diameter (mm)": "26", "Approx. height (mm)": "220", "Certificate type": "Class A Batch Certificate", "Pack Unit": "1" },
+    { "Cat. No.": "2412.101.05", "Capacity (mL)": "100", "Graduation (mL)": "1.00", "Tolerance (±mL)": "0.50", "Approx. diameter (mm)": "32", "Approx. height (mm)": "283", "Certificate type": "Class A Batch Certificate", "Pack Unit": "1" },
+    { "Cat. No.": "2412.101.06", "Capacity (mL)": "250", "Graduation (mL)": "2.00", "Tolerance (±mL)": "1.00", "Approx. diameter (mm)": "42", "Approx. height (mm)": "359", "Certificate type": "Class A Batch Certificate", "Pack Unit": "1" },
+    { "Cat. No.": "2412.101.07", "Capacity (mL)": "500", "Graduation (mL)": "5.00", "Tolerance (±mL)": "2.50", "Approx. diameter (mm)": "55", "Approx. height (mm)": "414", "Certificate type": "Class A Batch Certificate", "Pack Unit": "1" },
+    { "Cat. No.": "2412.101.08", "Capacity (mL)": "1000", "Graduation (mL)": "10.00", "Tolerance (±mL)": "5.00", "Approx. diameter (mm)": "65", "Approx. height (mm)": "495", "Certificate type": "Class A Batch Certificate", "Pack Unit": "1" },
+    { "Cat. No.": "2412.101.09", "Capacity (mL)": "2000", "Graduation (mL)": "20.00", "Tolerance (±mL)": "10.00", "Approx. diameter (mm)": "83", "Approx. height (mm)": "600", "Certificate type": "Class A Batch Certificate", "Pack Unit": "1" }
+  ]
+}

@@ -259,10 +259,6 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
                 >
                   <Link
                     href={topLevelSlug ? appRoutes.category(topLevelSlug) : appRoutes.products}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      toggleDesktopMenu(item.slug);
-                    }}
                   >
                     {item.title}
                     {hasDropdown ? <span className={styles.navCaret}>v</span> : null}

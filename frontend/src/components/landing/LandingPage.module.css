@@ -330,6 +330,7 @@
 }
 
 .navList {
+  position: relative;
   list-style: none;
   display: flex;
   align-items: center;
@@ -398,17 +399,24 @@
     opacity 0.25s ease,
     visibility 0.25s ease,
     transform 0.25s ease;
+  z-index: 20;
 }
 
-/* Hover opening is disabled; mega menus are controlled by the clicked item state. */
-/*
+.megaMenu::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 0;
+  right: 0;
+  height: 18px;
+}
+
 .navItem:hover .megaMenu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translate(-50%, 0);
 }
-*/
 
 .megaMenuOpen {
   opacity: 1;

@@ -400,12 +400,15 @@
     transform 0.25s ease;
 }
 
+/* Hover opening is disabled; mega menus are controlled by the clicked item state. */
+/*
 .navItem:hover .megaMenu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translate(-50%, 0);
 }
+*/
 
 .megaMenuOpen {
   opacity: 1;
@@ -426,7 +429,7 @@
   align-items: start;
   width: min(1320px, calc(100vw - 24px));
   max-width: 90vw;
-  max-height: min(76vh, 720px);
+  max-height: min(68vh, 560px);
   overflow: hidden;
 }
 
@@ -457,12 +460,36 @@
 
 .megaCenter {
   min-width: 0;
-  max-height: min(calc(76vh - 44px), 676px);
+  max-height: min(calc(68vh - 44px), 516px);
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 6px;
   scrollbar-width: thin;
   scrollbar-color: rgba(14, 46, 113, 0.25) transparent;
+}
+
+.hydrometersNavItem .megaCenter {
+  max-height: none;
+  overflow-y: hidden;
+}
+
+.hydrometersNavItem .megaInner {
+  max-height: none;
+  overflow: visible;
+}
+
+.hydrometersNavItem .megaColumns {
+  gap: 8px;
+}
+
+.hydrometersNavItem .megaCard {
+  min-height: 62px;
+  padding: 10px;
+}
+
+.hydrometersNavItem .megaColTitle {
+  font-size: 13px;
+  line-height: 1.2;
 }
 
 .megaCenter::-webkit-scrollbar {
@@ -837,6 +864,15 @@
   line-height: 1.35;
   font-weight: 500;
   overflow-wrap: anywhere;
+}
+
+.hydrometersNavItem .megaMenu .megaColTitle,
+.hydrometersNavItem .megaMenu .megaColTitleCompact {
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: normal;
+  letter-spacing: 0;
+  font-size: 14px;
 }
 
 .megaMenu .megaCardHeader {

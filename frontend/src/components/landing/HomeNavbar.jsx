@@ -111,7 +111,7 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(() => omsonsNavbarPreset[0]?.slug || "");
   const [openDesktopMenu, setOpenDesktopMenu] = useState("");
-  const closeTimerRef = useRef(null);
+  const navRef = useRef(null);
   const isStaticOnThisPage =
     hasMounted &&
     typeof pathname === "string" &&
@@ -119,6 +119,17 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
 
   useEffect(() => {
     setHasMounted(true);
+  }, []);
+
+  useEffect(() => {
+    function closeMenuOnOutsideClick(event) {
+      if (!navRef.current?.contains(event.target)) {
+        setOpenDesktopMenu("");
+      }
+    }
+
+    document.addEventListener("pointerdown", closeMenuOnOutsideClick);
+    return () => document.removeEventListener("pointerdown", closeMenuOnOutsideClick);
   }, []);
 
   useEffect(() => {
@@ -164,9 +175,6 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
 
     return () => {
       active = false;
-      if (closeTimerRef.current) {
-        clearTimeout(closeTimerRef.current);
-      }
     };
   }, []);
 
@@ -175,24 +183,17 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
   }
 
   function openMenu(slug) {
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
-
     setOpenDesktopMenu(slug);
     window.dispatchEvent(new CustomEvent("omsons:header-category-open", { detail: { slug } }));
   }
 
-  function scheduleCloseMenu() {
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
+  function toggleDesktopMenu(slug) {
+    if (openDesktopMenu === slug) {
+      setOpenDesktopMenu("");
+      return;
     }
 
-    closeTimerRef.current = setTimeout(() => {
-      setOpenDesktopMenu("");
-      closeTimerRef.current = null;
-    }, 180);
+    openMenu(slug);
   }
 
   function navigateToSubmenu(submenuSlug) {
@@ -205,7 +206,10 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
   }
 
   return (
-    <nav className={`${styles.siteNav} ${compact ? styles.compactNav : ""} ${isStaticOnThisPage ? styles.siteNavStatic : ""}`}>
+    <nav
+      ref={navRef}
+      className={`${styles.siteNav} ${compact ? styles.compactNav : ""} ${isStaticOnThisPage ? styles.siteNavStatic : ""}`}
+    >
       <div className={styles.navInner}>
         <div className={styles.navDesktop}>
           {!hideGlassUtility ? <div className={styles.glassUtilityNav}>
@@ -251,11 +255,15 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
               return (
                 <li
                   key={item.slug}
-                  className={styles.navItem}
-                  onMouseEnter={() => openMenu(item.slug)}
-                  onMouseLeave={scheduleCloseMenu}
+                  className={`${styles.navItem} ${item.slug === "hydrometers" ? styles.hydrometersNavItem : ""}`}
                 >
-                  <Link href={topLevelSlug ? appRoutes.category(topLevelSlug) : appRoutes.products}>
+                  <Link
+                    href={topLevelSlug ? appRoutes.category(topLevelSlug) : appRoutes.products}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      toggleDesktopMenu(item.slug);
+                    }}
+                  >
                     {item.title}
                     {hasDropdown ? <span className={styles.navCaret}>v</span> : null}
                   </Link>
@@ -264,8 +272,6 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
                       className={`${styles.megaMenu} ${
                         openDesktopMenu === item.slug ? styles.megaMenuOpen : ""
                       }`}
-                      onMouseEnter={() => openMenu(item.slug)}
-                      onMouseLeave={scheduleCloseMenu}
                     >
                       <div
                         className={`${styles.megaInner} ${menuDensityClass}`}

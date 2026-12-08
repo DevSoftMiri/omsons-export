@@ -116,9 +116,9 @@ export default async function AdminDashboardPage() {
           font-family: 'Inter', sans-serif;
           background: #f1f5fb;
           min-height: 100vh;
-          padding: 2rem;
+          padding: 0.25rem 0;
           display: grid;
-          gap: 1.75rem;
+          gap: 1.1rem;
         }
 
         /* ── Welcome header ── */
@@ -130,7 +130,7 @@ export default async function AdminDashboardPage() {
           flex-wrap: wrap;
           background: linear-gradient(135deg, #0f2d6e 0%, #0046AD 100%);
           border-radius: 14px;
-          padding: 1.75rem 2rem;
+          padding: 1.25rem 1.5rem;
           box-shadow: 0 4px 20px rgba(0,70,173,0.18);
           position: relative;
           overflow: hidden;
@@ -145,7 +145,7 @@ export default async function AdminDashboardPage() {
         }
         .db-header-left { position: relative; z-index: 1; }
         .db-greeting {
-          font-size: 1.5rem;
+          font-size: 1.35rem;
           font-weight: 700;
           color: #ffffff;
           margin: 0 0 0.35rem;
@@ -220,25 +220,25 @@ export default async function AdminDashboardPage() {
           background: #ffffff;
           border: 1px solid #dde6f5;
           border-radius: 12px;
-          padding: 1.25rem 1.35rem;
+          padding: 0.9rem 1rem;
           display: flex;
           flex-direction: column;
-          gap: 0.75rem;
+          gap: 0.55rem;
           box-shadow: 0 2px 10px rgba(0,70,173,0.05);
           transition: transform 0.15s, box-shadow 0.15s;
         }
         .db-stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,70,173,0.1); }
         .db-stat-icon-wrap {
-          width: 40px;
-          height: 40px;
+          width: 34px;
+          height: 34px;
           border-radius: 10px;
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 1.15rem;
+          font-size: 1rem;
         }
         .db-stat-value {
-          font-size: 1.75rem;
+          font-size: 1.55rem;
           font-weight: 700;
           color: #0f2d6e;
           letter-spacing: -0.03em;
@@ -260,7 +260,7 @@ export default async function AdminDashboardPage() {
           background: #ffffff;
           border: 1px solid #dde6f5;
           border-radius: 12px;
-          padding: 1.1rem 1.25rem;
+          padding: 0.85rem 1rem;
           display: flex;
           align-items: center;
           gap: 0.75rem;
@@ -287,7 +287,7 @@ export default async function AdminDashboardPage() {
           background: #ffffff;
           border: 1px solid #dde6f5;
           border-radius: 12px;
-          padding: 1.5rem;
+          padding: 1.1rem 1.2rem;
           box-shadow: 0 2px 10px rgba(0,70,173,0.05);
         }
 
@@ -304,7 +304,7 @@ export default async function AdminDashboardPage() {
           border-bottom: 1px solid #e8eef8;
         }
         .db-table td {
-          padding: 0.8rem 0.75rem;
+          padding: 0.65rem 0.75rem;
           font-size: 0.875rem;
           color: #334155;
           border-bottom: 1px solid #f1f5fb;
@@ -501,7 +501,7 @@ export default async function AdminDashboardPage() {
                     </span>
                   </td>
                   <td>
-                    <a href="#" className="db-edit-link">Edit</a>
+                    <Link href={appRoutes.adminProductList} className="db-edit-link">Open list</Link>
                   </td>
                 </tr>
               ))}

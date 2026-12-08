@@ -221,7 +221,11 @@ export default function DashboardSidebar() {
           display: flex;
           align-items: center;
           justify-content: center;
+          padding: 0.45rem 0.7rem;
           margin-bottom: 0.75rem;
+          border-radius: 12px;
+          background: #ffffff;
+          box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
         }
 
         .sb-logo-wrap img {

@@ -35,7 +35,28 @@ export default function ManageNavbarClient() {
       const response = await fetch(`${API_BASE_URL}/navbar`, { cache: "no-store" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || "Failed to load navbar items");
-      setNavbars(data.navbars || []);
+      let currentNavbars = data.navbars || [];
+      const requiredSlugs = navbarPresetPreview.map((item) => item.slug);
+      const hasCurrentNavigation = requiredSlugs.every((slug) =>
+        currentNavbars.some((item) => item.slug === slug)
+      );
+
+      // The storefront already renders this preset when the database contains
+      // an older navigation set. Sync that same preset into the admin records
+      // so editing from this page updates the navigation users actually see.
+      if (!hasCurrentNavigation && token) {
+        const syncResponse = await fetch(`${API_BASE_URL}/navbar/import`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ navbars: navbarPresetPreview }),
+        });
+        const syncData = await syncResponse.json();
+        if (syncResponse.ok && syncData.success) {
+          currentNavbars = syncData.navbars || currentNavbars;
+        }
+      }
+
+      setNavbars(currentNavbars);
       setStatus((c) => ({ ...c, loading: false }));
     } catch (error) {
       setStatus((c) => ({ ...c, loading: false, error: error.message || "Failed to load navbar items" }));
@@ -178,9 +199,17 @@ export default function ManageNavbarClient() {
     t + (n.submenus || []).reduce((s, sub) => s + (sub.items?.length || 0), 0), 0
   );
 
-  const filteredNavbars = navbars.filter((n) =>
-    n.title?.toLowerCase().includes(search.toLowerCase())
+  const storefrontOrder = useMemo(
+    () => new Map(navbarPresetPreview.map((item, index) => [item.slug, index])),
+    [navbarPresetPreview]
   );
+  const filteredNavbars = [...navbars]
+    .sort((left, right) => {
+      const leftOrder = storefrontOrder.get(left.slug) ?? Number.MAX_SAFE_INTEGER;
+      const rightOrder = storefrontOrder.get(right.slug) ?? Number.MAX_SAFE_INTEGER;
+      return leftOrder - rightOrder || (Number(left.order) || 0) - (Number(right.order) || 0) || String(left.title || "").localeCompare(String(right.title || ""));
+    })
+    .filter((n) => n.title?.toLowerCase().includes(search.toLowerCase()));
 
   return (
     <>

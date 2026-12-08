@@ -233,10 +233,12 @@ export default function ManageProductsClient() {
       }
 
       if (type === "gallery") {
+        const nextGalleryImages = [...form.galleryImages, data.imageUrl || ""].filter(Boolean);
         setForm((current) => ({
           ...current,
-          galleryImages: [...current.galleryImages, data.imageUrl || ""].filter(Boolean),
+          galleryImages: nextGalleryImages,
         }));
+
       } else if (type === "specification") {
         setForm((current) => ({
           ...current,
@@ -260,6 +262,13 @@ export default function ManageProductsClient() {
     } finally {
       event.target.value = "";
     }
+  }
+
+  function handleRemoveGalleryImage(index) {
+    setForm((current) => ({
+      ...current,
+      galleryImages: current.galleryImages.filter((_, itemIndex) => itemIndex !== index),
+    }));
   }
 
   async function handleDelete(productId) {
@@ -363,8 +372,38 @@ export default function ManageProductsClient() {
   }
 
   return (
-    <div className="grid gap-6">
-      <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="admin-product-editor grid gap-6">
+      <style>{`
+        .admin-product-editor { --editor-border: #dbe5f0; --editor-blue: #0369a1; }
+        .admin-product-editor > section,
+        .admin-product-editor > form > section { border-radius: 18px; border-color: var(--editor-border); }
+        .admin-product-editor > form { gap: 1rem; }
+        .admin-product-editor > form > section { padding: 1.15rem; }
+        .admin-product-editor > form > section > div:first-child > h3 { font-size: 1.1rem; }
+        .admin-product-editor input,
+        .admin-product-editor select,
+        .admin-product-editor textarea { min-width: 0; }
+        .admin-product-editor .editor-hero-fields,
+        .admin-product-editor .editor-summary-fields,
+        .admin-product-editor .editor-media-fields,
+        .admin-product-editor .editor-variants-section { background: #fff; }
+        .admin-product-editor .editor-variants-section { border-color: #b9d5ef; box-shadow: 0 10px 24px rgba(14, 116, 190, .08); }
+        .admin-product-editor .editor-variant-row { background: #f8fbff; }
+        .admin-product-editor .editor-variant-row > div:last-child { min-width: 0; }
+        .admin-product-editor .editor-intro { padding: 1rem 1.15rem; }
+        .admin-product-editor .editor-jumpbar { position: sticky; top: .75rem; z-index: 15; display: flex; gap: .4rem; overflow-x: auto; padding: .55rem; border: 1px solid #dbe5f0; border-radius: 14px; background: rgba(255,255,255,.94); box-shadow: 0 8px 20px rgba(15,23,42,.08); scrollbar-width: none; }
+        .admin-product-editor .editor-jumpbar::-webkit-scrollbar { display: none; }
+        .admin-product-editor .editor-jumpbar a { flex: 0 0 auto; padding: .42rem .7rem; border-radius: 999px; color: #365273; background: #f4f8fc; font-size: .72rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+        .admin-product-editor .editor-jumpbar a:hover { color: #075985; background: #e0f2fe; }
+        .admin-product-editor .editor-action-bar { position: sticky; bottom: 1rem; z-index: 20; box-shadow: 0 14px 32px rgba(15, 23, 42, .14); }
+        @media (max-width: 640px) {
+          .admin-product-editor { gap: .75rem; }
+          .admin-product-editor > form > section { padding: .9rem; border-radius: 14px; }
+          .admin-product-editor .editor-action-bar { bottom: .5rem; }
+          .admin-product-editor .editor-variant-row { padding: .75rem; }
+        }
+      `}</style>
+      <section className="editor-intro rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-sky-700">
@@ -398,6 +437,16 @@ export default function ManageProductsClient() {
             >
               Open Product List
             </Link>
+            {editingProductId && form.slug ? (
+              <a
+                href={appRoutes.product(form.slug)}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold !text-white hover:bg-slate-800"
+              >
+                Preview Product
+              </a>
+            ) : null}
           </div>
         </div>
 
@@ -412,6 +461,10 @@ export default function ManageProductsClient() {
           </p>
         ) : null}
       </section>
+
+      <nav className="editor-jumpbar" aria-label="Product editor sections">
+        {[["#product-basics", "Basics"], ["#product-summary", "Summary"], ["#product-media", "Media"], ["#product-variants", "Variants"], ["#product-publishing", "Publish"]].map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+      </nav>
 
       <section className="rounded-[28px] border border-slate-200 bg-[linear-gradient(180deg,#f8fbff_0%,#f1f6fd_100%)] p-5 shadow-sm">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -443,7 +496,7 @@ export default function ManageProductsClient() {
       </section>
 
       <form onSubmit={handleSubmit} className="grid gap-6">
-        <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+        <section id="product-basics" className="editor-hero-fields rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
           <div className="grid gap-5 md:grid-cols-2">
             <Field label="Main Category">
               <select
@@ -508,7 +561,7 @@ export default function ManageProductsClient() {
           </div>
         </section>
 
-        <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+        <section id="product-summary" className="editor-summary-fields rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex items-start justify-between gap-4">
             <div><p className="text-xs font-bold uppercase tracking-[0.28em] text-sky-700">Product Specification Cards</p><p className="mt-2 text-sm text-slate-500">These compact cards appear beneath the product feature points.</p></div>
             <button type="button" onClick={() => setForm((current) => ({ ...current, specificationCards: [...current.specificationCards, { label: "", value: "" }] }))} className={secondaryButtonClassName}>Add Card</button>
@@ -524,7 +577,7 @@ export default function ManageProductsClient() {
           </div>
         </section>
 
-        <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+        <section id="product-media" className="editor-media-fields rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
           <div className="grid gap-6 lg:grid-cols-2">
             <Field label="Main Product Image">
               <div className="grid gap-3">
@@ -593,14 +646,7 @@ export default function ManageProductsClient() {
                       />
                       <button
                         type="button"
-                        onClick={() =>
-                          setForm((current) => ({
-                            ...current,
-                            galleryImages: current.galleryImages.filter(
-                              (_, itemIndex) => itemIndex !== index
-                            ),
-                          }))
-                        }
+                        onClick={() => handleRemoveGalleryImage(index)}
                         className="rounded-full border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700"
                       >
                         Remove
@@ -687,7 +733,7 @@ export default function ManageProductsClient() {
           </div>
         </section>
 
-        <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="editor-variants-section rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.28em] text-sky-700">
@@ -959,7 +1005,7 @@ export default function ManageProductsClient() {
           onRemove={(index) => removeArrayField(setForm, "technicalTags", index, [""])}
         />
 
-        <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+        <section id="product-variants" className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.28em] text-sky-700">
@@ -988,7 +1034,7 @@ export default function ManageProductsClient() {
             {form.rows.map((row, rowIndex) => (
               <div
                 key={`row-${rowIndex}`}
-                className="rounded-[22px] border border-slate-200 bg-slate-50 p-4"
+                className="editor-variant-row rounded-[22px] border border-slate-200 bg-slate-50 p-4"
               >
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <p className="text-sm font-semibold text-slate-900">Row {rowIndex + 1}</p>
@@ -1048,7 +1094,7 @@ export default function ManageProductsClient() {
           </div>
         </section>
 
-        <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+        <section id="product-publishing" className="editor-action-bar rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
           <label className="flex items-center gap-3 text-sm font-medium text-slate-700">
             <input
               type="checkbox"
@@ -1075,6 +1121,16 @@ export default function ManageProductsClient() {
             >
               Clear Form
             </button>
+            {editingProductId && form.slug ? (
+              <a
+                href={appRoutes.product(form.slug)}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700"
+              >
+                Preview
+              </a>
+            ) : null}
           </div>
         </section>
       </form>

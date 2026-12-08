@@ -227,16 +227,25 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
 
           <div className={`${styles.centerColumn} ${styles.referenceProductCard}`}>
             <div className={styles.taxonomy}>
-              {product.subcategory || product.category?.name ? <span>{product.subcategory || product.category.name}</span> : null}
+              {product.subcategory || product.category?.name ? (
+                <span>
+                  {product.subcategory || product.category.name}
+                  {catalogueNumbers[0] ? ` · Cat. no. ${catalogueNumbers[0]}` : ""}
+                </span>
+              ) : null}
             </div>
 
-            <h1 className={styles.title}>{product.name}</h1>
+            <h1 className={styles.title}>{renderReferenceTitle(product.name)}</h1>
 
             {(product.catalogueSeries || product.parentCategory || product.subcategory) ? (
               <p className={styles.catalogueLine}>
                 {product.subcategory || product.parentCategory}
                 {product.catalogueSeries ? ` · ${product.catalogueSeries}` : ""}
               </p>
+            ) : null}
+
+            {heroSummarySection?.paragraph ? (
+              <p className={styles.intro}>{heroSummarySection.paragraph}</p>
             ) : null}
 
             {product.sterilityDescription ? (
@@ -276,6 +285,26 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                 <div className={styles.productBadges}>
                   {specificationCards.map((card, index) => <span key={`${card.label}-${index}`}><strong>{card.value}</strong><small>{card.label}</small></span>)}
                 </div>
+              ) : null}
+            </div>
+
+            <div className={styles.heroActions}>
+              <button
+                type="button"
+                className={styles.heroEnquiryButton}
+                onClick={() => setIsQuoteModalOpen(true)}
+              >
+                Send enquiry <span aria-hidden="true">→</span>
+              </button>
+              {product.brochureUrl ? (
+                <a
+                  href={normalizeResourceUrl(product.brochureUrl)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${styles.heroEnquiryButton} ${styles.heroDownloadButton}`}
+                >
+                  Download data sheet
+                </a>
               ) : null}
             </div>
           </div>
@@ -590,7 +619,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
             </div>
             <div className={styles.relatedGrid}>
               {relatedProducts.map((item) => (
-                <ProductCard key={item.slug} product={item} />
+                <ProductCard key={item.slug} product={item} compact />
               ))}
             </div>
           </section>
@@ -665,6 +694,15 @@ function getSupportIcon(title) {
   };
 
   return supportIconMap[title] || "";
+}
+
+function renderReferenceTitle(name) {
+  const parts = String(name || "").split(",");
+  if (parts.length < 2) return name;
+
+  const accent = parts.pop().trim();
+  const lead = parts.join(",").trim();
+  return <>{lead}, <span className={styles.titleAccent}>{accent}</span></>;
 }
 
 function normalizeDetailSections(detailSections, fallbackBullets) {

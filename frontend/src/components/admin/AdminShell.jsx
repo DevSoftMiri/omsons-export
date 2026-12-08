@@ -7,16 +7,18 @@ export default function AdminShell({ title, description, children }) {
         .admin-shell-layout {
           min-height: 100vh;
           background: #f8fafc;
+          font-size: 14px;
         }
 
         .admin-shell-main {
           display: grid;
-          gap: 1.5rem;
-          padding: 2rem;
+          gap: 0.75rem;
+          padding: 0.9rem 1.1rem;
           margin-left: 240px;
           min-height: 100vh;
           box-sizing: border-box;
           min-width: 0;
+          zoom: 0.9;
         }
 
         .admin-shell-content {
@@ -24,7 +26,7 @@ export default function AdminShell({ title, description, children }) {
           max-width: 1180px;
           margin: 0 auto;
           display: grid;
-          gap: 1.5rem;
+          gap: 0.75rem;
           min-width: 0;
         }
 
@@ -36,17 +38,21 @@ export default function AdminShell({ title, description, children }) {
         .admin-shell-title {
           margin: 0;
           color: #0f172a;
+          font-size: 1.65rem;
+          line-height: 1.2;
         }
 
         .admin-shell-description {
           margin: 0;
           color: #475569;
-          line-height: 1.6;
+          line-height: 1.45;
+          font-size: 0.875rem;
         }
 
         @media (max-width: 1200px) {
           .admin-shell-main {
-            padding: 1.5rem;
+          padding: 0.75rem 1rem;
+          zoom: 0.9;
           }
         }
 

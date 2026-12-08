@@ -9,11 +9,9 @@ export default function ProductGallery({ product }) {
     const galleryImages = Array.isArray(product.galleryImages)
       ? product.galleryImages.filter((image) => String(image || "").trim())
       : [];
-    // imageUrl is the catalogue's authoritative product image. Older records
-    // may still contain guessed gallery images from the previous importer.
-    // Prefer the primary image so unrelated thumbnails cannot leak onto the
-    // product page; retain gallery images only when no primary image exists.
-    const combined = primaryImage ? [primaryImage] : galleryImages;
+    // Keep the main image first, then append every explicitly saved gallery
+    // image. This lets the public preview show the complete admin gallery.
+    const combined = primaryImage ? [primaryImage, ...galleryImages] : galleryImages;
     return [...new Set(combined)].length
       ? [...new Set(combined)]
       : ["/omsons-germany-logo.png"];

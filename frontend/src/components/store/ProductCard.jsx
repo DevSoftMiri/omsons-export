@@ -3,7 +3,7 @@ import { appRoutes } from "@/lib/routes";
 import { getOptimizedImageUrl, getResponsiveImageSources } from "@/lib/image-url";
 import styles from "./ProductCard.module.css";
 
-export default function ProductCard({ product, priority = false }) {
+export default function ProductCard({ product, priority = false, compact = false }) {
   const productName = getProductDisplayName(product);
   const image = getProductCardImage(product);
   const rowCount = product.rowCount ?? product.rows?.length ?? 0;
@@ -32,7 +32,7 @@ export default function ProductCard({ product, priority = false }) {
   ].filter(Boolean);
 
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} ${compact ? styles.compactCard : ""}`}>
       <div className={styles.imageWrap}>
         <div className={styles.imageGlow} />
         <div className={styles.imageStage}>
@@ -44,31 +44,41 @@ export default function ProductCard({ product, priority = false }) {
             srcSet={getResponsiveImageSources(image)}
             sizes="(max-width: 720px) 92vw, (max-width: 1100px) 42vw, 300px"
             alt={productName}
-            className={styles.image}
+            className={`${styles.image} ${String(image).includes("omsons-germany-logo") ? styles.fallbackImage : ""}`}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
             decoding="async"
             onError={(event) => {
               event.currentTarget.src = "/omsons-germany-logo.png";
               event.currentTarget.srcSet = "";
+              event.currentTarget.classList.add(styles.fallbackImage);
             }}
           />
         </div>
       </div>
       <div className={styles.body}>
-        <h3 className={styles.title}>{productName}</h3>
+        <h3 className={`${styles.title} ${productName.length > 58 ? styles.longTitle : ""} ${productName.length > 86 ? styles.veryLongTitle : ""}`}>{productName}</h3>
         <div className={styles.mobileMeta}>
           <span>{`Cat. No. ${catNo}`}</span>
           {capacity ? <span>{capacity}</span> : null}
         </div>
-        <div className={styles.infoStrip} style={{ "--info-count": infoCards.length }}>
-          {infoCards.map((item, index) => (
-            <span key={`${item.label}-${index}`}><strong>{item.value}</strong><small>{item.label}</small></span>
-          ))}
+        <div className={styles.detailLines}>
+          <span>{variantCount} Variants</span>
+          <span>Type: {product.subcategory || product.category?.name || "Product"}</span>
         </div>
-        <Link href={appRoutes.product(product.slug)} className={styles.button}>
-          View Details
-        </Link>
+        <div className={styles.actions}>
+          <Link href={appRoutes.product(product.slug)} className={styles.button}>
+            View Details <span aria-hidden="true">→</span>
+          </Link>
+          <Link
+            href={`${appRoutes.product(product.slug)}?enquiry=1`}
+            className={styles.enquiryButton}
+            aria-label={`Enquiry for ${productName}`}
+            title="Enquiry"
+          >
+            <span aria-hidden="true">↗</span><span className={styles.enquiryLabel}>Enquiry</span>
+          </Link>
+        </div>
       </div>
     </article>
   );

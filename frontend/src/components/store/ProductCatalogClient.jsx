@@ -43,6 +43,35 @@ const FILTER_ALIASES = {
   timer: ["timer", "timer range"],
 };
 
+function parseBannerCsv(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const character = text[index];
+    if (character === '"' && text[index + 1] === '"' && quoted) {
+      cell += '"';
+      index += 1;
+    } else if (character === '"') quoted = !quoted;
+    else if (character === "," && !quoted) { row.push(cell); cell = ""; }
+    else if ((character === "\n" || character === "\r") && !quoted) {
+      if (character === "\r" && text[index + 1] === "\n") index += 1;
+      row.push(cell); rows.push(row); row = []; cell = "";
+    } else cell += character;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const headers = rows.shift() || [];
+  return rows.map((values) => Object.fromEntries(headers.map((header, index) => [header, values[index] || ""])));
+}
+
+function renderBannerLead(text) {
+  const value = String(text || "");
+  const match = value.match(/^(.*?)(\s+(?:for|with|that|during|designed|used)\b.*)$/i);
+  if (!match) return value;
+  return <><span className={styles.heroLeadAccent}>{match[1]}</span>{match[2]}</>;
+}
+
 export default function ProductCatalogClient({
   products: initialProducts = [],
   categories = [],
@@ -86,9 +115,17 @@ export default function ProductCatalogClient({
   const [nextCursor, setNextCursor] = useState(initialPagination.nextCursor || null);
   const [totalProducts, setTotalProducts] = useState(Number(initialPagination.total) || initialProducts.length);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [bannerCopy, setBannerCopy] = useState([]);
   const hasHydratedCatalogue = useRef(!initialPagination.nextCursor);
   const sidebarRef = useRef(null);
   const filterBarRef = useRef(null);
+
+  useEffect(() => {
+    fetch("/omsons_category_banner_copy.csv")
+      .then((response) => (response.ok ? response.text() : ""))
+      .then((text) => setBannerCopy(text ? parseBannerCsv(text) : []))
+      .catch(() => setBannerCopy([]));
+  }, []);
 
   async function loadMoreProducts() {
     if (!nextCursor || isLoadingMore) return;
@@ -464,6 +501,19 @@ export default function ProductCatalogClient({
     categoryTree.find((group) => group.slug === selectedMainCategory)?.label ||
     categoryOptions.find((item) => item.slug === selectedCategory)?.label || title;
   const displayedTitle = selectedMainCategory || selectedCategory !== "all" ? activeCategoryLabel : title;
+  const activeBanner = useMemo(() => {
+    const normalize = (value) => normalizeCategoryName(value).replace(/&/g, "and");
+    const titleMatch = normalize(displayedTitle);
+    return bannerCopy.find((item) => normalize(item["Banner Title"]) === titleMatch)
+      || bannerCopy.find((item) => !item.Subcategory && normalize(item["Main Category"]) === titleMatch)
+      || null;
+  }, [bannerCopy, displayedTitle]);
+  const bannerDetails = activeBanner
+    ? [1, 2, 3, 4].map((index) => ({
+        label: activeBanner[`Detail ${index} Label`],
+        value: activeBanner[`Detail ${index} Value`],
+      })).filter((item) => item.label && item.value)
+    : [];
   const startIndex = filteredProducts.length ? (safePage - 1) * itemsPerPage + 1 : 0;
   const endIndex = filteredProducts.length
     ? Math.min(safePage * itemsPerPage, filteredProducts.length)
@@ -472,12 +522,6 @@ export default function ProductCatalogClient({
   if (activeCategorySlug === "filters-membrane") {
     return (
       <div className={styles.page}>
-        <div className={styles.breadcrumbs}>
-          <Link href={appRoutes.home}>Home</Link>
-          <span>/</span>
-          <span>Filters &amp; Membrane</span>
-        </div>
-
         <section className={styles.hero}>
           <div className={styles.heroContent}>
             <p className={styles.eyebrow}>Product Catalogue</p>
@@ -497,25 +541,24 @@ export default function ProductCatalogClient({
 
   return (
     <div className={styles.page}>
-      <div className={styles.breadcrumbs}>
-        <Link href={appRoutes.home}>Home</Link>
-        <span>/</span>
-        <span>{activeCategoryLabel}</span>
-      </div>
-
       <section className={styles.hero}>
         <div className={styles.heroContent}>
-          <p className={styles.eyebrow}>Product Catalogue</p>
+          {activeBanner?.["Main Category"] && activeBanner.Subcategory ? (
+            <p className={styles.parentCategory}>{activeBanner["Main Category"]}</p>
+          ) : null}
           <h1 className={styles.title}>{displayedTitle}</h1>
         </div>
 
         <div className={styles.heroDescription}>
           <span className={styles.heroDescriptionLabel}>Category overview</span>
-          <p className={styles.subtitle}>
-            {getCategoryDescription(displayedTitle) || description || `${filteredProducts.length.toLocaleString()} products available.`}
-          </p>
+          <p className={styles.heroLead}>{renderBannerLead(activeBanner?.["Lead Description"] || getCategoryDescription(displayedTitle) || description || `${filteredProducts.length.toLocaleString()} products available.`)}</p>
+          {activeBanner?.["Supporting Description"] ? <p className={styles.heroSupport}>{activeBanner["Supporting Description"]}</p> : null}
         </div>
-
+        {bannerDetails.length ? (
+          <div className={styles.heroDetails}>
+            {bannerDetails.map((detail) => <div key={detail.label} className={styles.heroDetail}><strong>{detail.value}</strong><span>{detail.label}</span></div>)}
+          </div>
+        ) : null}
       </section>
 
       <section className={styles.layout}>
@@ -571,7 +614,7 @@ export default function ProductCatalogClient({
                           return { ...current, [group.key]: [...next] };
                         })}
                       />
-                      <span>{option.label}</span>
+                      <span suppressHydrationWarning>{option.label}</span>
                       <small>{option.count}</small>
                     </label>
                   ))}
@@ -599,7 +642,7 @@ export default function ProductCatalogClient({
             <button type="button" className={styles.clearFilters} onClick={() => { setActiveFilters({}); setQuery(""); setIsSearchOpen(false); setOpenFilterGroup(""); }}>Clear all</button>
             {filterGroups.map((group) => <div key={group.key} className={styles.filterDropdown}>
               <button type="button" className={`${styles.filterDropdownButton} ${activeFilters[group.key]?.length ? styles.filterDropdownActive : ""}`} onClick={() => { setIsSearchOpen(false); setOpenFilterGroup((current) => current === group.key ? "" : group.key); }}>{group.label}<span className={styles.filterChevron} aria-hidden="true" /></button>
-              {openFilterGroup === group.key ? <div className={styles.filterDropdownMenu}>{group.options.map((option) => <label key={option.value} className={styles.filterOption}><input type="checkbox" checked={activeFilters[group.key]?.includes(option.value) || false} onChange={() => setActiveFilters((current) => { const next = new Set(current[group.key] || []); next.has(option.value) ? next.delete(option.value) : next.add(option.value); return { ...current, [group.key]: [...next] }; })} /><span>{option.label}</span><small>{option.count}</small></label>)}</div> : null}
+              {openFilterGroup === group.key ? <div className={styles.filterDropdownMenu}>{group.options.map((option) => <label key={option.value} className={styles.filterOption}><input type="checkbox" checked={activeFilters[group.key]?.includes(option.value) || false} onChange={() => setActiveFilters((current) => { const next = new Set(current[group.key] || []); next.has(option.value) ? next.delete(option.value) : next.add(option.value); return { ...current, [group.key]: [...next] }; })} /><span suppressHydrationWarning>{option.label}</span><small>{option.count}</small></label>)}</div> : null}
             </div>)}
             <div className={styles.searchControl}>
               <button type="button" className={`${styles.searchButton} ${query ? styles.searchButtonActive : ""}`} aria-expanded={isSearchOpen} onClick={() => { setOpenFilterGroup(""); setIsSearchOpen((current) => !current); }}>

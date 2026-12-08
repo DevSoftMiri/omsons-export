@@ -6,6 +6,7 @@ const API_BASE_URL =
 async function request(path, fallbackValue = null, options = {}) {
   try {
     const response = await fetch(`${API_BASE_URL}${path}`, {
+      cache: options.noStore ? "no-store" : undefined,
       next: { revalidate: options.revalidate ?? 60 },
     });
 
@@ -56,7 +57,12 @@ export async function fetchCategory(categorySlug) {
 }
 
 export async function fetchProduct(productSlug) {
-  const data = await request(`/products/${productSlug}`);
+  // Product previews must reflect newly saved media immediately. Catalogue
+  // lists can be cached, but detail pages should not serve an older gallery.
+  const data = await request(`/products/${productSlug}`, null, {
+    revalidate: 0,
+    noStore: true,
+  });
   return data?.product || null;
 }
 

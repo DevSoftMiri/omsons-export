@@ -31,7 +31,7 @@
 .navInner,
 .footerInner,
 .footerBottom {
-  width: min(1280px, calc(100% - 40px));
+  width: min(1600px, calc(100% - 64px));
   margin: 0 auto;
 }
 
@@ -241,8 +241,8 @@
   z-index: 1;
   display: flex;
   align-items: center;
-  width: calc(100% - 24px);
-  max-width: 100%;
+  width: min(1800px, calc(100% - 64px));
+  max-width: 1800px;
   min-width: 0;
   overflow: hidden;
   margin: 0 auto;

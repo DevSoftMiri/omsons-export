@@ -402,6 +402,13 @@
   z-index: 20;
 }
 
+/* Keep right-edge menus connected to the item that opened them. */
+.navItem:nth-last-child(-n + 3) .megaMenu {
+  left: auto;
+  right: 0;
+  transform: translateY(8px);
+}
+
 .megaMenu::before {
   content: "";
   position: absolute;
@@ -416,6 +423,11 @@
   visibility: visible;
   pointer-events: auto;
   transform: translate(-50%, 0);
+}
+
+.navItem:nth-last-child(-n + 3):hover .megaMenu,
+.navItem:nth-last-child(-n + 3) .megaMenuOpen {
+  transform: translateY(0);
 }
 
 .megaMenuOpen {

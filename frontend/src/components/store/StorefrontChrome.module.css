@@ -26,12 +26,16 @@
   color: var(--ink);
 }
 
-.container,
 .headerInner,
 .navInner,
 .footerInner,
 .footerBottom {
   width: min(1600px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.container {
+  width: min(1280px, calc(100% - 40px));
   margin: 0 auto;
 }
 

@@ -398,7 +398,6 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   openSections[section.id] ? styles.sectionPillActive : ""
                 }`}
               >
-                <span className={styles.sectionPillBadge}>{section.badge}</span>
                 <span>{section.chipLabel}</span>
               </button>
             ))}

@@ -32,7 +32,7 @@ export default function ProductCard({ product, priority = false, compact = false
   ].filter(Boolean);
 
   return (
-    <article className={`${styles.card} ${compact ? styles.compactCard : ""}`}>
+    <article className={`${styles.card} ${styles.liftedCard} ${compact ? styles.compactCard : ""}`}>
       <div className={styles.imageWrap}>
         <div className={styles.imageGlow} />
         <div className={styles.imageStage}>

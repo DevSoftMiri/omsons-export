@@ -464,11 +464,42 @@
 .imageWrap,
 .body {
   background: #fff;
-  box-shadow: none;
 }
 
-.card:hover {
-  transform: none;
+.card {
+  position: relative;
+  border: 1px solid #dfe7f0;
+  background-color: #fff;
+}
+
+.liftedCard.liftedCard {
+  --rest-shadow:
+    0 2px 4px rgb(14 40 75 / 10%),
+    0 10px 20px -8px rgb(14 40 75 / 24%);
+  --raised-shadow:
+    0 3px 6px rgb(14 40 75 / 9%),
+    0 17px 28px -10px rgb(14 40 75 / 29%);
+  box-shadow: var(--rest-shadow);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liftedCard.liftedCard:hover {
+    transform: perspective(900px) translateY(-2px) rotateX(0.5deg);
+    box-shadow: var(--raised-shadow);
+  }
+}
+
+.liftedCard.liftedCard:focus-within {
+  box-shadow: var(--raised-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liftedCard,
+  .liftedCard:hover {
+    transform: none;
+    transition: none;
+  }
 }
 
 @keyframes borderTravel {

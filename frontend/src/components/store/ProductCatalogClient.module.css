@@ -894,11 +894,6 @@
   box-shadow: none;
 }
 
-.grid > article,
-.grid > article:hover {
-  box-shadow: none;
-}
-
 .empty {
   display: grid;
   justify-items: center;

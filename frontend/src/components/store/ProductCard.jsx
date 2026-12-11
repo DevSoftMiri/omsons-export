@@ -70,14 +70,6 @@ export default function ProductCard({ product, priority = false, compact = false
           <Link href={appRoutes.product(product.slug)} className={styles.button}>
             View Details <span aria-hidden="true">→</span>
           </Link>
-          <Link
-            href={`${appRoutes.product(product.slug)}?enquiry=1`}
-            className={styles.enquiryButton}
-            aria-label={`Enquiry for ${productName}`}
-            title="Enquiry"
-          >
-            <span aria-hidden="true">↗</span><span className={styles.enquiryLabel}>Enquiry</span>
-          </Link>
         </div>
       </div>
     </article>

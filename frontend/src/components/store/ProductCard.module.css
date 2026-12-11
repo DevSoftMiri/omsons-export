@@ -14,6 +14,18 @@
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
+.card,
+.imageStage,
+.imageWrap,
+.body {
+  background: #fff;
+}
+
+.card,
+.card:hover {
+  box-shadow: none;
+}
+
 .card:hover {
   transform: translateY(-6px);
   box-shadow: 0 10px 22px rgba(14, 46, 113, 0.06);
@@ -444,6 +456,19 @@
   100% {
     transform: translateX(250%) skewX(-16deg);
   }
+}
+
+.card,
+.card:hover,
+.imageStage,
+.imageWrap,
+.body {
+  background: #fff;
+  box-shadow: none;
+}
+
+.card:hover {
+  transform: none;
 }
 
 @keyframes borderTravel {

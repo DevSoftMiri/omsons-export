@@ -884,6 +884,21 @@
   box-shadow: 0 10px 24px rgba(17, 37, 79, 0.11);
 }
 
+/* Product listing surfaces stay flat white; interaction color is handled by text/borders. */
+.hero,
+.categoryPanel,
+.filterPanel,
+.filterBar,
+.empty {
+  background: #fff;
+  box-shadow: none;
+}
+
+.grid > article,
+.grid > article:hover {
+  box-shadow: none;
+}
+
 .empty {
   display: grid;
   justify-items: center;

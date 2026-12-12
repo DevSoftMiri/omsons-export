@@ -1,0 +1,12 @@
+.intro { display: grid; grid-template-columns: minmax(220px, .78fr) minmax(0, 1.22fr); gap: 14px 28px; width: 100%; padding: 22px 0 0; background: #fff; }
+.headingBlock, .copy { min-width: 0; }
+.label { margin: 0 0 18px; color: #0066b0; font: 800 12px/1.2 Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+.title { margin: 0; max-width: none; color: #0b2544; font: 600 clamp(1.85rem, 2.75vw, 3.15rem)/1.02 var(--font-heading); }
+.copy { padding-top: 1px; }
+.copy h2 { margin: 0; color: #0b2544; font: 650 clamp(1.08rem, 1.7vw, 1.7rem)/1.22 Inter, sans-serif; }
+.copy p { margin: 12px 0 0; color: #60728d; font: 400 clamp(.88rem, 1.08vw, 1.08rem)/1.48 Inter, sans-serif; }
+.facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px; margin-top: 18px; padding: 24px 0 20px; border-top: 2px solid #0b2544; }
+.fact { min-width: 0; }
+.fact strong { display: block; color: #0066b0; font: 650 clamp(.9rem, 1.25vw, 1.25rem)/1.22 Inter, sans-serif; overflow-wrap: anywhere; }
+.fact span { display: block; margin-top: 6px; color: #60728d; font: 400 clamp(.75rem, .9vw, .92rem)/1.25 Inter, sans-serif; }
+@media (max-width: 700px) { .intro { grid-template-columns: 1fr; gap: 14px; padding-top: 18px; } .label { margin-bottom: 10px; font-size: 10px; } .title { font-size: 2.25rem; } .copy h2 { font-size: 1.2rem; } .copy p { margin-top: 8px; font-size: .88rem; } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; margin-top: 8px; padding: 16px 0 4px; } .fact strong { font-size: .9rem; } .fact span { margin-top: 4px; font-size: .72rem; } }

@@ -6,30 +6,10 @@ import styles from "./ProductCard.module.css";
 export default function ProductCard({ product, priority = false, compact = false }) {
   const productName = getProductDisplayName(product);
   const image = getProductCardImage(product);
-  const rowCount = product.rowCount ?? product.rows?.length ?? 0;
-  const catNo = product.rows?.[0]?.values?.["Cat. No."] || product.catalogueNumbers?.[0] || product.slug;
-  const capacity = product.capacity || getVariantValue(product, ["Capacity", "Capacity mL", "Capacity (mL)"]);
-  const variantCount = product.variantCount || product.catalogueNumbers?.length || rowCount || 1;
-  const secondary = firstUniqueInfo([
-    [capacity, "Capacity"],
-    [product.catalogueSeries, "Series"],
-    [product.subcategory, "Type"],
-    [product.category?.name, "Category"],
-  ]);
-  const detail = firstUniqueInfo([
-    [product.standards, "Standard"],
-    [product.material, "Material"],
-    [getVariantValue(product, ["Standard", "Standards", "Material"]), "Specification"],
-    [product.technicalTags?.[0], "Product group"],
-    [product.catalogueNumbers?.[0], "Catalogue No."],
-    [product.category?.name, "Category"],
-  ], [secondary?.value]);
-  const hasLongInfo = [secondary?.value, detail?.value].some((value) => String(value || "").length > 18);
-  const infoCards = [
-    { value: variantCount, label: "Variants" },
-    secondary ? { value: secondary.value, label: secondary.label } : detail ? { value: detail.value, label: detail.label } : null,
-    !hasLongInfo && detail ? { value: detail.value, label: detail.label } : null,
-  ].filter(Boolean);
+  const catNo = product.catalogueNumbers?.find(Boolean) || product.rows?.find((row) => row.values?.["Cat. No."])?.values?.["Cat. No."];
+  const variantCount = product.variantCount || product.rowCount || product.rows?.length || product.catalogueNumbers?.length;
+  const capacity = product.capacity || getCapacityRange(product.rows);
+  const chips = [capacity, product.standards, product.material, getVariantValue(product, ["Standard", "Standards", "Material"])].filter((value, index, values) => value && values.indexOf(value) === index).slice(0, 2);
 
   return (
     <article className={`${styles.card} ${styles.liftedCard} ${compact ? styles.compactCard : ""}`}>
@@ -57,16 +37,11 @@ export default function ProductCard({ product, priority = false, compact = false
         </div>
       </div>
       <div className={styles.body}>
-        <h3 className={`${styles.title} ${productName.length > 58 ? styles.longTitle : ""} ${productName.length > 86 ? styles.veryLongTitle : ""}`}>{productName}</h3>
-        <div className={styles.mobileMeta}>
-          <span>{`Cat. No. ${catNo}`}</span>
-          {capacity ? <span>{capacity}</span> : null}
-        </div>
-        <div className={styles.detailLines}>
-          <span>{variantCount} Variants</span>
-          <span>Type: {product.subcategory || product.category?.name || "Product"}</span>
-        </div>
-        <div className={styles.actions}>
+        {catNo ? <p className={styles.catalogueNumber}>Cat. no. {catNo}</p> : null}
+        <h3 className={styles.title}>{productName}</h3>
+        {chips.length ? <div className={styles.chips}>{chips.map((chip) => <span className={styles.chip} key={chip}>{chip}</span>)}</div> : null}
+        <div className={styles.footer}>
+          {variantCount ? <span className={styles.variantCount}>{variantCount} {variantCount === 1 ? "variant" : "variants"}</span> : <span />}
           <Link href={appRoutes.product(product.slug)} className={styles.button}>
             View Details <span aria-hidden="true">→</span>
           </Link>
@@ -81,6 +56,19 @@ function getVariantValue(product, keys) {
   if (!row) return "";
   const key = keys.find((candidate) => row.values[candidate] != null && String(row.values[candidate]).trim());
   return key ? String(row.values[key]).trim() : "";
+}
+
+function getCapacityRange(rows = []) {
+  const entries = rows.map((row) => row.values?.Capacity ?? row.values?.["Capacity mL"] ?? row.values?.["Capacity (mL)"]).filter((value) => value != null && String(value).trim());
+  if (!entries.length) return "";
+  const parsed = entries.map((value) => String(value).trim().match(/^([\d,.]+)\s*(mL|L)?$/i));
+  if (parsed.some((match) => !match)) return entries.length === 1 ? String(entries[0]).trim() : "";
+  const units = new Set(parsed.map((match) => (match[2] || "mL").toLowerCase()));
+  if (units.size !== 1) return "";
+  const numbers = parsed.map((match) => Number(match[1].replace(/,/g, "")));
+  const minimum = Math.min(...numbers);
+  const maximum = Math.max(...numbers);
+  return `${minimum}${minimum === maximum ? "" : `–${maximum}`} ${units.has("l") ? "L" : "mL"}`;
 }
 
 function firstUniqueInfo(candidates, excludedValues = []) {

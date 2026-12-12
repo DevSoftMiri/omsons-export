@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { appRoutes } from "@/lib/routes";
 import ProductCard from "./ProductCard";
+import CategoryIntro from "./CategoryIntro";
 import { getOptimizedImageUrl } from "@/lib/image-url";
 import styles from "./ProductCatalogClient.module.css";
 import { getCategoryDescription } from "@/lib/categoryDescriptions";
@@ -67,8 +68,11 @@ function parseBannerCsv(text) {
 
 function renderBannerLead(text) {
   const value = String(text || "");
-  const match = value.match(/^(.*?)(\s+(?:for|with|that|during|designed|used)\b.*)$/i);
-  if (!match) return value;
+  const match = value.match(/^(.*?)(\s+(?:for|with|that|during|designed|used|graduated)\b.*)$/i);
+  if (!match) {
+    const opening = value.match(/^(\S+)(\s+.*)$/);
+    return opening ? <><span className={styles.heroLeadAccent}>{opening[1]}</span>{opening[2]}</> : value;
+  }
   return <><span className={styles.heroLeadAccent}>{match[1]}</span>{match[2]}</>;
 }
 
@@ -94,7 +98,7 @@ export default function ProductCatalogClient({
   const initialCategory = isCategoryPage
     ? defaultCategory
     : searchParams.get("category") || defaultCategory;
-  const initialMainCategory = searchParams.get("mainCategory") || "";
+  const initialMainCategory = searchParams.get("mainCategory") || (MAIN_CATEGORIES.some((name) => slugifyCategory(name) === activeCategorySlug) ? activeCategorySlug : "");
   const initialPage = normalizePageParam(searchParams.get("page"));
   const initialLimit = normalizeLimitParam(searchParams.get("limit"));
 
@@ -112,6 +116,7 @@ export default function ProductCatalogClient({
   const [expandedMainCategories, setExpandedMainCategories] = useState({});
   const [openFilterGroup, setOpenFilterGroup] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isFilterSticky, setIsFilterSticky] = useState(false);
   const [nextCursor, setNextCursor] = useState(initialPagination.nextCursor || null);
   const [totalProducts, setTotalProducts] = useState(Number(initialPagination.total) || initialProducts.length);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
@@ -119,6 +124,30 @@ export default function ProductCatalogClient({
   const hasHydratedCatalogue = useRef(!initialPagination.nextCursor);
   const sidebarRef = useRef(null);
   const filterBarRef = useRef(null);
+
+  useEffect(() => {
+    if (selectedMainCategory) {
+      setExpandedMainCategories((current) => current[selectedMainCategory] ? current : { ...current, [selectedMainCategory]: true });
+      requestAnimationFrame(() => {
+        const selectedButton = sidebarRef.current?.querySelector(`[data-category-slug="${selectedMainCategory}"]`);
+        selectedButton?.scrollIntoView({ block: "center", behavior: "smooth" });
+      });
+    }
+  }, [selectedMainCategory]);
+
+  useEffect(() => {
+    const updateFilterSticky = () => {
+      const top = filterBarRef.current?.getBoundingClientRect().top;
+      setIsFilterSticky(top != null && top <= 90);
+    };
+    updateFilterSticky();
+    window.addEventListener("scroll", updateFilterSticky, { passive: true });
+    window.addEventListener("resize", updateFilterSticky);
+    return () => {
+      window.removeEventListener("scroll", updateFilterSticky);
+      window.removeEventListener("resize", updateFilterSticky);
+    };
+  }, []);
 
   useEffect(() => {
     fetch("/omsons_category_banner_copy.csv")
@@ -501,6 +530,9 @@ export default function ProductCatalogClient({
     categoryTree.find((group) => group.slug === selectedMainCategory)?.label ||
     categoryOptions.find((item) => item.slug === selectedCategory)?.label || title;
   const displayedTitle = selectedMainCategory || selectedCategory !== "all" ? activeCategoryLabel : title;
+  const selectedCategoryRecord = categoryOptions.find((item) => item.slug === selectedCategory);
+  const selectedParentSlug = selectedCategoryRecord ? slugifyCategory(inferMainCategory(selectedCategoryRecord.slug, selectedCategoryRecord.label)) : "";
+  const selectedHydrometerChild = /hydrometer/i.test(displayedTitle) && selectedCategory !== "hydrometers";
   const activeBanner = useMemo(() => {
     const normalize = (value) => normalizeCategoryName(value).replace(/&/g, "and");
     const titleMatch = normalize(displayedTitle);
@@ -541,25 +573,13 @@ export default function ProductCatalogClient({
 
   return (
     <div className={styles.page}>
-      <section className={styles.hero}>
-        <div className={styles.heroContent}>
-          {activeBanner?.["Main Category"] && activeBanner.Subcategory ? (
-            <p className={styles.parentCategory}>{activeBanner["Main Category"]}</p>
-          ) : null}
-          <h1 className={styles.title}>{displayedTitle}</h1>
-        </div>
-
-        <div className={styles.heroDescription}>
-          <span className={styles.heroDescriptionLabel}>Category overview</span>
-          <p className={styles.heroLead}>{renderBannerLead(activeBanner?.["Lead Description"] || getCategoryDescription(displayedTitle) || description || `${filteredProducts.length.toLocaleString()} products available.`)}</p>
-          {activeBanner?.["Supporting Description"] ? <p className={styles.heroSupport}>{activeBanner["Supporting Description"]}</p> : null}
-        </div>
-        {bannerDetails.length ? (
-          <div className={styles.heroDetails}>
-            {bannerDetails.map((detail) => <div key={detail.label} className={styles.heroDetail}><strong>{detail.value}</strong><span>{detail.label}</span></div>)}
-          </div>
-        ) : null}
-      </section>
+      <CategoryIntro
+        label={activeBanner?.["Main Category"] || "Product Catalogue"}
+        title={displayedTitle}
+        heading={renderBannerLead(activeBanner?.["Lead Description"] || getCategoryDescription(displayedTitle) || description || `${filteredProducts.length.toLocaleString()} products available.`)}
+        description={activeBanner?.["Supporting Description"] || description}
+        facts={bannerDetails}
+      />
 
       <section className={styles.layout}>
         <div className={styles.sidebarColumn}>
@@ -586,10 +606,10 @@ export default function ProductCatalogClient({
               <div className={styles.categoryScroller}>
                 {categoryTree.map((group) => <div key={group.slug} className={styles.categoryBranch}>
                   {group.slug === "all" ? <button type="button" className={`${styles.mainCategoryButton} ${selectedCategory === "all" ? styles.mainCategoryActive : ""}`} onClick={() => handleCategory("all")}><span>{group.label}</span><span className={styles.count}>{group.count}</span></button> : <>
-                  <button type="button" className={`${styles.mainCategoryButton} ${group.active || selectedMainCategory === group.slug ? styles.mainCategoryActive : ""}`} onClick={() => handleMainCategory(group)}>
+                  <button type="button" data-category-slug={group.slug} className={`${styles.mainCategoryButton} ${group.active || selectedMainCategory === group.slug || selectedParentSlug === group.slug || (selectedHydrometerChild && group.slug === "hydrometers") ? styles.mainCategoryActive : ""}`} onClick={() => handleMainCategory(group)}>
                     <span>{group.label}</span><span className={styles.expandIcon}>{expandedMainCategories[group.slug] ? "−" : "+"}</span>
                   </button>
-                  {expandedMainCategories[group.slug] ? <div className={styles.subcategoryList}>
+                  {(expandedMainCategories[group.slug] !== undefined ? expandedMainCategories[group.slug] : (selectedMainCategory === group.slug || group.active || selectedParentSlug === group.slug || (selectedHydrometerChild && group.slug === "hydrometers"))) ? <div className={styles.subcategoryList}>
                     {group.children.map((category) => <button key={category.slug} type="button" className={`${styles.subcategoryButton} ${category.slug === selectedCategory ? styles.subcategoryActive : ""}`} onClick={() => handleCategory(category.slug)} onMouseEnter={() => prefetchCategory(category.slug)}><span>{category.label}</span><span>{category.count}</span></button>)}
                     <button type="button" className={styles.viewAllButton} onClick={() => setExpandedMainCategories((current) => ({ ...current, [group.slug]: false }))}>View less</button>
                   </div> : null}
@@ -635,7 +655,7 @@ export default function ProductCatalogClient({
         ) : null}
 
         <div className={styles.results}>
-          <div ref={filterBarRef} className={styles.filterBar}>
+          <div ref={filterBarRef} className={`${styles.filterBar} ${isFilterSticky ? styles.filterBarSticky : ""}`}>
             <span className={styles.filterBarTitle}>Filters</span>
             <button type="button" className={styles.mobileFilterButton} onClick={() => { setMobileDrawerMode("filters"); setIsFilterDrawerOpen(true); }}>Filters</button>
             <button type="button" className={styles.mobileFilterButton} onClick={() => { setMobileDrawerMode("categories"); setIsFilterDrawerOpen(true); }}>Categories</button>
@@ -858,6 +878,10 @@ export default function ProductCatalogClient({
 
 function normalizeSearchType(value) {
   return ["all", "products", "categories"].includes(value) ? value : "all";
+}
+
+function slugifyCategory(value) {
+  return String(value || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 function buildHeaderCategoryTree(navbars, products, categories, selectedCategory) {

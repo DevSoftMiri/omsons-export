@@ -20,7 +20,7 @@
   --shadow-md: 0 18px 40px rgba(17, 37, 79, 0.08);
   min-height: 100vh;
   padding-top: 158px;
-  background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+  background: #ffffff;
   color: var(--ink);
 }
 

@@ -26,7 +26,6 @@ export default function StorefrontHeader() {
           <Link href="#"><img className={styles.topLinkIcon} src="/omsons_header_icons/news-events-white.svg" alt="" />News &amp; Events</Link>
           <Link href="#"><img className={styles.topLinkIcon} src="/omsons_header_icons/careers-white.svg" alt="" />Careers</Link>
           <Link href="#"><img className={styles.topLinkIcon} src="/omsons_header_icons/contact-us-white.svg" alt="" />Contact Us</Link>
-          <Link href="/under-development"><img className={styles.topLinkIcon} src="/omsons_header_icons/download-certificate-white.svg" alt="" />Download Catalogue</Link>
         </nav>
       </div>
       <header className={`${styles.siteHeader} ${isCompact ? styles.compactHeader : ""}`}>
@@ -43,7 +42,7 @@ export default function StorefrontHeader() {
         <div className={styles.headerActionsNew}>
           <Link href="/oem" className={styles.oemButton}>OEM</Link>
           <Link href="#" className={styles.distributorButton}><img src="/omsons_header_icons/become-distributor-blue.svg" alt="" />Become a Distributor</Link>
-          <Link href="#" className={styles.certificateButton}><img src="/omsons_header_icons/download-certificate-blue.svg" alt="" />Download Certificate</Link>
+          <Link href="/under-development" className={styles.certificateButton}><img src="/omsons_header_icons/download-certificate-blue.svg" alt="" />Downloads</Link>
         </div>
       </div>
       </header>

@@ -9,7 +9,7 @@ export default function ProductCard({ product, priority = false, compact = false
   const catNo = product.catalogueNumbers?.find(Boolean) || product.rows?.find((row) => row.values?.["Cat. No."])?.values?.["Cat. No."];
   const variantCount = product.variantCount || product.rowCount || product.rows?.length || product.catalogueNumbers?.length;
   const capacity = product.capacity || getCapacityRange(product.rows);
-  const chips = [capacity, product.standards, product.material, getVariantValue(product, ["Standard", "Standards", "Material"])].filter((value, index, values) => value && values.indexOf(value) === index).slice(0, 2);
+  const chips = [capacity, product.standards || product.standard, product.material, getVariantValue(product, ["Standard", "Standards", "ASTM", "Material"])].filter((value, index, values) => value && values.indexOf(value) === index).slice(0, 2);
 
   return (
     <article className={`${styles.card} ${styles.liftedCard} ${compact ? styles.compactCard : ""}`}>
@@ -52,10 +52,13 @@ export default function ProductCard({ product, priority = false, compact = false
 }
 
 function getVariantValue(product, keys) {
-  const row = product.rows?.find((item) => item?.values);
-  if (!row) return "";
-  const key = keys.find((candidate) => row.values[candidate] != null && String(row.values[candidate]).trim());
-  return key ? String(row.values[key]).trim() : "";
+  const normalizedKeys = keys.map((key) => String(key).toLowerCase().replace(/[^a-z0-9]+/g, ""));
+  for (const row of product.rows || []) {
+    const values = row?.values || {};
+    const entry = Object.entries(values).find(([key, value]) => normalizedKeys.includes(String(key).toLowerCase().replace(/[^a-z0-9]+/g, "")) && String(value || "").trim());
+    if (entry) return String(entry[1]).trim();
+  }
+  return "";
 }
 
 function getCapacityRange(rows = []) {

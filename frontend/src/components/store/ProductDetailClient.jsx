@@ -617,7 +617,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               ) : null}
             </div>
             <div className={styles.relatedGrid}>
-              {relatedProducts.map((item) => (
+              {relatedProducts.slice(0, 4).map((item) => (
                 <ProductCard key={item.slug} product={item} compact />
               ))}
             </div>

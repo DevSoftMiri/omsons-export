@@ -339,7 +339,7 @@ export default function LandingPage() {
           </div>
           <Reveal className={styles.whyCta} delay={2}>
             <span>Looking for a reliable manufacturing partner in your market?</span>
-            <Link href="/contact" className={styles.whyCtaButton}>Become a Distributor <span aria-hidden="true">→</span></Link>
+            <Link href="/under-development" className={styles.whyCtaButton}>Become a Distributor <span aria-hidden="true">→</span></Link>
           </Reveal>
         </div>
       </section>

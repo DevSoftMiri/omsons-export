@@ -26,8 +26,8 @@ export default function StorefrontChrome({ children }) {
           <Link href="#"><img className={styles.topLinkIcon} src="/omsons_header_icons/knowledge-hub-white.svg" alt="" />Knowledge Hub</Link>
           <Link href="#"><img className={styles.topLinkIcon} src="/omsons_header_icons/about-us-white.svg" alt="" />About Us</Link>
           <Link href="#"><img className={styles.topLinkIcon} src="/omsons_header_icons/news-events-white.svg" alt="" />News &amp; Events</Link>
-          <Link href="#"><img className={styles.topLinkIcon} src="/omsons_header_icons/careers-white.svg" alt="" />Careers</Link>
-          <Link href="#"><img className={styles.topLinkIcon} src="/omsons_header_icons/contact-us-white.svg" alt="" />Contact Us</Link>
+          <Link href="/under-development"><img className={styles.topLinkIcon} src="/omsons_header_icons/careers-white.svg" alt="" />Careers</Link>
+          <Link href="/under-development"><img className={styles.topLinkIcon} src="/omsons_header_icons/contact-us-white.svg" alt="" />Contact Us</Link>
         </nav>
       </div>
       <header className={`${styles.siteHeader} ${isCompact ? styles.compactHeader : ""}`}>
@@ -52,8 +52,8 @@ export default function StorefrontChrome({ children }) {
               <Link href="#">Knowledge Hub</Link>
               <Link href="#">About Us</Link>
               <Link href="#">News &amp; Events</Link>
-              <Link href="#">Careers</Link>
-              <Link href="#">Contact Us</Link>
+              <Link href="/under-development">Careers</Link>
+              <Link href="/under-development">Contact Us</Link>
             </div>
             <div className={styles.inlineGlassActions}>
               <Link href="#" className={styles.inlineDistributor}>Become a Distributor</Link>

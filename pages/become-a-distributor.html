@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Become a Distributor | OMSONS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0066B3;--blue-dark:#004F8C;--ink:#0F2A4D;--body:#475569;--mute:#64748B;--tint:#EEF5FB;--tint2:#E6F0F9;--line:#E3EBF4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{color:var(--blue-dark)}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:40}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.logo{width:140px;height:40px;background:var(--tint);color:var(--mute);font-size:12px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+nav.main{display:flex;flex-wrap:wrap;gap:30px;font-size:15px;font-weight:500}
+nav.main a{color:var(--ink)}nav.main a.on{color:var(--blue);font-weight:600;border-bottom:2px solid var(--blue);padding-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;padding:13px 24px;border-radius:26px;font-size:14px;font-weight:600;border:1px solid var(--blue);cursor:pointer;min-height:44px}
+.btn:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+.btn.ghost{background:#fff;color:var(--blue)}.btn.ghost:hover{background:var(--tint)}
+.btn.light{background:#fff;color:var(--blue);border-color:#fff}.btn.light:hover{background:var(--tint2)}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}.btn.line:hover{background:rgba(255,255,255,.12)}
+.eb{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.sh{margin-bottom:36px;max-width:720px}
+.sh h2{margin:0;font-size:38px;line-height:46px;font-weight:600;letter-spacing:-.9px}
+.sh p{margin:10px 0 0;color:var(--body);font-size:17px;line-height:28px}
+section.block{margin-top:112px}
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-140px;top:-160px;width:560px;height:560px;border-radius:50%;border:90px solid rgba(255,255,255,.06)}
+.hero .wrap{padding-top:80px;padding-bottom:128px;position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.hcopy{flex:1 1 560px;min-width:0}
+.hero .kick{font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--tint2);margin-bottom:18px}
+.hero h1{margin:0 0 20px;font-size:56px;line-height:62px;font-weight:600;letter-spacing:-1.6px}
+.hero p{margin:0 0 32px;font-size:18px;line-height:30px;color:var(--tint2);max-width:580px}
+.hacts{display:flex;flex-wrap:wrap;gap:12px}
+.hvis{flex:1 1 400px;min-height:400px;border-radius:28px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-56px;position:relative;z-index:2}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 14px 34px rgba(15,42,77,.08)}
+.stat b{display:block;font-size:34px;line-height:40px;font-weight:600;color:var(--blue)}
+.stat span{font-size:14px;color:var(--body)}
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wc{border:1px solid var(--line);border-radius:20px;padding:30px;transition:border-color .2s,box-shadow .2s}
+.wc:hover{border-color:#BFD6EC;box-shadow:0 14px 34px rgba(15,42,77,.07)}
+.wc .ic{width:50px;height:50px;border-radius:14px;background:var(--tint);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.wc h3{margin:0 0 10px;font-size:20px;line-height:27px;font-weight:600}
+.wc p{margin:0;font-size:15px;line-height:24px;color:var(--body)}
+.wc.wide{grid-column:1/-1;display:flex;gap:24px;align-items:center;background:var(--tint);border-color:var(--tint)}.wc.wide .ic{margin:0;background:#fff;flex:none}
+.wc.feature{grid-column:span 2;background:var(--blue);border-color:var(--blue);color:#fff;display:flex;gap:32px;align-items:center}
+.wc.feature .ic{background:rgba(255,255,255,.15);flex:none;width:72px;height:72px}
+.wc.feature p{color:var(--tint2)}
+/* support */
+.support{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.slist{display:flex;flex-direction:column}
+.si{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.si:first-child{border-top:0;padding-top:0}
+.si .n{width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--blue);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.si b{display:block;font-size:17px;margin-bottom:4px}
+.si span{font-size:15px;line-height:24px;color:var(--body)}
+.spanel{background:var(--tint);border-radius:24px;padding:36px;position:sticky;top:100px}
+.spanel h3{margin:0 0 18px;font-size:22px;font-weight:600}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th{text-align:left;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);font-weight:600;padding:0 0 12px}
+.cmp td{padding:14px 0;border-top:1px solid #D3E1EE;vertical-align:top;line-height:22px}
+.cmp td:first-child{font-weight:600;padding-right:16px;width:44%}
+/* range */
+.range{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rg{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.rg .ph{height:150px;background:var(--tint2)}
+.rg div.t{padding:18px 20px}
+.rg b{display:block;font-size:16px;margin-bottom:4px}
+.rg span{font-size:13px;line-height:19px;color:var(--mute)}
+/* profile */
+.profile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pf{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:20px}
+.pf svg{flex:none;margin-top:2px}
+.pf b{display:block;font-size:15px;margin-bottom:2px}
+.pf span{font-size:14px;line-height:21px;color:var(--body)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.st{background:var(--tint);border-radius:18px;padding:24px 20px;position:relative}
+.st b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;margin-bottom:18px}
+.st strong{display:block;font-size:17px;margin-bottom:6px}
+.st span{font-size:14px;line-height:21px;color:var(--body)}
+.st em{display:block;margin-top:12px;font-style:normal;font-size:12px;font-weight:600;color:var(--blue)}
+/* testimonial */
+.testi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tq{border-radius:20px;padding:32px;border:1px solid var(--line)}
+.tq p{margin:0 0 20px;font-size:18px;line-height:29px}
+.tq .who{display:flex;gap:14px;align-items:center}
+.tq .av{width:48px;height:48px;border-radius:50%;background:var(--tint2)}
+.tq b{display:block;font-size:15px}.tq span{font-size:13px;color:var(--mute)}
+/* form */
+.apply{display:grid;grid-template-columns:360px 1fr;gap:40px;align-items:start}
+.aside{background:var(--blue);color:#fff;border-radius:24px;padding:36px;position:sticky;top:100px}
+.aside h2{margin:0 0 12px;font-size:28px;line-height:35px;font-weight:600}
+.aside p{margin:0 0 22px;color:var(--tint2);font-size:15px;line-height:24px}
+.aside ul{margin:0 0 24px;padding:0;list-style:none}
+.aside li{display:flex;gap:10px;padding:8px 0;font-size:15px;line-height:22px}
+.aside li svg{flex:none;margin-top:2px}
+.aside .mail{border-top:1px solid rgba(255,255,255,.2);padding-top:18px;font-size:14px;color:var(--tint2)}
+.aside .mail a{color:#fff;font-weight:600}
+.formcard{border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.pg{padding:18px 24px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:10px;border-bottom:3px solid transparent}
+.pg i{width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--blue);font-style:normal;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
+.pg.on{color:var(--ink);font-weight:600;border-bottom-color:var(--blue)}
+.pg.on i,.pg.ok i{background:var(--blue);color:#fff}
+.fbody{padding:32px 36px 36px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.full{grid-column:1/-1}
+.fld>label,.fld>.lab{font-size:13px;font-weight:600;color:var(--ink)}
+.r{color:var(--blue);font-style:normal}
+.fld input[type=text],.fld input[type=email],.fld input[type=url],.fld input[type=number],.fld select,.fld textarea{border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;font:15px Inter,sans-serif;color:var(--ink);min-height:46px;background:#fff}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.err{font-size:12px;color:#B42318;display:none}
+.fld.bad .err{display:block}.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#B42318}
+.hint{font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;border:1px solid #CBD5E1;border-radius:22px;font-size:14px;color:var(--ink);cursor:pointer;background:#fff}
+.chip input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.yn{display:flex;gap:8px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:19px;color:var(--body)}
+.consent input{width:18px;height:18px;margin-top:1px;flex:none}
+.fend{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.fend small{color:var(--mute);font-size:13px}
+.done{display:none;text-align:center;padding:48px 36px}
+.done.show{display:block}
+.done .tick{width:72px;height:72px;border-radius:50%;background:var(--tint);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.done h2{margin:0 0 10px;font-size:28px;font-weight:600}
+.done p{margin:0 auto 20px;max-width:480px;color:var(--body);font-size:15px;line-height:24px}
+.next{max-width:480px;margin:0 auto 24px;text-align:left;background:var(--tint);border-radius:16px;padding:18px 22px}
+.next div{display:flex;gap:12px;padding:8px 0;font-size:14px;line-height:21px}
+.next i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.ref{display:inline-block;background:var(--tint);border-radius:12px;padding:10px 16px;font-size:14px;margin-bottom:24px}
+/* faq */
+.faq{max-width:860px}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:22px 0;font-size:17px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer;min-height:44px}
+.qa button span{width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;transition:transform .2s}
+.qa.open button span{transform:rotate(45deg)}
+.qa .ans{display:none;padding:0 48px 22px 0;font-size:15px;line-height:25px;color:var(--body)}
+.qa.open .ans{display:block}
+.cta{margin:112px 0;background:var(--blue);color:#fff;border-radius:24px;padding:48px 56px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta h2{margin:0 0 8px;font-size:30px;font-weight:600}.cta p{margin:0;color:var(--tint2);font-size:16px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{background:var(--blue);color:var(--tint2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding-top:36px;padding-bottom:36px}
+footer a{color:#fff;margin-left:24px}
+@media (max-width:1100px){.why,.profile{grid-template-columns:1fr 1fr}.wc.feature{grid-column:span 2}.support,.apply{grid-template-columns:1fr}.spanel,.aside{position:static}.range{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.wc.wide{flex-direction:column;align-items:flex-start}.wrap{padding:0 18px}header.top{position:static}.hero h1{font-size:38px;line-height:44px}.hvis{min-height:260px}.why,.profile,.grid2,.testi{grid-template-columns:1fr}.wc.feature{grid-column:auto;flex-direction:column;align-items:flex-start}.steps{grid-template-columns:1fr 1fr}.prog .pg span{display:none}.fbody{padding:24px 20px}.cta{padding:32px}footer a{margin:0 18px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<a href="/" class="logo" data-page="Home page" aria-label="OMSONS home">OMSONS logo</a>
+<nav class="main" aria-label="Main"><a href="/products" data-page="Products page">Products</a><a href="/oem" data-page="OEM page">OEM</a><a href="#top" class="on" data-top>Distributors</a><a href="/knowledge-hub" data-page="Knowledge Hub">Knowledge Hub</a><a href="/news-events" data-page="News &amp; Events">News &amp; Events</a><a href="/contact" data-page="Contact page">Contact</a></nav>
+<a href="#apply" class="btn" data-go="apply">Apply now</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div class="hcopy">
+<div class="kick">Become an OMSONS distributor</div>
+<h1>Grow your laboratory business with a manufacturer, not a middleman.</h1>
+<p>Partner with OMSONS to offer your customers a complete range of laboratory glassware, hydrometers, thermometers, filtration and more, made and certified in our own factory since 1983.</p>
+<div class="hacts"><a href="#apply" class="btn light" data-go="apply">Apply to become a distributor</a><a href="#why" class="btn line" data-go="why">Why OMSONS</a></div>
+</div>
+<div class="hvis" role="img" aria-label="OMSONS distributor partnership"><!-- PHOTO: OMSONS team with a distributor, or exhibition stand --></div>
+</div></section>
+
+<div class="wrap">
+<div class="stats">
+<div class="stat"><b>1983</b><span>Manufacturing since</span></div>
+<div class="stat"><b>[X,XXX]+</b><span>Products in one range</span></div>
+<div class="stat"><b>[XX]+</b><span>Countries supplied</span></div>
+<div class="stat"><b>100%</b><span>Glassware with QR-linked certificates</span></div>
+</div>
+
+<!-- WHY -->
+<section class="block" id="why">
+<div class="sh"><div class="eb">Why partner with OMSONS</div><h2>Everything your customers need, from one reliable source</h2><p>Distributors grow faster when they can offer a broad, trusted range with dependable supply and real support. That is what we are built for.</p></div>
+<div class="why">
+<div class="wc feature"><span class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg></span><div><h3>A certificate on every piece of glassware</h3><p>Each OMSONS glassware item carries a QR code that opens its calibration certificate. It is a clear advantage when you sell to pharmaceutical, QC and audited laboratories, and a strong reason for customers to choose your offer.</p></div></div>
+<div class="wc"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-6h6v6"/></svg></span><h3>Direct from the manufacturer</h3><p>We make our products in our own factory: furnace, glass blowing, printing, moulding, filter production and calibration. No trading layers between you and the source.</p></div>
+<div class="wc"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/></svg></span><h3>One complete range</h3><p>Glassware, hydrometers, thermometers, filtration, plasticware, instruments and calibration services: fewer suppliers for you, more per order from each customer.</p></div>
+<div class="wc"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><h3>International standards</h3><p>Products made and tested to ISO, ASTM and USP requirements for export markets, so you can quote with confidence in tenders and to regulated customers.</p></div>
+<div class="wc"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><path d="M12 2v12"/><ellipse cx="12" cy="18" rx="3" ry="4"/></svg></span><h3>Custom products on request</h3><p>Special ranges, scales, calibration temperatures and designs made to order, so you can win projects that standard catalogues cannot serve.</p></div>
+<div class="wc wide"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><path d="M4 20l6-6 4 4 6-8"/><path d="M14 10h6v6"/></svg></span><div><h3>Capacity to grow with you</h3><p>We are scaling up production and our distribution network, and we are looking for long-term partners in new markets.</p></div></div>
+</div>
+</section>
+
+<!-- SUPPORT -->
+<section class="block">
+<div class="support">
+<div>
+<div class="sh" style="margin-bottom:28px"><div class="eb">Partner support</div><h2>What you get as an OMSONS distributor</h2></div>
+<div class="slist">
+<div class="si"><span class="n">1</span><div><b>Distributor pricing</b><span>Dedicated distributor price lists with room for a healthy margin in your market. [Confirm pricing structure.]</span></div></div>
+<div class="si"><span class="n">2</span><div><b>Territory partnership</b><span>Clearly agreed territories, with the option of exclusivity for partners who meet agreed targets. [Confirm policy.]</span></div></div>
+<div class="si"><span class="n">3</span><div><b>Enquiries from your market</b><span>Enquiries we receive from your territory can be passed to you. [Confirm.]</span></div></div>
+<div class="si"><span class="n">4</span><div><b>Marketing kit</b><span>Catalogues, product photos, logos, data sheets and social media content, ready to use.</span></div></div>
+<div class="si"><span class="n">5</span><div><b>Product training</b><span>Training for your sales team, plus free technical guides in the OMSONS Knowledge Hub.</span></div></div>
+<div class="si"><span class="n">6</span><div><b>Samples and exhibition support</b><span>Samples to win new customers and support for exhibitions in your market. [Confirm terms.]</span></div></div>
+<div class="si"><span class="n">7</span><div><b>A dedicated export contact</b><span>One person in our export team who knows your business and answers within one working day.</span></div></div>
+</div>
+</div>
+<div class="spanel">
+<h3>Commercial terms at a glance</h3>
+<table class="cmp">
+<tr><td>Delivery</td><td>EXW or FCA from our factory in India (Incoterms® 2020)</td></tr>
+<tr><td>Payment</td><td>Advance (TT), part advance with balance before dispatch, letter of credit, or credit terms for approved distributors</td></tr>
+<tr><td>Claims</td><td>Within 14 days of delivery</td></tr>
+<tr><td>Minimum order</td><td>[Minimum first order / annual target]</td></tr>
+<tr><td>Agreement</td><td>Written distribution agreement covering territory, targets and support</td></tr>
+</table>
+<p style="margin:18px 0 0;font-size:13px;color:var(--mute)">Full details in our <a href="/terms-of-sale" data-page="Terms of Sale">Terms of Sale</a>.</p>
+</div>
+</div>
+</section>
+
+<!-- RANGE -->
+<section class="block">
+<div class="sh"><div class="eb">Your portfolio</div><h2>The range you can offer</h2></div>
+<div class="range">
+<div class="rg"><div class="ph" role="img" aria-label="Laboratory glassware"></div><div class="t"><b>Laboratory glassware</b><span>Volumetric, borosilicate 3.3, Class A and B</span></div></div>
+<div class="rg"><div class="ph" role="img" aria-label="Hydrometers"></div><div class="t"><b>Hydrometers</b><span>Density, SG, Baumé, API, alcoholometers</span></div></div>
+<div class="rg"><div class="ph" role="img" aria-label="Thermometers"></div><div class="t"><b>Thermometers</b><span>Liquid-in-glass and digital</span></div></div>
+<div class="rg"><div class="ph" role="img" aria-label="Filtration"></div><div class="t"><b>Filtration</b><span>Syringe, capsule, cartridge, vent filters, membranes</span></div></div>
+<div class="rg"><div class="ph" role="img" aria-label="Plasticware"></div><div class="t"><b>Laboratory plasticware</b><span>Moulded and printed in-house</span></div></div>
+<div class="rg"><div class="ph" role="img" aria-label="Instruments"></div><div class="t"><b>Laboratory instruments</b><span>Water baths and digital instruments</span></div></div>
+<div class="rg"><div class="ph" role="img" aria-label="Calibration"></div><div class="t"><b>Calibration services</b><span>Traceable certificates</span></div></div>
+<div class="rg"><div class="ph" role="img" aria-label="OEM"></div><div class="t"><b>OEM and private label</b><span>Your own brand on our products</span></div></div>
+</div>
+</section>
+
+<!-- PROFILE -->
+<section class="block">
+<div class="sh"><div class="eb">Who we are looking for</div><h2>The partners we work best with</h2><p>You do not need to meet every point. Tell us about your business and we will find the right model together.</p></div>
+<div class="profile">
+<div class="pf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Laboratory supply experience</b><span>An established business selling laboratory or scientific products.</span></div></div>
+<div class="pf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>An active customer base</b><span>Customers in pharma, food, chemicals, education or research.</span></div></div>
+<div class="pf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>A sales team</b><span>People who visit customers and follow up enquiries and tenders.</span></div></div>
+<div class="pf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Import capability</b><span>Experience importing goods and handling local registrations.</span></div></div>
+<div class="pf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Local stock</b><span>A warehouse to hold stock and deliver quickly to customers.</span></div></div>
+<div class="pf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Long-term outlook</b><span>A wish to build the OMSONS brand in your market over years.</span></div></div>
+</div>
+</section>
+
+<!-- STEPS -->
+<section class="block">
+<div class="sh"><div class="eb">How it works</div><h2>From application to first order</h2></div>
+<div class="steps">
+<div class="st"><b>1</b><strong>Apply</strong><span>Complete the application form below.</span><em>5 minutes</em></div>
+<div class="st"><b>2</b><strong>Introduction call</strong><span>We discuss your market, customers and plans.</span><em>Within [1 week]</em></div>
+<div class="st"><b>3</b><strong>Samples and prices</strong><span>You receive our distributor price list and product samples.</span><em>[Timeline]</em></div>
+<div class="st"><b>4</b><strong>Agreement</strong><span>We agree territory, targets and support in writing.</span><em>[Timeline]</em></div>
+<div class="st"><b>5</b><strong>Launch</strong><span>First order, product training and marketing kit.</span><em>Ongoing support</em></div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="block">
+<div class="sh"><div class="eb">Our partners</div><h2>What our distributors say</h2></div>
+<div class="testi">
+<div class="tq"><p>"[Quote from an existing OMSONS distributor about product quality, support or growth.]"</p><div class="who"><span class="av"></span><div><b>[Name], [Title]</b><span>[Company], [Country]</span></div></div></div>
+<div class="tq"><p>"[Quote from a second distributor, ideally from a different region.]"</p><div class="who"><span class="av"></span><div><b>[Name], [Title]</b><span>[Company], [Country]</span></div></div></div>
+</div>
+</section>
+
+<!-- APPLY -->
+<section class="block" id="apply">
+<div class="apply">
+<div class="aside">
+<h2>Apply to become a distributor</h2>
+<p>Takes about 5 minutes. Our export team reviews every application personally.</p>
+<ul>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reply within [3] working days</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No cost and no obligation to apply</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your details stay confidential</li>
+</ul>
+<div class="mail">Prefer email? Write to <a href="mailto:business@omsonsnsi.com">business@omsonsnsi.com</a></div>
+</div>
+
+<div class="formcard">
+<div class="prog" aria-hidden="true">
+<div class="pg on" id="pg1"><i>1</i><span>Your company</span></div>
+<div class="pg" id="pg2"><i>2</i><span>Your market</span></div>
+<div class="pg" id="pg3"><i>3</i><span>Contact</span></div>
+</div>
+<form id="df" novalidate>
+<!-- STEP 1 -->
+<div class="fbody" id="s1">
+<div class="grid2">
+<div class="fld"><label for="d_co">Company name <i class="r">*</i></label><input id="d_co" type="text" autocomplete="organization"><span class="err">Please enter your company name.</span></div>
+<div class="fld"><label for="d_web">Website</label><input id="d_web" type="url" placeholder="https://"></div>
+<div class="fld"><label for="d_ct">Country <i class="r">*</i></label><select id="d_ct"></select><span class="err">Please select your country.</span></div>
+<div class="fld"><label for="d_city">City <i class="r">*</i></label><input id="d_city" type="text"><span class="err">Please enter your city.</span></div>
+<div class="fld"><label for="d_yr">Year established <i class="r">*</i></label><input id="d_yr" type="number" min="1900" max="2027" placeholder="e.g. 2008"><span class="err">Please enter a valid year.</span></div>
+<div class="fld"><label for="d_emp">Number of employees <i class="r">*</i></label><select id="d_emp"><option value="">Select</option><option>1–10</option><option>11–25</option><option>26–50</option><option>51–200</option><option>More than 200</option></select><span class="err">Please select.</span></div>
+<div class="fld full"><div class="lab">Type of business <i class="r">*</i></div>
+<div class="chips" id="btype">
+<label class="chip"><input type="checkbox" name="btype" value="Laboratory products distributor"><span>Laboratory products distributor</span></label>
+<label class="chip"><input type="checkbox" name="btype" value="Scientific equipment dealer"><span>Scientific equipment dealer</span></label>
+<label class="chip"><input type="checkbox" name="btype" value="Importer / trading company"><span>Importer / trading company</span></label>
+<label class="chip"><input type="checkbox" name="btype" value="Tender / government supplier"><span>Tender / government supplier</span></label>
+<label class="chip"><input type="checkbox" name="btype" value="Online retailer"><span>Online retailer</span></label>
+<label class="chip"><input type="checkbox" name="btype" value="Other"><span>Other</span></label>
+</div><span class="err">Please choose at least one.</span></div>
+<div class="fld full"><label for="d_turn">Approximate annual turnover (USD)</label><select id="d_turn"><option value="">Prefer not to say</option><option>Under 250,000</option><option>250,000 – 1 million</option><option>1 – 5 million</option><option>5 – 20 million</option><option>Over 20 million</option></select><span class="hint">Optional. Helps us suggest the right partnership model.</span></div>
+</div>
+<div class="fend"><small>Step 1 of 3</small><button type="button" class="btn" data-next="2">Continue →</button></div>
+</div>
+
+<!-- STEP 2 -->
+<div class="fbody" id="s2" hidden>
+<div class="grid2">
+<div class="fld full"><label for="d_terr">Territory you want to cover <i class="r">*</i></label><input id="d_terr" type="text" placeholder="e.g. Kenya, Uganda and Tanzania"><span class="err">Please enter your territory.</span></div>
+<div class="fld full"><div class="lab">Main customer segments <i class="r">*</i></div>
+<div class="chips">
+<label class="chip"><input type="checkbox" name="seg" value="Pharmaceutical"><span>Pharmaceutical</span></label>
+<label class="chip"><input type="checkbox" name="seg" value="Hospitals & clinical"><span>Hospitals & clinical</span></label>
+<label class="chip"><input type="checkbox" name="seg" value="Universities & schools"><span>Universities & schools</span></label>
+<label class="chip"><input type="checkbox" name="seg" value="Research institutes"><span>Research institutes</span></label>
+<label class="chip"><input type="checkbox" name="seg" value="Food & beverage"><span>Food & beverage</span></label>
+<label class="chip"><input type="checkbox" name="seg" value="Petroleum & chemicals"><span>Petroleum & chemicals</span></label>
+<label class="chip"><input type="checkbox" name="seg" value="Water testing"><span>Water testing</span></label>
+<label class="chip"><input type="checkbox" name="seg" value="Government tenders"><span>Government tenders</span></label>
+</div><span class="err">Please choose at least one.</span></div>
+<div class="fld full"><div class="lab">Products you want to distribute <i class="r">*</i></div>
+<div class="chips">
+<label class="chip"><input type="checkbox" name="prod" value="Laboratory glassware"><span>Laboratory glassware</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Hydrometers"><span>Hydrometers</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Thermometers"><span>Thermometers</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Filtration"><span>Filtration</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Plasticware"><span>Plasticware</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Instruments"><span>Instruments</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Full range"><span>Full range</span></label>
+</div><span class="err">Please choose at least one.</span></div>
+<div class="fld"><label for="d_brands">Brands you currently sell</label><input id="d_brands" type="text" placeholder="List the main brands"></div>
+<div class="fld"><label for="d_sales">Size of your sales team</label><select id="d_sales"><option value="">Select</option><option>1–3</option><option>4–10</option><option>11–25</option><option>More than 25</option></select></div>
+<div class="fld"><div class="lab">Do you have your own warehouse?</div><div class="yn chips"><label class="chip"><input type="radio" name="wh" value="Yes"><span>Yes</span></label><label class="chip"><input type="radio" name="wh" value="No"><span>No</span></label></div></div>
+<div class="fld"><div class="lab">Do you import laboratory products today?</div><div class="yn chips"><label class="chip"><input type="radio" name="imp" value="Yes"><span>Yes</span></label><label class="chip"><input type="radio" name="imp" value="No"><span>No</span></label></div></div>
+<div class="fld full"><label for="d_vol">Expected first-year purchase (USD)</label><select id="d_vol"><option value="">Not sure yet</option><option>Under 25,000</option><option>25,000 – 100,000</option><option>100,000 – 250,000</option><option>Over 250,000</option></select></div>
+</div>
+<div class="fend"><button type="button" class="btn ghost" data-next="1">← Back</button><button type="button" class="btn" data-next="3">Continue →</button></div>
+</div>
+
+<!-- STEP 3 -->
+<div class="fbody" id="s3" hidden>
+<div class="grid2">
+<div class="fld"><label for="d_name">Your full name <i class="r">*</i></label><input id="d_name" type="text" autocomplete="name"><span class="err">Please enter your name.</span></div>
+<div class="fld"><label for="d_title">Job title <i class="r">*</i></label><input id="d_title" type="text" placeholder="e.g. Managing Director"><span class="err">Please enter your job title.</span></div>
+<div class="fld full"><label for="d_em">Business email <i class="r">*</i></label><input id="d_em" type="email" autocomplete="email"><span class="err">Please enter a valid email.</span></div>
+<div class="fld full"><label for="d_msg">Tell us about your plans for OMSONS in your market</label><textarea id="d_msg" placeholder="Your customers, opportunities you see, products you would start with…"></textarea></div>
+<div class="fld full"><label for="d_src">How did you hear about us?</label><select id="d_src"><option value="">Select</option><option>Exhibition</option><option>Google search</option><option>LinkedIn</option><option>Customer or colleague</option><option>OMSONS team contacted me</option><option>Other</option></select></div>
+<div class="fld full" id="f_ok"><label class="consent"><input type="checkbox" id="d_ok"><span>I agree that OMSONS may use these details to assess my application and contact me, as described in the <a href="/privacy-policy" data-page="Privacy Policy">Privacy Policy</a>. <i class="r">*</i></span></label><span class="err">Please accept to submit.</span></div>
+</div>
+<div class="fend"><button type="button" class="btn ghost" data-next="2">← Back</button><button type="submit" class="btn">Submit application</button></div>
+</div>
+</form>
+
+<div class="done" id="done">
+<div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2>Thank you, <span id="dname"></span>.</h2>
+<p>We have received the application from <b id="dco"></b>. Here is what happens next:</p>
+<div class="next">
+<div><i>1</i>Our export team reviews your application within [3] working days.</div>
+<div><i>2</i>We email you at <b id="dem"></b> to arrange an introduction call.</div>
+<div><i>3</i>If there is a fit, we share our distributor price list and samples.</div>
+</div>
+<div class="ref">Application reference: <b id="dref"></b></div><br>
+<button class="btn ghost" id="again">Submit another application</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="block">
+<div class="sh"><div class="eb">FAQ</div><h2>Questions from distributors</h2></div>
+<div class="faq">
+<div class="qa"><button aria-expanded="false">Do you offer exclusive distribution?<span>+</span></button><div class="ans">[Explain your exclusivity policy, for example: exclusivity can be agreed for a defined territory and product range once agreed annual targets are met.]</div></div>
+<div class="qa"><button aria-expanded="false">Is there a minimum order?<span>+</span></button><div class="ans">[State your minimum first order and any annual purchase target for distributors.]</div></div>
+<div class="qa"><button aria-expanded="false">What payment terms do you offer distributors?<span>+</span></button><div class="ans">New distributors usually start with advance payment, part advance with balance before dispatch, or a letter of credit. Credit terms are available for approved distributors within an agreed credit limit.</div></div>
+<div class="qa"><button aria-expanded="false">How are products delivered?<span>+</span></button><div class="ans">We deliver EXW or FCA from our factory in India under Incoterms® 2020. You appoint your freight forwarder; we prepare export packing and documents, including a certificate of origin on request.</div></div>
+<div class="qa"><button aria-expanded="false">Can I sell OMSONS products under my own brand?<span>+</span></button><div class="ans">Yes. Through our OEM and private-label programme we can supply products with your brand, custom printing and packaging. Mention it in your application.</div></div>
+<div class="qa"><button aria-expanded="false">Do you provide samples and training?<span>+</span></button><div class="ans">Yes. Approved partners receive product samples, a marketing kit and training for their sales team. [State whether samples are free or charged.]</div></div>
+<div class="qa"><button aria-expanded="false">We already have a supplier. Why add OMSONS?<span>+</span></button><div class="ans">Many partners add OMSONS to widen their range, compete better on price for high-volume items, offer QR-certified glassware for regulated customers, and secure custom products that other suppliers cannot make.</div></div>
+</div>
+</section>
+
+<section class="cta">
+<div><h2>Ready to grow with OMSONS?</h2><p>Apply in 5 minutes. We reply to every application.</p></div>
+<a href="#apply" class="btn light" data-go="apply">Apply now</a>
+</section>
+</div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer><div class="wrap"><div>© [Year] OMSONS. All rights reserved.</div><div><a href="/privacy-policy" data-page="Privacy Policy">Privacy Policy</a><a href="/terms-of-sale" data-page="Terms of Sale">Terms of Sale</a><a href="/contact" data-page="Contact page">Contact</a></div></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
+const PREVIEW=location.protocol==='file:'||!/omsons/i.test(location.hostname);
+document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{if(PREVIEW){e.preventDefault();toast('On the live website this opens: '+a.dataset.page+' ('+a.getAttribute('href')+')')}}));
+document.querySelector('[data-top]').addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.dataset.go).scrollIntoView({behavior:'smooth'})}));
+
+/* countries */
+const COUNTRIES=['United Arab Emirates','Saudi Arabia','Qatar','Kuwait','Oman','Bahrain','Iraq','Jordan','Egypt','Morocco','Algeria','Kenya','Uganda','Tanzania','Ethiopia','Nigeria','Ghana','South Africa','Bangladesh','Sri Lanka','Nepal','Vietnam','Indonesia','Malaysia','Philippines','Thailand','Germany','United Kingdom','France','Italy','Spain','Poland','Turkey','United States','Canada','Brazil','Mexico','Australia','Other'];
+$('d_ct').innerHTML='<option value="">Select country</option>'+COUNTRIES.map(c=>`<option>${c}</option>`).join('');
+
+/* steps */
+let step=1;
+function show(n){
+  step=n;[1,2,3].forEach(i=>{$('s'+i).hidden=i!==n;$('pg'+i).classList.toggle('on',i===n);$('pg'+i).classList.toggle('ok',i<n)});
+  $('apply').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function need(id,ok){const f=$(id).closest('.fld');f.classList.toggle('bad',!ok);return ok}
+function needGroup(name,ok){const f=document.querySelector(`[name="${name}"]`).closest('.fld');f.classList.toggle('bad',!ok);return ok}
+const v=id=>$(id).value.trim();
+const checked=n=>[...document.querySelectorAll(`[name="${n}"]:checked`)].map(x=>x.value);
+function valid(n){
+  let r=[];
+  if(n===1){const y=+v('d_yr');r=[need('d_co',!!v('d_co')),need('d_ct',!!v('d_ct')),need('d_city',!!v('d_city')),need('d_yr',y>=1900&&y<=new Date().getFullYear()),need('d_emp',!!v('d_emp')),needGroup('btype',checked('btype').length>0)]}
+  if(n===2){r=[need('d_terr',!!v('d_terr')),needGroup('seg',checked('seg').length>0),needGroup('prod',checked('prod').length>0)]}
+  if(n===3){r=[need('d_name',!!v('d_name')),need('d_title',!!v('d_title')),need('d_em',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('d_em'))),(()=>{const ok=$('d_ok').checked;$('f_ok').classList.toggle('bad',!ok);return ok})()]}
+  const ok=r.every(Boolean);
+  if(!ok){const b=$('s'+n).querySelector('.fld.bad input,.fld.bad select,.fld.bad textarea');if(b)b.focus()}
+  return ok;
+}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{const t=+b.dataset.next; if(t>step&&!valid(step))return; show(t)}));
+document.querySelectorAll('#df input,#df select,#df textarea').forEach(el=>el.addEventListener(['checkbox','radio'].includes(el.type)||el.tagName==='SELECT'?'change':'input',()=>{const f=el.closest('.fld');if(f)f.classList.remove('bad')}));
+$('df').addEventListener('submit',e=>{
+  e.preventDefault(); if(!valid(3))return;
+  /* DEVELOPER: send all form data to business@omsonsnsi.com and the CRM here (tag: distributor application, country) */
+  $('dname').textContent=v('d_name').split(' ')[0]; $('dco').textContent=v('d_co'); $('dem').textContent=v('d_em');
+  $('dref').textContent='DIST-'+(v('d_ct').slice(0,3).toUpperCase())+'-'+Date.now().toString().slice(-5);
+  $('df').style.display='none'; document.querySelector('.prog').style.display='none'; $('done').classList.add('show');
+  $('apply').scrollIntoView({behavior:'smooth'});
+});
+$('again').addEventListener('click',()=>{$('df').reset();$('df').style.display='';document.querySelector('.prog').style.display='';$('done').classList.remove('show');show(1)});
+
+/* FAQ */
+document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()=>{const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
+</script>
+</body>
+</html>

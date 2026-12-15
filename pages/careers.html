@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careers | OMSONS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0066B3;--blue-dark:#004F8C;--ink:#0F2A4D;--body:#475569;--mute:#64748B;--tint:#EEF5FB;--tint2:#E6F0F9;--line:#E3EBF4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{color:var(--blue-dark)}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:40}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.logo{width:140px;height:40px;background:var(--tint);color:var(--mute);font-size:12px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+nav.main{display:flex;flex-wrap:wrap;gap:30px;font-size:15px;font-weight:500}
+nav.main a{color:var(--ink)}nav.main a.on{color:var(--blue);font-weight:600;border-bottom:2px solid var(--blue);padding-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;padding:13px 24px;border-radius:26px;font-size:14px;font-weight:600;border:1px solid var(--blue);cursor:pointer;min-height:44px}
+.btn:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+.btn.ghost{background:#fff;color:var(--blue)}.btn.ghost:hover{background:var(--tint)}
+.btn.light{background:#fff;color:var(--blue);border-color:#fff}.btn.light:hover{background:var(--tint2)}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}.btn.line:hover{background:rgba(255,255,255,.12)}
+.pic{background:var(--tint2);color:var(--mute);font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
+.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--blue);background:var(--tint);padding:5px 10px;border-radius:12px}
+.eb{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:32px}
+.sh h2{margin:0;font-size:36px;line-height:44px;font-weight:600;letter-spacing:-.8px}
+.sh p{margin:8px 0 0;color:var(--mute);font-size:16px;max-width:620px;line-height:26px}
+section.block{margin-top:104px}
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-140px;top:-160px;width:560px;height:560px;border-radius:50%;border:90px solid rgba(255,255,255,.06)}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:80px;padding-bottom:88px;position:relative;z-index:1}
+.hcopy{flex:1 1 520px;min-width:0}
+.hero .kick{font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--tint2);margin-bottom:18px}
+.hero h1{margin:0 0 20px;font-size:58px;line-height:64px;font-weight:600;letter-spacing:-1.6px}
+.hero p{margin:0 0 32px;font-size:18px;line-height:30px;color:var(--tint2);max-width:560px}
+.hacts{display:flex;flex-wrap:wrap;gap:12px}
+.hpics{flex:1 1 420px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hpics .pic{border-radius:18px;background:rgba(255,255,255,.14);color:var(--tint2)}
+.hpics .pic:first-child{grid-row:span 2;min-height:340px}
+.hpics .pic:not(:first-child){min-height:163px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-44px;position:relative;z-index:2}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 14px 34px rgba(15,42,77,.08)}
+.stat b{display:block;font-size:34px;line-height:40px;font-weight:600;color:var(--blue)}
+.stat span{font-size:14px;color:var(--body)}
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wc{border:1px solid var(--line);border-radius:18px;padding:30px}
+.wc .ic{width:48px;height:48px;border-radius:14px;background:var(--tint);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.wc h3{margin:0 0 8px;font-size:19px;line-height:26px;font-weight:600}
+.wc p{margin:0;font-size:15px;line-height:24px;color:var(--body)}
+/* departments */
+.depts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dp{text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:22px;cursor:pointer;transition:border-color .2s,transform .2s}
+.dp:hover{border-color:var(--blue);transform:translateY(-2px)}
+.dp b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}
+.dp span{font-size:13px;color:var(--mute);line-height:19px}
+.dp em{display:inline-block;margin-top:12px;font-style:normal;font-size:12px;font-weight:600;color:var(--blue)}
+/* jobs */
+.jbar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.jbar input,.jbar select{height:48px;border:1px solid #CBD5E1;border-radius:24px;padding:0 18px;font:15px Inter,sans-serif;color:var(--ink);background:#fff}
+.jbar input{flex:1 1 280px}
+.jbar select{flex:0 1 220px}
+.jbar input:focus,.jbar select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.jcount{font-size:14px;color:var(--mute);margin-bottom:14px}
+.jobs{display:flex;flex-direction:column;gap:12px}
+.job{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:24px 28px;transition:border-color .2s,box-shadow .2s}
+.job:hover{border-color:#BFD6EC;box-shadow:0 12px 30px rgba(15,42,77,.08)}
+.job h3{margin:8px 0 10px;font-size:20px;line-height:27px;font-weight:600}
+.jm{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--body)}
+.jm span{display:flex;align-items:center;gap:6px}
+.job .acts{display:flex;gap:10px;flex-wrap:wrap}
+.nojobs{border:1px dashed #CBD5E1;border-radius:18px;padding:32px;text-align:center;color:var(--body)}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ps{background:var(--tint);border-radius:16px;padding:22px 18px}
+.ps b{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;margin-bottom:16px}
+.ps strong{display:block;font-size:16px;margin-bottom:6px}
+.ps span{font-size:14px;line-height:21px;color:var(--body)}
+/* intern band */
+.band{background:var(--blue);color:#fff;border-radius:24px;padding:48px 56px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+.band h2{margin:0 0 10px;font-size:30px;line-height:38px;font-weight:600}
+.band p{margin:0;color:var(--tint2);font-size:16px;line-height:26px;max-width:600px}
+.band .acts{display:flex;gap:12px;flex-wrap:wrap}
+/* life */
+.life{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:210px 210px;gap:14px}
+.life .pic{border-radius:18px}
+.life .pic:first-child{grid-row:span 2}
+.quote{background:var(--tint);border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.quote p{margin:0;font-size:16px;line-height:25px;color:var(--ink)}
+.quote span{font-size:13px;color:var(--mute);margin-top:12px}
+/* fraud */
+.fraud{display:flex;gap:20px;align-items:flex-start;border:1px solid #F4C27A;background:#FFF8EC;border-radius:18px;padding:26px 30px}
+.fraud .ic{width:44px;height:44px;border-radius:12px;background:#FDE7C8;display:flex;align-items:center;justify-content:center;flex:none}
+.fraud h3{margin:0 0 6px;font-size:18px;color:#7A4100}
+.fraud p{margin:0;font-size:15px;line-height:24px;color:#5B3A0A}
+/* faq */
+.faq{max-width:860px}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:22px 0;font-size:17px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer;min-height:44px}
+.qa button span{width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;transition:transform .2s}
+.qa.open button span{transform:rotate(45deg)}
+.qa .ans{display:none;padding:0 48px 22px 0;font-size:15px;line-height:25px;color:var(--body)}
+.qa.open .ans{display:block}
+/* cta */
+.cta{margin:104px 0;background:var(--tint);border-radius:24px;padding:48px 56px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta h2{margin:0 0 8px;font-size:30px;font-weight:600}.cta p{margin:0;color:var(--body);font-size:16px}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(15,42,77,.55);display:none;align-items:flex-start;justify-content:center;z-index:100;padding:40px 16px;overflow-y:auto}
+.ov.open{display:flex}
+.modal{background:#fff;border-radius:24px;width:100%;max-width:800px;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden}
+.mh{background:var(--blue);color:#fff;padding:28px 36px;position:relative}
+.mh .k{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--tint2)}
+.mh h2{margin:8px 60px 8px 0;font-size:26px;line-height:33px;font-weight:600}
+.mh .jm{color:var(--tint2)}
+.x{position:absolute;right:20px;top:20px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+.x:hover{background:rgba(255,255,255,.25)}
+.mb{padding:32px 36px 36px}
+.jd h3{margin:24px 0 10px;font-size:17px;font-weight:600}
+.jd h3:first-child{margin-top:0}
+.jd p{margin:0 0 10px;font-size:15px;line-height:25px;color:var(--body)}
+.jd ul{margin:0;padding-left:20px;font-size:15px;line-height:25px;color:var(--body)}
+.jd li{margin-bottom:6px}
+.mf{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.mf small{color:var(--mute);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.full{grid-column:1/-1}
+.fld>label,.fld>.lab{font-size:13px;font-weight:600;color:var(--ink)}
+.fld i.r{color:var(--blue);font-style:normal}
+.fld input[type=text],.fld input[type=email],.fld input[type=tel],.fld input[type=url],.fld input[type=number],.fld select,.fld textarea{border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;font:15px Inter,sans-serif;color:var(--ink);min-height:46px;background:#fff}
+.fld textarea{min-height:96px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.err{font-size:12px;color:#B42318;display:none}
+.fld.bad .err{display:block}.fld.bad input,.fld.bad select{border-color:#B42318}
+.drop{position:relative;border:1.5px dashed #9BBEDD;border-radius:14px;padding:22px;text-align:center;background:var(--tint);cursor:pointer}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop b{display:block;color:var(--ink);font-size:15px;margin:8px 0 4px}
+.drop span{font-size:13px;color:var(--mute)}
+.drop.has{border-style:solid;border-color:var(--blue);background:#fff}
+.fld.bad .drop{border-color:#B42318}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:19px;color:var(--body)}
+.consent input{width:18px;height:18px;margin-top:1px;flex:none}
+.done{text-align:center;padding:48px 36px}
+.done .tick{width:72px;height:72px;border-radius:50%;background:var(--tint);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.done h2{margin:0 0 10px;font-size:26px;font-weight:600}
+.done p{margin:0 auto 24px;max-width:480px;color:var(--body);font-size:15px;line-height:24px}
+.ref{display:inline-block;background:var(--tint);border-radius:12px;padding:10px 16px;font-size:14px;margin-bottom:24px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{background:var(--blue);color:var(--tint2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding-top:36px;padding-bottom:36px}
+footer a{color:#fff;margin-left:24px}
+@media (max-width:1000px){.why{grid-template-columns:1fr 1fr}.depts{grid-template-columns:repeat(2,minmax(0,1fr))}.proc{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:1fr 1fr}.job{grid-template-columns:1fr}}
+@media (max-width:700px){.wrap{padding:0 18px}header.top{position:static}.hero h1{font-size:40px;line-height:46px}.why,.depts,.grid2{grid-template-columns:1fr}.proc{grid-template-columns:1fr 1fr}.life{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px 160px}.life .pic:first-child{grid-column:span 2;grid-row:auto}.band,.cta{padding:32px}.mh,.mb{padding-left:22px;padding-right:22px}footer a{margin:0 18px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<a href="/" class="logo" data-page="Home page" aria-label="OMSONS home">OMSONS logo</a>
+<nav class="main" aria-label="Main"><a href="/products" data-page="Products page">Products</a><a href="/oem" data-page="OEM page">OEM</a><a href="/distributors" data-page="Distributors page">Distributors</a><a href="/knowledge-hub" data-page="Knowledge Hub">Knowledge Hub</a><a href="/news-events" data-page="News &amp; Events">News &amp; Events</a><a href="#top" class="on" data-top>Careers</a></nav>
+<button class="btn" data-apply="general">Send your CV</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div class="hcopy">
+<div class="kick">Careers at OMSONS</div>
+<h1>Make the tools that laboratories trust.</h1>
+<p>Since 1983 we have designed, made and calibrated laboratory products in Ambala, India, for customers around the world. Join a team where craftsmanship, precision and growth go together.</p>
+<div class="hacts"><a href="#openings" class="btn light" data-scroll>View open positions</a><button class="btn line" data-apply="general">Send your CV</button></div>
+</div>
+<div class="hpics">
+<div class="pic">Team photo</div>
+<div class="pic">Glass blowing</div>
+<div class="pic">Calibration lab</div>
+</div>
+</div></section>
+
+<div class="wrap">
+<div class="stats">
+<div class="stat"><b>1983</b><span>Making laboratory products since</span></div>
+<div class="stat"><b>[XXX]+</b><span>People in our team</span></div>
+<div class="stat"><b>25+</b><span>Specialist departments in-house</span></div>
+<div class="stat"><b>[XX]+</b><span>Countries our products reach</span></div>
+</div>
+
+<!-- Why -->
+<section class="block">
+<div class="sh"><div><div class="eb">Why OMSONS</div><h2>A place to build real skills</h2><p>Few companies take a product from raw glass to a certified instrument under one roof. That means more to learn, and more ways to grow.</p></div></div>
+<div class="why">
+<div class="wc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/></svg></div><h3>Work on products used worldwide</h3><p>What you make, test or sell is used in laboratories, pharma plants and universities across many countries.</p></div>
+<div class="wc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-6h6v6"/></svg></div><h3>Everything under one roof</h3><p>Furnace, glass blowing, tool room, printing, plastics, filters, labs and export sales, all in one company.</p></div>
+<div class="wc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><path d="M4 20l6-6 4 4 6-8"/><path d="M14 10h6v6"/></svg></div><h3>Grow with a growing company</h3><p>We are scaling up production and expanding our distribution network in India and abroad, creating new roles and responsibilities.</p></div>
+<div class="wc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><h3>Learn from experienced people</h3><p>Work alongside craftsmen, engineers and quality specialists with decades of experience in their field.</p></div>
+<div class="wc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>Quality that matters</h3><p>Calibration, validation and traceability are part of daily work. You learn to work to international standards.</p></div>
+<div class="wc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2"/></svg></div><h3>[Benefits]</h3><p>[List the benefits OMSONS offers, for example training, insurance, transport, canteen, bonus. Include only what applies.]</p></div>
+</div>
+</section>
+
+<!-- Departments -->
+<section class="block">
+<div class="sh"><div><div class="eb">Teams</div><h2>Where you could work</h2><p>Choose a team to see its open positions.</p></div></div>
+<div class="depts" id="depts"></div>
+</section>
+
+<!-- Openings -->
+<section class="block" id="openings">
+<div class="sh"><div><div class="eb">Open positions</div><h2>Current openings</h2><p>Click a position to read the full description and apply online.</p></div></div>
+<div class="jbar">
+<label for="q" class="sr">Search positions</label><input id="q" type="search" placeholder="Search by job title or skill">
+<label for="fd" class="sr">Department</label><select id="fd"><option value="all">All departments</option></select>
+<label for="fl" class="sr">Location</label><select id="fl"><option value="all">All locations</option></select>
+</div>
+<div class="jcount" id="jcount"></div>
+<div class="jobs" id="jobs"></div>
+</section>
+
+<!-- Process -->
+<section class="block">
+<div class="sh"><div><div class="eb">How we hire</div><h2>Our hiring process</h2><p>Simple, transparent and usually completed within [2–4] weeks.</p></div></div>
+<div class="proc">
+<div class="ps"><b>1</b><strong>Apply</strong><span>Apply online with your CV in a few minutes.</span></div>
+<div class="ps"><b>2</b><strong>Screening</strong><span>Our HR team reviews your profile and calls shortlisted candidates.</span></div>
+<div class="ps"><b>3</b><strong>Interview</strong><span>Meet the department head, in person or by video.</span></div>
+<div class="ps"><b>4</b><strong>Skill test</strong><span>A practical or technical test for production, lab and technical roles.</span></div>
+<div class="ps"><b>5</b><strong>Offer</strong><span>A written offer with role, salary and joining date.</span></div>
+<div class="ps"><b>6</b><strong>Onboarding</strong><span>Induction, safety training and on-the-job training.</span></div>
+</div>
+</section>
+
+<!-- Internship -->
+<section class="block">
+<div class="band">
+<div><h2>Internships and apprenticeships</h2><p>Students and fresh graduates from science, engineering, ITI, diploma and management programmes can learn on the shop floor, in our labs and in export sales.</p></div>
+<div class="acts"><button class="btn light" data-apply="intern">Apply for internship</button></div>
+</div>
+</section>
+
+<!-- Life -->
+<section class="block">
+<div class="sh"><div><div class="eb">Life at OMSONS</div><h2>Our people, our workplace</h2></div></div>
+<div class="life">
+<div class="pic">Team photo</div>
+<div class="quote"><p>"[Short quote from an employee about working at OMSONS.]"</p><span>[Name], [Role], [X] years at OMSONS</span></div>
+<div class="pic">Factory floor</div>
+<div class="pic">Lab work</div>
+<div class="quote"><p>"[Short quote from a second employee.]"</p><span>[Name], [Role]</span></div>
+</div>
+</section>
+
+<!-- Fraud notice -->
+<section class="block">
+<div class="fraud">
+<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A4100" stroke-width="2" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div>
+<div><h3>Beware of recruitment fraud</h3><p>OMSONS never asks candidates for money at any stage of hiring, for registration, training, uniforms or anything else. Our job offers come only from <b>[@omsons.com]</b> email addresses. If someone asks you to pay, do not pay and report it to <a href="mailto:[hr@omsons.com]">[hr@omsons.com]</a>.</p></div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="block">
+<div class="sh"><div><div class="eb">FAQ</div><h2>Questions from candidates</h2></div></div>
+<div class="faq" id="faq">
+<div class="qa"><button aria-expanded="false">How do I apply?<span>+</span></button><div class="ans">Choose a position, click "Apply now" and fill in the form with your CV. If no position fits, use "Send your CV" and we will keep your profile for future openings.</div></div>
+<div class="qa"><button aria-expanded="false">Can I apply for more than one position?<span>+</span></button><div class="ans">Yes. Apply separately for each position that matches your experience. Our HR team will contact you about the most suitable role.</div></div>
+<div class="qa"><button aria-expanded="false">How long does the process take?<span>+</span></button><div class="ans">Usually [2–4] weeks from application to offer, depending on the role and the number of interview rounds.</div></div>
+<div class="qa"><button aria-expanded="false">Will I hear back if I am not selected?<span>+</span></button><div class="ans">We aim to reply to every applicant. Because we receive many applications, if you have not heard from us within [4] weeks, the position may have been filled. We keep strong profiles for future roles.</div></div>
+<div class="qa"><button aria-expanded="false">Do you offer jobs to freshers?<span>+</span></button><div class="ans">Yes. Many of our production, lab and trainee roles are open to freshers and ITI or diploma holders. See "Internships and apprenticeships" above.</div></div>
+<div class="qa"><button aria-expanded="false">How is my personal data used?<span>+</span></button><div class="ans">We use your details only for recruitment, as described in our <a href="/candidate-privacy" data-page="Candidate privacy notice">candidate privacy notice</a>. We keep applications for [12] months unless you ask us to delete them earlier.</div></div>
+</div>
+</section>
+
+<section class="cta">
+<div><h2>Don't see the right role?</h2><p>Send us your CV. We will contact you when a suitable position opens.</p></div>
+<button class="btn" data-apply="general">Send your CV</button>
+</section>
+</div>
+</main>
+
+<!-- ================= MODAL ================= -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+<div class="modal">
+<div class="mh">
+<button class="x" id="mx" aria-label="Close">×</button>
+<div class="k" id="mkick">Open position</div>
+<h2 id="mtitle"></h2>
+<div class="jm" id="mmeta"></div>
+</div>
+
+<!-- job description -->
+<div class="mb" id="vdesc">
+<div class="jd" id="jd"></div>
+<div class="mf"><button class="btn ghost" id="sharejob">Share this job</button><button class="btn" id="toapply">Apply now →</button></div>
+</div>
+
+<!-- application form -->
+<form class="mb" id="vform" novalidate hidden>
+<div class="grid2">
+<div class="fld"><label for="a_name">Full name <i class="r">*</i></label><input id="a_name" type="text" autocomplete="name"><span class="err">Please enter your name.</span></div>
+<div class="fld"><label for="a_em">Email <i class="r">*</i></label><input id="a_em" type="email" autocomplete="email"><span class="err">Please enter a valid email.</span></div>
+<div class="fld"><label for="a_ph">Mobile / WhatsApp <i class="r">*</i></label><input id="a_ph" type="tel" autocomplete="tel" placeholder="+91 …"><span class="err">Please enter your mobile number.</span></div>
+<div class="fld"><label for="a_loc">Current city <i class="r">*</i></label><input id="a_loc" type="text"><span class="err">Please enter your city.</span></div>
+<div class="fld" id="f_pos"><label for="a_pos">Position <i class="r">*</i></label><select id="a_pos"></select></div>
+<div class="fld"><label for="a_exp">Total experience <i class="r">*</i></label><select id="a_exp"><option value="">Select</option><option>Fresher</option><option>Less than 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5–10 years</option><option>More than 10 years</option></select><span class="err">Please select your experience.</span></div>
+<div class="fld"><label for="a_cur">Current employer and role</label><input id="a_cur" type="text" placeholder="e.g. QC Executive, ABC Pharma"></div>
+<div class="fld"><label for="a_np">Notice period</label><select id="a_np"><option value="">Select</option><option>Immediate</option><option>15 days</option><option>1 month</option><option>2 months</option><option>3 months</option></select></div>
+<div class="fld" id="f_edu"><label for="a_edu">Highest qualification <i class="r">*</i></label><input id="a_edu" type="text" placeholder="e.g. B.Sc Chemistry, ITI, B.Tech"><span class="err">Please enter your qualification.</span></div>
+<div class="fld"><label for="a_li">LinkedIn profile</label><input id="a_li" type="url" placeholder="https://linkedin.com/in/…"></div>
+<div class="fld full" id="f_cv"><div class="lab">CV / resume <i class="r">*</i></div>
+<label class="drop" id="drop"><input id="a_cv" type="file" accept=".pdf,.doc,.docx"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg><b id="cvname">Click to upload your CV</b><span>PDF or Word, up to 5 MB</span></label>
+<span class="err" id="cverr">Please upload your CV (PDF or Word, up to 5 MB).</span></div>
+<div class="fld full"><label for="a_note">Why are you interested in this role?</label><textarea id="a_note"></textarea></div>
+<div class="fld full" id="f_ok"><label class="consent"><input type="checkbox" id="a_ok"><span>I confirm that the information is correct, and I agree that OMSONS may use my details for recruitment as described in the <a href="/candidate-privacy" data-page="Candidate privacy notice">candidate privacy notice</a>. <i class="r">*</i></span></label><span class="err">Please accept to submit.</span></div>
+</div>
+<div class="mf"><button type="button" class="btn ghost" id="backdesc">← Job description</button><button type="submit" class="btn" id="a_submit">Submit application</button></div>
+</form>
+
+<!-- done -->
+<div class="done" id="vdone" hidden>
+<div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2>Thank you, <span id="dname"></span>.</h2>
+<p id="dtext">We have received your application. Our HR team will review it and contact shortlisted candidates by email or phone.</p>
+<div class="ref">Application reference: <b id="dref"></b></div><br>
+<button type="button" class="btn" id="dclose">Done</button>
+</div>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer><div class="wrap"><div>© [Year] OMSONS. All rights reserved.</div><div><a href="/privacy-policy" data-page="Privacy Policy">Privacy Policy</a><a href="/terms-of-sale" data-page="Terms of Sale">Terms of Sale</a><a href="#" data-apply="general">Careers contact</a></div></div></footer>
+
+<script>
+/* ===== Data: edit jobs here ===== */
+const DEPTS=[
+ {id:'sales',name:'Export & Domestic Sales',d:'International sales, distributors, back-office'},
+ {id:'mfg',name:'Glass Manufacturing',d:'Furnace, glass blowing, grinding, printing'},
+ {id:'quality',name:'Quality & Calibration',d:'QA, QC, calibration labs, certification'},
+ {id:'filtration',name:'Filtration & Microlab',d:'Filter manufacturing, microbiology'},
+ {id:'rd',name:'R&D & Tool Room',d:'Instrument R&D, moulds, VMC'},
+ {id:'plastics',name:'Plasticware',d:'Moulding and printing'},
+ {id:'ops',name:'Warehouse & Logistics',d:'Dispatch, PPC, warehouse'},
+ {id:'admin',name:'Admin, HR, IT & Accounts',d:'Support functions'}
+];
+const JOBS=[
+ {id:'J101',dept:'sales',title:'Export Sales Executive',loc:'Ambala, Haryana',type:'Full-time',exp:'[2–5] years',
+  about:'Manage enquiries, quotations and orders from international customers and distributors, and grow sales in assigned markets.',
+  resp:['Handle enquiries, quotations and proforma invoices for export customers','Follow up quotations and orders until shipment','Coordinate with production, dispatch and logistics for on-time delivery','Support distributors with product information and pricing','Maintain customer records in the CRM'],
+  req:['Graduate; MBA or international business preferred','[2–5] years in export sales, ideally laboratory or industrial products','Very good written and spoken English','Working knowledge of Incoterms, export documents and Excel']},
+ {id:'J102',dept:'quality',title:'Calibration Technician',loc:'Ambala, Haryana',type:'Full-time',exp:'[1–3] years',
+  about:'Calibrate volumetric glassware, hydrometers and thermometers in our calibration labs and prepare certificates.',
+  resp:['Perform gravimetric calibration of volumetric glassware','Calibrate hydrometers and thermometers against reference standards','Record results and prepare calibration certificates','Maintain equipment logs and environmental records'],
+  req:['B.Sc (Physics or Chemistry) or diploma in a related field','[1–3] years in a calibration or testing lab','Basic understanding of ISO/IEC 17025 is an advantage','Careful, accurate and good with data']},
+ {id:'J103',dept:'filtration',title:'QC Executive – Filtration',loc:'Ambala, Haryana',type:'Full-time',exp:'[2–4] years',
+  about:'Carry out quality control testing of syringe, capsule and cartridge filters and maintain QC documentation.',
+  resp:['Test filters for bubble point, flow rate and integrity','Review batch records and release finished goods','Prepare and follow SOPs and QC documents','Support CAPA, deviations and customer audits'],
+  req:['M.Sc / B.Sc (Chemistry, Microbiology or Biotechnology) or B.Pharm','[2–4] years in QC of filters, pharma or medical devices','Knowledge of GMP documentation']},
+ {id:'J104',dept:'filtration',title:'Microbiologist',loc:'Ambala, Haryana',type:'Full-time',exp:'[1–3] years',
+  about:'Perform microbiological testing for filtration products in our microbiology laboratory.',
+  resp:['Perform bacterial challenge and microbiological tests','Prepare media and maintain cultures','Monitor the lab environment','Record and report results according to SOPs'],
+  req:['M.Sc Microbiology','[1–3] years in a microbiology lab, preferably pharma','Knowledge of aseptic techniques and GLP']},
+ {id:'J105',dept:'mfg',title:'Scientific Glassblower',loc:'Ambala, Haryana',type:'Full-time',exp:'[3+] years',
+  about:'Form and finish laboratory glassware from borosilicate glass tubing on burners and lathes.',
+  resp:['Make glassware to drawings and samples','Join, seal and repair glass components','Check work against dimensions and quality standards','Train junior glassblowers'],
+  req:['[3+] years of hands-on scientific glassblowing','Experience with borosilicate glass 3.3','ITI or equivalent preferred; skill test at interview']},
+ {id:'J106',dept:'rd',title:'Instrument R&D Engineer',loc:'Ambala, Haryana',type:'Full-time',exp:'[2–5] years',
+  about:'Design and improve laboratory instruments such as water baths and digital instruments.',
+  resp:['Design and develop new instruments from concept to production','Select components and prepare drawings and BOMs','Test prototypes and solve production issues','Prepare technical documents and manuals'],
+  req:['B.Tech / B.E. in Electronics, Instrumentation or Mechanical','[2–5] years in product design of instruments or appliances','Experience with CAD and electronic controllers']},
+ {id:'J107',dept:'ops',title:'Warehouse Executive',loc:'Ahmedabad, Gujarat',type:'Full-time',exp:'[1–3] years',
+  about:'Manage stock, receipts and dispatches at our Ahmedabad warehouse.',
+  resp:['Receive, store and dispatch goods','Maintain stock records in Tally','Coordinate with the head office and transporters','Carry out periodic stock checks'],
+  req:['Graduate','[1–3] years in warehouse or stores','Working knowledge of Tally and Excel']}
+];
+
+/* ===== Helpers ===== */
+const $=id=>document.getElementById(id);
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
+const PREVIEW=location.protocol==='file:'||!/omsons/i.test(location.hostname);
+document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{if(PREVIEW){e.preventDefault();toast('On the live website this opens: '+a.dataset.page+' ('+a.getAttribute('href')+')')}}));
+document.querySelector('[data-top]').addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});
+document.querySelectorAll('[data-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('openings').scrollIntoView({behavior:'smooth'})}));
+const pin='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+const meta=j=>`<span>${pin}${j.loc}</span><span>${j.type}</span><span>Experience: ${j.exp}</span>`;
+const dname=id=>DEPTS.find(d=>d.id===id).name;
+
+/* ===== Departments ===== */
+$('depts').innerHTML=DEPTS.map(d=>{const n=JOBS.filter(j=>j.dept===d.id).length;
+  return `<button class="dp" data-dept="${d.id}"><b>${d.name}</b><span>${d.d}</span><br><em>${n?n+' open position'+(n>1?'s':''):'Send your CV'}</em></button>`}).join('');
+document.querySelectorAll('.dp').forEach(b=>b.addEventListener('click',()=>{
+  const n=JOBS.filter(j=>j.dept===b.dataset.dept).length;
+  if(!n){openApply('general',null,b.dataset.dept);return}
+  $('fd').value=b.dataset.dept; renderJobs(); $('openings').scrollIntoView({behavior:'smooth'});
+}));
+
+/* ===== Filters + list ===== */
+DEPTS.forEach(d=>$('fd').insertAdjacentHTML('beforeend',`<option value="${d.id}">${d.name}</option>`));
+[...new Set(JOBS.map(j=>j.loc))].forEach(l=>$('fl').insertAdjacentHTML('beforeend',`<option>${l}</option>`));
+function renderJobs(){
+  const q=$('q').value.trim().toLowerCase(), d=$('fd').value, l=$('fl').value;
+  const list=JOBS.filter(j=>(d==='all'||j.dept===d)&&(l==='all'||j.loc===l)&&(!q||(j.title+' '+j.about+' '+j.req.join(' ')).toLowerCase().includes(q)));
+  $('jcount').textContent=list.length+' open position'+(list.length===1?'':'s');
+  $('jobs').innerHTML=list.length?list.map(j=>`<div class="job"><div><span class="pill">${dname(j.dept)}</span><h3>${j.title}</h3><div class="jm">${meta(j)}</div></div><div class="acts"><button class="btn ghost" data-view="${j.id}">View details</button><button class="btn" data-applyjob="${j.id}">Apply now</button></div></div>`).join('')
+   :`<div class="nojobs">No positions match your search right now.<br><br><button class="btn" data-apply="general">Send your CV for future openings</button></div>`;
+  $('jobs').querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>openJob(b.dataset.view,b)));
+  $('jobs').querySelectorAll('[data-applyjob]').forEach(b=>b.addEventListener('click',()=>openApply('job',b.dataset.applyjob,null,b)));
+  $('jobs').querySelectorAll('[data-apply]').forEach(b=>b.addEventListener('click',()=>openApply(b.dataset.apply,null,null,b)));
+}
+['q','fd','fl'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',renderJobs));
+renderJobs();
+
+/* ===== Modal ===== */
+const ov=$('ov'); let last=null, mode='job', cur=null;
+function view(v){$('vdesc').hidden=v!=='desc';$('vform').hidden=v!=='form';$('vdone').hidden=v!=='done';ov.scrollTop=0}
+function openModal(btn){last=btn||document.activeElement;ov.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('mx').focus(),30)}
+function closeModal(){ov.classList.remove('open');document.body.style.overflow='';if(last&&last.focus)last.focus()}
+function openJob(id,btn){
+  const j=JOBS.find(x=>x.id===id); cur=j; mode='job';
+  $('mkick').textContent=dname(j.dept); $('mtitle').textContent=j.title; $('mmeta').innerHTML=meta(j);
+  $('jd').innerHTML=`<h3>About the role</h3><p>${j.about}</p><h3>Responsibilities</h3><ul>${j.resp.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Requirements</h3><ul>${j.req.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Reference</h3><p>${j.id}</p>`;
+  view('desc'); openModal(btn);
+}
+function fillPositions(sel){
+  $('a_pos').innerHTML=JOBS.map(j=>`<option value="${j.id}">${j.title} (${j.loc})</option>`).join('')+'<option value="GEN">General application</option><option value="INT">Internship / apprenticeship</option>';
+  $('a_pos').value=sel;
+}
+function resetForm(){
+  $('vform').reset(); document.querySelectorAll('#vform .fld.bad').forEach(f=>f.classList.remove('bad'));
+  $('drop').classList.remove('has'); $('cvname').textContent='Click to upload your CV';
+}
+function openApply(kind,jobId,dept,btn){
+  resetForm(); mode=kind;
+  if(kind==='job'){const j=JOBS.find(x=>x.id===jobId);cur=j;$('mkick').textContent='Apply · '+dname(j.dept);$('mtitle').textContent=j.title;$('mmeta').innerHTML=meta(j);fillPositions(j.id)}
+  else if(kind==='intern'){cur=null;$('mkick').textContent='Internships';$('mtitle').textContent='Apply for an internship or apprenticeship';$('mmeta').innerHTML='<span>Ambala, Haryana</span><span>Students and fresh graduates</span>';fillPositions('INT')}
+  else {cur=null;$('mkick').textContent='General application';$('mtitle').textContent=dept?'Send your CV: '+dname(dept):'Send your CV';$('mmeta').innerHTML='<span>We keep your profile for future openings</span>';fillPositions('GEN')}
+  $('backdesc').style.display=kind==='job'?'':'none';
+  view('form'); if(!ov.classList.contains('open')) openModal(btn);
+}
+document.querySelectorAll('[data-apply]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openApply(b.dataset.apply,null,null,b)}));
+$('toapply').addEventListener('click',()=>openApply('job',cur.id));
+$('backdesc').addEventListener('click',()=>openJob(cur.id));
+$('mx').addEventListener('click',closeModal); $('dclose').addEventListener('click',closeModal);
+ov.addEventListener('click',e=>{if(e.target===ov)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeModal()});
+$('sharejob').addEventListener('click',()=>{
+  const url=location.href.split('#')[0]+'#'+cur.id, text=cur.title+' at OMSONS';
+  if(navigator.share){navigator.share({title:text,url}).catch(()=>{})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast('Job link copied'),()=>toast('Copy this link: '+url))}
+  else toast('Copy this link: '+url);
+});
+/* open a job from a shared link, e.g. careers.html#J101 */
+if(location.hash&&JOBS.some(j=>j.id===location.hash.slice(1))) openJob(location.hash.slice(1));
+
+/* CV upload */
+$('a_cv').addEventListener('change',()=>{
+  const f=$('a_cv').files[0]; const fld=$('f_cv');
+  if(!f){$('drop').classList.remove('has');$('cvname').textContent='Click to upload your CV';return}
+  const ok=/\.(pdf|docx?)$/i.test(f.name)&&f.size<=5*1024*1024;
+  fld.classList.toggle('bad',!ok); $('drop').classList.toggle('has',ok);
+  $('cvname').textContent=ok?f.name+' ('+Math.round(f.size/1024)+' KB)':'Click to upload your CV';
+});
+
+/* validation + submit */
+function need(id,ok){const f=$(id).closest('.fld');f.classList.toggle('bad',!ok);return ok}
+$('vform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim(); const f=$('a_cv').files[0];
+  const checks=[need('a_name',!!v('a_name')),need('a_em',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('a_em'))),need('a_ph',v('a_ph').replace(/\D/g,'').length>=10),need('a_loc',!!v('a_loc')),need('a_exp',!!v('a_exp')),need('a_edu',!!v('a_edu')),
+    (()=>{const ok=!!f&&/\.(pdf|docx?)$/i.test(f.name)&&f.size<=5*1024*1024;$('f_cv').classList.toggle('bad',!ok);return ok})(),
+    (()=>{const ok=$('a_ok').checked;$('f_ok').classList.toggle('bad',!ok);return ok})()];
+  if(!checks.every(Boolean)){const b=document.querySelector('#vform .fld.bad input, #vform .fld.bad select');if(b)b.focus();return}
+  /* DEVELOPER: send the form data and CV to your HR email / recruitment system here */
+  $('dname').textContent=v('a_name').split(' ')[0];
+  $('dref').textContent=$('a_pos').value+'-'+Date.now().toString().slice(-6);
+  $('dtext').textContent=mode==='job'?'We have received your application. Our HR team will review it and contact shortlisted candidates by email or phone.':'We have received your CV. We will keep your profile on file and contact you when a suitable position opens.';
+  view('done');
+});
+
+/* clear an error as soon as the field is corrected */
+document.querySelectorAll('#vform input, #vform select, #vform textarea').forEach(el=>el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'||el.type==='file'?'change':'input',()=>{const f=el.closest('.fld');if(f&&f.id!=='f_cv')f.classList.remove('bad')}));
+
+/* FAQ */
+document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement;const o=q.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
+</script>
+</body>
+</html>

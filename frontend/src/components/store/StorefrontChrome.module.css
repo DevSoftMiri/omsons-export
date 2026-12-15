@@ -379,6 +379,10 @@
   margin-right: 7px;
 }
 
+.compactHeader .headerActionsNew .certificateButton {
+  padding-right: 44px;
+}
+
 .distributorButton {
   background: transparent;
   border: 0;
@@ -391,6 +395,7 @@
   color: #0066b0;
   background: transparent;
   transition: none;
+  padding-right: 44px !important;
 }
 
 .oemButton {

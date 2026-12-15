@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us | OMSONS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0066B3;--blue-dark:#004F8C;--ink:#0F2A4D;--body:#475569;--mute:#64748B;--tint:#EEF5FB;--tint2:#E6F0F9;--line:#E3EBF4;--green:#0A7A4B}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{color:var(--blue-dark)}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:40}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.logo{width:140px;height:40px;background:var(--tint);color:var(--mute);font-size:12px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+nav.main{display:flex;flex-wrap:wrap;gap:30px;font-size:15px;font-weight:500}
+nav.main a{color:var(--ink)}nav.main a.on{color:var(--blue);font-weight:600;border-bottom:2px solid var(--blue);padding-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;padding:13px 24px;border-radius:26px;font-size:14px;font-weight:600;border:1px solid var(--blue);cursor:pointer;min-height:44px}
+.btn:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+.btn.ghost{background:#fff;color:var(--blue)}.btn.ghost:hover{background:var(--tint)}
+.btn.light{background:#fff;color:var(--blue);border-color:#fff}.btn.light:hover{background:var(--tint2)}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}.btn.line:hover{background:rgba(255,255,255,.12)}
+.btn.sm{padding:9px 16px;font-size:13px;min-height:40px}
+.pic{background:var(--tint2);color:var(--mute);font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
+.eb{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.sh{margin-bottom:28px}
+.sh h2{margin:0;font-size:34px;line-height:42px;font-weight:600;letter-spacing:-.8px}
+.sh p{margin:8px 0 0;color:var(--mute);font-size:16px;line-height:26px;max-width:640px}
+section.block{margin-top:104px}
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-140px;top:-160px;width:560px;height:560px;border-radius:50%;border:90px solid rgba(255,255,255,.06)}
+.hero .wrap{padding-top:72px;padding-bottom:128px;position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.hcopy{flex:1 1 560px;min-width:0}
+.hvis{flex:1 1 400px;position:relative;min-height:400px}
+.hphoto{position:absolute;inset:0;border-radius:28px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:var(--tint2);font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+.hphoto2{position:absolute;right:-16px;top:-20px;width:150px;height:150px;border-radius:22px;background:rgba(255,255,255,.18);border:4px solid var(--blue);color:var(--tint2);font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px}
+.hcard{position:absolute;left:0;bottom:28px;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 20px 40px rgba(0,30,70,.28);max-width:320px}
+.hcard .ic{width:44px;height:44px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center;flex:none}
+.hcard b{display:block;font-size:15px}.hcard span{font-size:13px;color:var(--mute)}
+.hero .kick{font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--tint2);margin-bottom:18px}
+.hero h1{margin:0 0 18px;font-size:58px;line-height:64px;font-weight:600;letter-spacing:-1.6px}
+.hero p{margin:0 0 28px;font-size:18px;line-height:30px;color:var(--tint2);max-width:620px}
+.quick{display:flex;flex-wrap:wrap;gap:12px}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-size:14px;color:var(--tint2)}
+.dot{width:10px;height:10px;border-radius:50%;background:#7CE0B2;box-shadow:0 0 0 4px rgba(124,224,178,.25)}
+.dot.off{background:#FFC58A;box-shadow:0 0 0 4px rgba(255,197,138,.25)}
+/* topics */
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-80px;position:relative;z-index:2}
+.tp{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;cursor:pointer;box-shadow:0 12px 30px rgba(15,42,77,.08);transition:border-color .2s,transform .2s;min-height:150px}
+.tp:hover{border-color:var(--blue);transform:translateY(-2px)}
+.tp.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.tp .ic{width:42px;height:42px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.tp b{font-size:16px;margin-bottom:4px;color:var(--ink)}
+.tp span{font-size:13px;line-height:19px;color:var(--mute)}
+/* form + side */
+.main2{display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:start}
+.formcard{border:1px solid var(--line);border-radius:24px;padding:36px 40px}
+.formcard h2{margin:0 0 6px;font-size:28px;font-weight:600;letter-spacing:-.5px}
+.formcard .sub{margin:0 0 28px;color:var(--body);font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.full{grid-column:1/-1}
+.fld>label,.fld>.lab{font-size:13px;font-weight:600;color:var(--ink)}
+.r{color:var(--blue);font-style:normal}
+.fld input[type=text],.fld input[type=email],.fld input[type=tel],.fld input[type=number],.fld select,.fld textarea{border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;font:15px Inter,sans-serif;color:var(--ink);min-height:46px;background:#fff}
+.fld textarea{min-height:120px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.err{font-size:12px;color:#B42318;display:none}
+.fld.bad .err{display:block}.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#B42318}
+.extra{grid-column:1/-1;display:none;background:var(--tint);border-radius:16px;padding:20px;gap:16px 20px;grid-template-columns:1fr 1fr}
+.extra.show{display:grid}
+.extra .ttl{grid-column:1/-1;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;border:1px solid #CBD5E1;border-radius:22px;font-size:14px;color:var(--ink);cursor:pointer;background:#fff}
+.chip input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.drop{position:relative;border:1.5px dashed #9BBEDD;border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;background:#fff;cursor:pointer}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop b{display:block;font-size:14px}.drop span{font-size:12px;color:var(--mute)}
+.drop.has{border-style:solid;border-color:var(--blue)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:19px;color:var(--body)}
+.consent input{width:18px;height:18px;margin-top:1px;flex:none}
+.fend{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.fend small{color:var(--mute);font-size:13px}
+.done{display:none;text-align:center;padding:40px 10px}
+.done.show{display:block}
+.done .tick{width:72px;height:72px;border-radius:50%;background:var(--tint);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.done h2{margin:0 0 10px}
+.done p{margin:0 auto 20px;max-width:460px;color:var(--body);font-size:15px;line-height:24px}
+.ref{display:inline-block;background:var(--tint);border-radius:12px;padding:10px 16px;font-size:14px;margin-bottom:24px}
+.side{display:flex;flex-direction:column;gap:16px;position:sticky;top:96px}
+.box{border:1px solid var(--line);border-radius:20px;padding:24px}
+.box h3{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.ch{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.ch:first-of-type{border-top:0;padding-top:0}
+.ch .ic{width:42px;height:42px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center;flex:none}
+.ch div{flex:1;min-width:0}
+.ch b{display:block;font-size:15px}
+.ch span{font-size:13px;color:var(--mute)}
+.ch a.go{font-size:13px;font-weight:600;white-space:nowrap}
+.hours{background:var(--blue);border:0;color:#fff}
+.hours h3{color:var(--tint2)}
+.hrow{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(255,255,255,.2);font-size:14px}
+.hrow:first-of-type{border-top:0}
+.hrow span{color:var(--tint2)}
+.now{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-bottom:12px}
+/* departments */
+.depts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dp{border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.dp b{display:block;font-size:17px;margin-bottom:4px}
+.dp p{margin:0 0 16px;font-size:14px;line-height:21px;color:var(--body)}
+.dp .em{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--tint);border-radius:12px;padding:8px 8px 8px 14px;font-size:14px;font-weight:600;color:var(--ink)}
+.cp{border:0;background:#fff;color:var(--blue);font-weight:600;font-size:13px;padding:8px 12px;border-radius:10px;cursor:pointer;min-height:36px}
+.cp:hover{background:var(--tint2)}
+/* offices */
+.offices{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:stretch}
+.of{cursor:default}
+.map{border-radius:24px;min-height:420px;position:relative;overflow:hidden}
+.map .pin{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 8px rgba(0,102,179,.2)}
+.ofs{display:flex;flex-direction:column;gap:16px}
+.of{border:1px solid var(--line);border-radius:20px;padding:24px 26px;cursor:pointer;text-align:left;background:#fff;transition:border-color .2s}
+.of:hover,.of.on{border-color:var(--blue)}
+.of .tag{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--blue)}
+.of b{display:block;font-size:19px;margin:6px 0 8px}
+.of p{margin:0 0 14px;font-size:14px;line-height:22px;color:var(--body)}
+.of .acts{display:flex;flex-wrap:wrap;gap:10px}
+/* distributor finder */
+.finder{background:var(--tint);border-radius:24px;padding:40px 44px;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}
+.finder h2{margin:0 0 10px;font-size:30px;font-weight:600}
+.finder p{margin:0 0 20px;color:var(--body);font-size:15px;line-height:24px}
+.finder select{width:100%;height:50px;border:1px solid #CBD5E1;border-radius:25px;padding:0 18px;font:15px Inter,sans-serif;color:var(--ink);background:#fff}
+.result{background:#fff;border-radius:18px;padding:26px 28px;min-height:170px}
+.result .tag{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--blue)}
+.result b{display:block;font-size:20px;margin:6px 0 8px}
+.result p{margin:0 0 14px;font-size:14px;line-height:22px;color:var(--body)}
+.result .acts{display:flex;gap:10px;flex-wrap:wrap}
+.result.empty{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:15px;text-align:center}
+/* faq */
+.faq{max-width:860px}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:22px 0;font-size:17px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer;min-height:44px}
+.qa button span{width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;transition:transform .2s}
+.qa.open button span{transform:rotate(45deg)}
+.qa .ans{display:none;padding:0 48px 22px 0;font-size:15px;line-height:25px;color:var(--body)}
+.qa.open .ans{display:block}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{background:var(--blue);color:var(--tint2);font-size:14px;margin-top:104px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding-top:36px;padding-bottom:36px}
+footer a{color:#fff;margin-left:24px}
+@media (max-width:1050px){.main2,.offices,.finder{grid-template-columns:1fr}.side{position:static}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.depts{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.hvis{min-height:300px;flex-basis:100%}.hphoto{left:0}.hphoto2{display:none}}
+@media (max-width:700px){.wrap{padding:0 18px}header.top{position:static}.hero h1{font-size:40px;line-height:46px}.topics,.depts,.grid2,.extra.show{grid-template-columns:1fr}.formcard{padding:26px 22px}.finder{padding:28px 22px}footer a{margin:0 18px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<a href="/" class="logo" data-page="Home page" aria-label="OMSONS home">OMSONS logo</a>
+<nav class="main" aria-label="Main"><a href="/products" data-page="Products page">Products</a><a href="/oem" data-page="OEM page">OEM</a><a href="/distributors" data-page="Distributors page">Distributors</a><a href="/knowledge-hub" data-page="Knowledge Hub">Knowledge Hub</a><a href="/news-events" data-page="News &amp; Events">News &amp; Events</a><a href="#top" class="on" data-top>Contact</a></nav>
+<a href="#form" class="btn" data-goform>Send an enquiry</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div class="hcopy">
+<div class="kick">Contact OMSONS</div>
+<h1>How can we help you?</h1>
+<p>Quotations, distribution, OEM projects, technical questions or order updates: tell us what you need and the right team will reply within one working day.</p>
+<div class="quick">
+<a class="btn light" href="#form" data-goform2>Send an enquiry</a>
+<a class="btn line" href="mailto:business@omsonsnsi.com">business@omsonsnsi.com</a>
+</div>
+<div class="status"><span class="dot" id="hdot"></span><span id="hstat">Checking office hours…</span></div>
+</div>
+<div class="hvis">
+<div class="hphoto" data-picture-slot role="img" aria-label="OMSONS export team"><!-- PHOTO: export team or office, landscape or square, min. 1200 px wide --></div>
+</div>
+</div></section>
+
+<div class="wrap">
+<!-- topic picker -->
+<div class="topics" role="group" aria-label="What is your enquiry about?">
+<button class="tp" data-topic="quote"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg></span><b>Quotation</b><span>Prices and availability for products</span></button>
+<button class="tp" data-topic="dist"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><b>Become a distributor</b><span>Represent OMSONS in your country</span></button>
+<button class="tp" data-topic="oem"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><path d="M20 12l-8 8-8-8 8-8z"/><path d="M12 8v8M8 12h8"/></svg></span><b>OEM / private label</b><span>Your brand on our products</span></button>
+<button class="tp" data-topic="tech"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/></svg></span><b>Technical support</b><span>Product selection and use</span></button>
+<button class="tp" data-topic="quality"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><b>Quality & certificates</b><span>Certificates, complaints, audits</span></button>
+<button class="tp" data-topic="order"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="13" height="10"/><path d="M15 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><b>Order & shipment</b><span>Status, documents, delivery</span></button>
+<button class="tp" data-topic="sample"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M4 12h16M12 8v12M8 8c-2-3 2-5 4 0 2-5 6-3 4 0"/></svg></span><b>Request samples</b><span>Evaluate before you order</span></button>
+<button class="tp" data-topic="other"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/></svg></span><b>Something else</b><span>General questions, media, careers</span></button>
+</div>
+
+<!-- form + sidebar -->
+<section class="block" id="form" style="margin-top:72px">
+<div class="main2">
+<div class="formcard">
+<form id="cf" novalidate>
+<h2 id="ftitle">Send us an enquiry</h2>
+<p class="sub" id="fsub">Fields marked * are required. We reply within one working day.</p>
+<div class="grid2">
+<div class="fld full"><label for="c_topic">Topic <i class="r">*</i></label><select id="c_topic">
+<option value="">Select a topic</option><option value="quote">Quotation</option><option value="dist">Become a distributor</option><option value="oem">OEM / private label</option><option value="tech">Technical support</option><option value="quality">Quality & certificates</option><option value="order">Order & shipment</option><option value="sample">Request samples</option><option value="other">Something else</option></select><span class="err">Please choose a topic.</span></div>
+<div class="fld"><label for="c_name">Full name <i class="r">*</i></label><input id="c_name" type="text" autocomplete="name"><span class="err">Please enter your name.</span></div>
+<div class="fld"><label for="c_co">Company <i class="r">*</i></label><input id="c_co" type="text" autocomplete="organization"><span class="err">Please enter your company.</span></div>
+<div class="fld"><label for="c_em">Business email <i class="r">*</i></label><input id="c_em" type="email" autocomplete="email"><span class="err">Please enter a valid email.</span></div>
+<div class="fld"><label for="c_ct">Country <i class="r">*</i></label><select id="c_ct"></select><span class="err">Please select your country.</span></div>
+<div class="fld"><label for="c_role">I am a</label><select id="c_role"><option value="">Select</option><option>Distributor / dealer</option><option>Laboratory / end user</option><option>OEM / brand owner</option><option>Tender / procurement</option><option>Other</option></select></div>
+
+<!-- topic specific -->
+<div class="extra" data-x="quote"><div class="ttl">Quotation details</div>
+<div class="fld"><label for="x_q1">Product codes or names</label><input id="x_q1" type="text" placeholder="e.g. Volumetric flask Class A 100 mL"></div>
+<div class="fld"><label for="x_q2">Approximate quantity</label><input id="x_q2" type="text" placeholder="e.g. 500 pieces"></div>
+<div class="fld"><label for="x_q3">Delivery terms</label><select id="x_q3"><option>EXW / FCA (factory)</option><option>Please advise</option></select></div>
+<div class="fld"><label for="x_q4">Required by</label><input id="x_q4" type="text" placeholder="e.g. end of March"></div>
+</div>
+<div class="extra" data-x="dist"><div class="ttl">About your company</div>
+<div class="fld"><label for="x_d1">Territory you cover</label><input id="x_d1" type="text" placeholder="Countries or regions"></div>
+<div class="fld"><label for="x_d2">Years in business</label><select id="x_d2"><option value="">Select</option><option>Less than 2</option><option>2–5</option><option>5–10</option><option>More than 10</option></select></div>
+<div class="fld"><label for="x_d3">Main customer segments</label><input id="x_d3" type="text" placeholder="e.g. pharma, universities, food labs"></div>
+<div class="fld"><label for="x_d4">Brands you currently sell</label><input id="x_d4" type="text"></div>
+</div>
+<div class="extra" data-x="oem"><div class="ttl">Your OEM project</div>
+<div class="fld"><label for="x_o1">Products</label><input id="x_o1" type="text" placeholder="e.g. syringe filters, volumetric flasks"></div>
+<div class="fld"><label for="x_o2">Annual quantity (estimate)</label><input id="x_o2" type="text"></div>
+<div class="fld full"><div class="lab">Customisation needed</div><div class="chips">
+<label class="chip"><input type="checkbox" name="oemc" value="Logo printing"><span>Logo printing</span></label>
+<label class="chip"><input type="checkbox" name="oemc" value="Custom packaging"><span>Custom packaging</span></label>
+<label class="chip"><input type="checkbox" name="oemc" value="Custom specification"><span>Custom specification</span></label>
+<label class="chip"><input type="checkbox" name="oemc" value="Custom calibration"><span>Custom calibration</span></label>
+</div></div>
+</div>
+<div class="extra" data-x="tech"><div class="ttl">Product details</div>
+<div class="fld"><label for="x_t1">Product name or code</label><input id="x_t1" type="text"></div>
+<div class="fld"><label for="x_t2">Application</label><input id="x_t2" type="text" placeholder="e.g. HPLC sample prep with acetonitrile"></div>
+</div>
+<div class="extra" data-x="quality"><div class="ttl">Quality details</div>
+<div class="fld"><label for="x_y1">Request type</label><select id="x_y1"><option>Certificate copy</option><option>Product complaint</option><option>Audit or questionnaire</option><option>Declaration / documents</option></select></div>
+<div class="fld"><label for="x_y2">Batch number</label><input id="x_y2" type="text" placeholder="Printed on the glass or label"></div>
+<div class="fld"><label for="x_y3">Invoice number</label><input id="x_y3" type="text"></div>
+</div>
+<div class="extra" data-x="order"><div class="ttl">Order details</div>
+<div class="fld"><label for="x_r1">PI / order / invoice number <i class="r">*</i></label><input id="x_r1" type="text"><span class="err">Please enter your order or invoice number.</span></div>
+<div class="fld"><label for="x_r2">What do you need?</label><select id="x_r2"><option>Order status</option><option>Shipping documents</option><option>Change to order</option><option>Shortage or damage claim</option></select></div>
+</div>
+<div class="extra" data-x="sample"><div class="ttl">Sample request</div>
+<div class="fld"><label for="x_s1">Products to sample</label><input id="x_s1" type="text"></div>
+<div class="fld"><label for="x_s2">Expected order quantity</label><input id="x_s2" type="text"></div>
+<div class="fld full"><label for="x_s3">Delivery address for samples</label><input id="x_s3" type="text"></div>
+</div>
+
+<div class="fld full"><div class="lab">Products of interest</div><div class="chips">
+<label class="chip"><input type="checkbox" name="prod" value="Laboratory glassware"><span>Laboratory glassware</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Hydrometers"><span>Hydrometers</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Thermometers"><span>Thermometers</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Filtration"><span>Filtration</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Plasticware"><span>Plasticware</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Instruments"><span>Instruments</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Calibration services"><span>Calibration services</span></label>
+</div></div>
+<div class="fld full"><label for="c_msg">Message <i class="r">*</i></label><textarea id="c_msg" placeholder="Tell us what you need"></textarea><span class="err">Please write a short message.</span></div>
+<div class="fld full" id="f_ok"><label class="consent"><input type="checkbox" id="c_ok"><span>I agree that OMSONS may use my details to answer this enquiry and follow up, as described in the <a href="/privacy-policy" data-page="Privacy Policy">Privacy Policy</a>. <i class="r">*</i></span></label><span class="err">Please accept to send your enquiry.</span></div>
+<div class="fld full"><label class="consent"><input type="checkbox" id="c_news"><span>Send me occasional product news and exhibition invitations (optional).</span></label></div>
+</div>
+<div class="fend"><small>We reply within one working day.</small><button class="btn" type="submit">Send enquiry</button></div>
+</form>
+<div class="done" id="done">
+<div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2>Thank you, <span id="dname"></span>.</h2>
+<p id="dtext"></p>
+<div class="ref">Enquiry reference: <b id="dref"></b></div><br>
+<button class="btn ghost" id="again">Send another enquiry</button>
+</div>
+</div>
+
+<aside class="side">
+<div class="box"><h3>Talk to us directly</h3>
+<div class="ch"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><b>Email</b><span>business@omsonsnsi.com</span></div><button class="cp" data-copy="business@omsonsnsi.com">Copy</button></div>
+<div class="ch"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>Video meeting</b><span>Teams, Zoom or Google Meet</span></div><button class="cp" data-topicgo="other" data-msg="I would like to book a video meeting with your export team.">Book</button></div>
+</div>
+<div class="box hours"><h3>Office hours (India, IST)</h3>
+<div class="now"><span class="dot" id="sdot"></span><span id="sstat"></span></div>
+<div class="hrow"><span>Monday – Saturday</span><b>[09:30 – 18:00]</b></div>
+<div class="hrow"><span>Sunday</span><b>Closed</b></div>
+<div class="hrow"><span>Your local time now</span><b id="local"></b></div>
+</div>
+</aside>
+</div>
+</section>
+
+<!-- departments -->
+<section class="block">
+<div class="sh"><div class="eb">Departments</div><h2>Reach the right team</h2><p>Email a department directly if you already know who you need.</p></div>
+<div class="depts">
+<div class="dp"><b>Export sales & distributors</b><p>Quotations, prices, orders, distribution partnerships and partner support.</p><div class="em"><span>business@omsonsnsi.com</span><button class="cp" data-copy="business@omsonsnsi.com">Copy</button></div></div>
+<div class="dp"><b>OEM & private label</b><p>Custom products, branding and packaging.</p><div class="em"><span>assist@omsonsnsi.com</span><button class="cp" data-copy="assist@omsonsnsi.com">Copy</button></div></div>
+<div class="dp"><b>Quality</b><p>Certificates, complaints, audits and declarations.</p><div class="em"><span>assist@omsonsnsi.com</span><button class="cp" data-copy="assist@omsonsnsi.com">Copy</button></div></div>
+<div class="dp"><b>Accounts</b><p>Payments, invoices and statements.</p><div class="em"><span>accounts@omsonsnsi.com</span><button class="cp" data-copy="accounts@omsonsnsi.com">Copy</button></div></div>
+<div class="dp"><b>Careers</b><p>Jobs, internships and applications.</p><div class="em"><span>hr@omsonsnsi.com</span><button class="cp" data-copy="hr@omsonsnsi.com">Copy</button></div></div>
+</div>
+</section>
+
+<!-- offices -->
+<section class="block">
+<div class="sh"><div class="eb">Location</div><h2>Our office</h2><p>Write to us to arrange a meeting or a video call.</p></div>
+<div class="offices">
+<div class="map pic" id="map">Map: embed Google Maps for this address<span class="pin" id="pin" style="left:50%;top:45%"></span></div>
+<div class="ofs">
+<div class="of on"><span class="tag">Germany</span><b>München, Germany</b><p>Motorstraße 62<br>80809 München<br>Germany</p><p>Email: <a href="mailto:business@omsonsnsi.com">business@omsonsnsi.com</a></p><span class="acts"><a class="btn sm" href="https://www.google.com/maps/search/?api=1&amp;query=Motorstra%C3%9Fe%2062%2C%2080809%20M%C3%BCnchen%2C%20Germany" target="_blank" rel="noopener">Get directions</a><button class="btn ghost sm" data-copy="Motorstraße 62, 80809 München, Germany">Copy address</button></span></div>
+</div>
+</div>
+</section>
+
+
+<!-- faq -->
+<section class="block">
+<div class="sh"><div class="eb">FAQ</div><h2>Before you contact us</h2></div>
+<div class="faq">
+<div class="qa"><button aria-expanded="false">How quickly will you reply?<span>+</span></button><div class="ans">We reply to every enquiry within one working day (Monday to Saturday, India time). Quotations for large or custom orders may take a little longer; we will tell you when to expect them.</div></div>
+<div class="qa"><button aria-expanded="false">Is there a minimum order quantity?<span>+</span></button><div class="ans">[Explain your MOQ policy, for example by product line or order value.]</div></div>
+<div class="qa"><button aria-expanded="false">Can I get samples before ordering?<span>+</span></button><div class="ans">Yes. Choose "Request samples" above and tell us what you would like to evaluate. [State whether samples and courier are free or charged.]</div></div>
+<div class="qa"><button aria-expanded="false">Which payment and delivery terms do you offer?<span>+</span></button><div class="ans">We usually supply EXW or FCA from our factory in India. Payment options include advance payment by bank transfer, part advance with balance before dispatch, letter of credit, and credit terms for approved distributors. See our <a href="/terms-of-sale" data-page="Terms of Sale">Terms of Sale</a>.</div></div>
+<div class="qa"><button aria-expanded="false">How do I get a copy of a certificate?<span>+</span></button><div class="ans">Scan the QR code printed on the glassware to open its certificate instantly. If the code does not scan, choose "Quality & certificates" above and give us the batch number.</div></div>
+</div>
+</section>
+</div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer><div class="wrap"><div>© [Year] OMSONS. All rights reserved.</div><div><a href="/privacy-policy" data-page="Privacy Policy">Privacy Policy</a><a href="/terms-of-sale" data-page="Terms of Sale">Terms of Sale</a><a href="/careers" data-page="Careers">Careers</a></div></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
+const PREVIEW=location.protocol==='file:'||!/omsons/i.test(location.hostname);
+document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{if(PREVIEW){e.preventDefault();toast('On the live website this opens: '+a.dataset.page+' ('+a.getAttribute('href')+')')}}));
+/* placeholder contact links: warn in preview until real numbers are set */
+document.querySelector('[data-top]').addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});
+document.querySelectorAll('[data-goform],[data-goform2]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('form').scrollIntoView({behavior:'smooth'})}));
+
+/* ===== countries ===== */
+const COUNTRIES=['United Arab Emirates','Saudi Arabia','Qatar','Kuwait','Oman','Bahrain','Egypt','Jordan','Kenya','Nigeria','Tanzania','Ethiopia','South Africa','Bangladesh','Sri Lanka','Nepal','Vietnam','Indonesia','Malaysia','Philippines','Germany','United Kingdom','France','Italy','Spain','Poland','Turkey','United States','Canada','Brazil','Mexico','Australia','India','Other'];
+$('c_ct').innerHTML='<option value="">Select country</option>'+COUNTRIES.map(c=>`<option>${c}</option>`).join('');
+
+/* ===== office hours (IST) ===== */
+const OPEN={start:[9,30],end:[18,0],days:[1,2,3,4,5,6]}; // [placeholder hours] Mon–Sat
+function hours(){
+  const now=new Date();
+  const ist=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  const m=ist.getHours()*60+ist.getMinutes(), s=OPEN.start[0]*60+OPEN.start[1], e=OPEN.end[0]*60+OPEN.end[1];
+  const open=OPEN.days.includes(ist.getDay())&&m>=s&&m<e;
+  const t=ist.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  const msg=open?`Our office is open now · ${t} in India`:`Our office is closed now · ${t} in India · We will reply on the next working day`;
+  $('hstat').textContent=msg; $('sstat').textContent=open?'Open now':'Closed now';
+  $('hdot').classList.toggle('off',!open); $('sdot').classList.toggle('off',!open);
+  $('local').textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+}
+hours(); setInterval(hours,60000);
+
+/* ===== topics ===== */
+const TITLES={quote:'Request a quotation',dist:'Become an OMSONS distributor',oem:'Start an OEM project',tech:'Ask our technical team',quality:'Quality and certificates',order:'Order and shipment',sample:'Request samples',other:'Send us a message'};
+const REPLY={quote:'Our export team will send your quotation',dist:'Our distribution manager will contact you',oem:'Our OEM team will contact you to discuss your project',tech:'Our technical team will reply',quality:'Our quality team will reply',order:'Our export team will update you on your order',sample:'Our team will confirm your sample request',other:'The right team will reply'};
+function setTopic(t,scroll){
+  $('c_topic').value=t;
+  document.querySelectorAll('.tp').forEach(b=>b.classList.toggle('on',b.dataset.topic===t));
+  document.querySelectorAll('.extra').forEach(x=>x.classList.toggle('show',x.dataset.x===t));
+  $('ftitle').textContent=TITLES[t]||'Send us an enquiry';
+  $('c_topic').closest('.fld').classList.remove('bad');
+  if(scroll){$('form').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('c_name').focus({preventScroll:true}),400)}
+}
+document.querySelectorAll('.tp').forEach(b=>b.addEventListener('click',()=>setTopic(b.dataset.topic,true)));
+$('c_topic').addEventListener('change',e=>setTopic(e.target.value,false));
+document.querySelectorAll('[data-topicgo]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showForm();setTopic(b.dataset.topicgo,true);if(b.dataset.msg)$('c_msg').value=b.dataset.msg}));
+
+/* ===== copy buttons ===== */
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+  const v=b.dataset.copy;
+  if(navigator.clipboard){navigator.clipboard.writeText(v).then(()=>{toast('Copied: '+v);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},()=>toast(v))}else toast(v);
+}));
+
+/* ===== form ===== */
+function need(id,ok){const f=$(id).closest('.fld');f.classList.toggle('bad',!ok);return ok}
+document.querySelectorAll('#cf input,#cf select,#cf textarea').forEach(el=>el.addEventListener(['checkbox','file'].includes(el.type)||el.tagName==='SELECT'?'change':'input',()=>{const f=el.closest('.fld');if(f)f.classList.remove('bad')}));
+$('cf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim(), t=v('c_topic');
+  const checks=[need('c_topic',!!t),need('c_name',!!v('c_name')),need('c_co',!!v('c_co')),need('c_em',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('c_em'))),need('c_ct',!!v('c_ct')),need('c_msg',v('c_msg').length>=5),
+    t==='order'?need('x_r1',!!v('x_r1')):true,
+    (()=>{const ok=$('c_ok').checked;$('f_ok').classList.toggle('bad',!ok);return ok})()];
+  if(!checks.every(Boolean)){const b=document.querySelector('#cf .fld.bad input,#cf .fld.bad select,#cf .fld.bad textarea');if(b)b.focus();return}
+  /* DEVELOPER: send the form data (and attachment) to the right team email / CRM here, routed by topic */
+  $('dname').textContent=v('c_name').split(' ')[0];
+  $('dref').textContent=t.toUpperCase()+'-'+Date.now().toString().slice(-6);
+  $('dtext').textContent=REPLY[t]+' within one working day, by email to '+v('c_em')+'.';
+  $('cf').style.display='none'; $('done').classList.add('show');
+  $('form').scrollIntoView({behavior:'smooth'});
+});
+function showForm(){$('cf').style.display='';$('done').classList.remove('show')}
+$('again').addEventListener('click',()=>{$('cf').reset();document.querySelectorAll('.extra').forEach(x=>x.classList.remove('show'));document.querySelectorAll('.tp').forEach(b=>b.classList.remove('on'));$('ftitle').textContent='Send us an enquiry';showForm()});
+
+/* ===== FAQ ===== */
+document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()=>{const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
+
+/* open a topic from a link, e.g. contact.html#oem */
+if(location.hash&&TITLES[location.hash.slice(1)]) setTopic(location.hash.slice(1),false);
+</script>
+</body>
+</html>

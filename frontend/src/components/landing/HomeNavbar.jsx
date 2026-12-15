@@ -217,8 +217,8 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
               <Link href="#">Knowledge Hub</Link>
               <Link href="#">About Us</Link>
               <Link href="#">News &amp; Events</Link>
-              <Link href="#">Careers</Link>
-              <Link href="#">Contact Us</Link>
+              <Link href="/under-development">Careers</Link>
+              <Link href="/under-development">Contact Us</Link>
             </div>
             <div className={styles.glassUtilityLinks}>
               <Link href="#" className={styles.glassUtilityAction}>

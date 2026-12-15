@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News &amp; Events | OMSONS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0066B3;--blue-dark:#004F8C;--ink:#0F2A4D;--body:#475569;--mute:#64748B;--tint:#EEF5FB;--tint2:#E6F0F9;--line:#E3EBF4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{color:var(--blue-dark)}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:40}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.logo{width:140px;height:40px;background:var(--tint);color:var(--mute);font-size:12px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+nav.main{display:flex;flex-wrap:wrap;gap:30px;font-size:15px;font-weight:500}
+nav.main a{color:var(--ink)}nav.main a.on{color:var(--blue);font-weight:600;border-bottom:2px solid var(--blue);padding-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;padding:13px 24px;border-radius:26px;font-size:14px;font-weight:600;border:0;cursor:pointer;min-height:44px}
+.btn:hover{background:var(--blue-dark);color:#fff}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}.btn.ghost:hover{background:var(--tint)}
+.btn.light{background:#fff;color:var(--blue)}.btn.light:hover{background:var(--tint2)}
+.pic{background:var(--tint2);color:var(--mute);font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center}
+.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--blue);background:var(--tint);padding:5px 10px;border-radius:12px}
+.eb{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.sh h2{margin:0;font-size:34px;line-height:42px;font-weight:600;letter-spacing:-.8px}
+.sh p{margin:6px 0 0;color:var(--mute);font-size:15px}
+section.block{margin-top:96px}
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:72px 0 120px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-140px;top:-160px;width:560px;height:560px;border-radius:50%;border:90px solid rgba(255,255,255,.06)}
+.hero .kick{font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--tint2);margin-bottom:18px}
+.hero h1{margin:0 0 18px;font-size:58px;line-height:64px;font-weight:600;letter-spacing:-1.6px;position:relative;z-index:1}
+.hero p{margin:0;font-size:18px;line-height:30px;color:var(--tint2);max-width:640px;position:relative;z-index:1}
+/* next event */
+.next{margin-top:-76px;position:relative;z-index:2;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 50px rgba(15,42,77,.12);display:flex;flex-wrap:wrap;overflow:hidden}
+.next .pic{flex:1 1 360px;min-height:320px;background:var(--tint)}
+.next .info{flex:1 1 520px;padding:40px 44px;display:flex;flex-direction:column}
+.next h2{margin:12px 0 12px;font-size:34px;line-height:42px;font-weight:600;letter-spacing:-.6px}
+.next p{margin:0 0 24px;font-size:16px;line-height:26px;color:var(--body)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.facts div{background:var(--tint);border-radius:14px;padding:16px 18px}
+.facts span{display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.facts b{font-size:16px;font-weight:600}
+.count{display:flex;gap:10px;margin-bottom:28px}
+.count div{min-width:72px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 8px}
+.count b{display:block;font-size:26px;font-weight:600;color:var(--blue)}
+.count span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:1px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto}
+/* events list */
+.events{display:flex;flex-direction:column;gap:14px}
+.ev{display:grid;grid-template-columns:96px 1fr auto;gap:28px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:22px 28px;transition:border-color .2s,box-shadow .2s}
+.ev:hover{border-color:#BFD6EC;box-shadow:0 12px 30px rgba(15,42,77,.08)}
+.date{background:var(--blue);color:#fff;border-radius:14px;text-align:center;padding:12px 6px}
+.date b{display:block;font-size:28px;line-height:32px;font-weight:600}
+.date span{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--tint2)}
+.date.past{background:var(--tint);color:var(--ink)}.date.past span{color:var(--mute)}
+.ev h3{margin:8px 0 6px;font-size:20px;line-height:27px;font-weight:600}
+.ev .meta{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--body)}
+.ev .meta span{display:flex;align-items:center;gap:6px}
+.ev .go{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.f{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 18px;border-radius:22px;font-size:14px;font-weight:500;cursor:pointer;min-height:44px}
+.f:hover{border-color:var(--blue);color:var(--blue)}.f.on{background:var(--blue);border-color:var(--blue);color:#fff}
+/* news */
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.news{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;cursor:pointer;padding:0;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.news:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,42,77,.10)}
+.news .pic{height:200px}
+.news .txt{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.news .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;color:var(--mute)}
+.news h3{margin:0 0 10px;font-size:19px;line-height:26px;font-weight:600}
+.news p{margin:0 0 18px;font-size:15px;line-height:23px;color:var(--body);flex:1}
+.news .more{font-size:14px;font-weight:600;color:var(--blue)}
+.news.lead{grid-column:span 2;flex-direction:row}
+.news.lead .pic{height:auto;flex:1 1 50%;min-height:300px}
+.news.lead .txt{flex:1 1 50%;padding:36px}
+.news.lead h3{font-size:28px;line-height:36px}
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:16px}
+.gal .pic{border-radius:16px}
+.gal .pic:first-child{grid-row:span 2}
+/* subscribe */
+.sub{margin:96px 0;background:var(--blue);color:#fff;border-radius:24px;padding:48px 56px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+.sub h2{margin:0 0 8px;font-size:30px;font-weight:600}.sub p{margin:0;color:var(--tint2);font-size:16px;max-width:480px}
+.sub form{display:flex;flex-direction:column;gap:10px;flex:1 1 380px;max-width:480px}
+.sub .row{display:flex;gap:10px;background:#fff;border-radius:30px;padding:6px}
+.sub input[type=email]{flex:1;border:0;outline:0;font:15px Inter,sans-serif;padding:10px 16px;min-width:0;border-radius:24px}
+.sub label.c{display:flex;gap:10px;font-size:13px;line-height:19px;color:var(--tint2);align-items:flex-start}
+.sub label.c input{margin-top:3px;width:16px;height:16px}
+.sub label.c a{color:#fff;text-decoration:underline}
+.thanks{font-size:15px;color:#fff;font-weight:600}
+/* article */
+#article{display:none}
+.aband{background:var(--tint);padding:28px 0 56px;border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:20px;color:var(--blue);cursor:pointer;padding:10px 16px;min-height:44px;margin-bottom:36px}
+.aband h1{margin:14px 0 18px;font-size:48px;line-height:56px;font-weight:600;letter-spacing:-1.3px;max-width:900px}
+.aband .lede{font-size:20px;line-height:32px;color:var(--body);margin:0;max-width:820px}
+.ameta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.ameta span{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 12px}
+.alay{display:flex;flex-wrap:wrap;gap:64px;padding-top:56px;padding-bottom:40px;align-items:flex-start}
+.abody{flex:999 1 560px;min-width:0;max-width:780px;font-size:17px;line-height:29px;color:var(--body)}
+.abody .pic{height:400px;border-radius:18px;margin-bottom:32px}
+.abody h2{font-size:26px;line-height:34px;color:var(--ink);font-weight:600;margin:40px 0 14px}
+.abody p{margin:0 0 16px}
+.abody ul{margin:0 0 16px;padding-left:22px}.abody li{margin-bottom:8px}
+.quote{border-radius:18px;background:var(--blue);color:#fff;padding:32px 36px;font-size:20px;line-height:31px;margin:32px 0}
+.quote span{display:block;margin-top:14px;font-size:14px;color:var(--tint2)}
+aside{flex:1 1 280px;max-width:320px;display:flex;flex-direction:column;gap:20px}
+.side{border:1px solid var(--line);border-radius:16px;padding:24px}
+.side h4{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.share{display:flex;gap:10px}
+.share a{width:44px;height:44px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--blue)}
+.media{background:var(--tint);border:0}.media p{margin:0 0 16px;font-size:15px;line-height:23px;color:var(--body)}
+.rel{display:block;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:500;line-height:21px}.rel:first-of-type{border-top:0;padding-top:0}
+.rel small{display:block;color:var(--mute);font-weight:400;margin-top:4px}
+footer{background:var(--blue);color:var(--tint2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding-top:36px;padding-bottom:36px}
+footer a{color:#fff;margin-left:24px}
+@media (max-width:1000px){.ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}.news.lead{grid-column:span 2}.ev{grid-template-columns:80px 1fr}.ev .go{grid-column:1/-1;justify-content:flex-start}}
+@media (max-width:700px){.wrap{padding:0 18px}header.top{position:static}.hero h1{font-size:40px;line-height:46px}.ngrid{grid-template-columns:1fr}.news.lead{grid-column:auto;flex-direction:column}.facts{grid-template-columns:1fr}.next .info{padding:28px}.gal{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px 160px}.gal .pic:first-child{grid-column:span 2;grid-row:auto}.sub{padding:32px}.aband h1{font-size:34px;line-height:40px}footer a{margin:0 18px 0 0}}
+
+/* ---------- booking modal ---------- */
+.ov{position:fixed;inset:0;background:rgba(15,42,77,.55);display:none;align-items:flex-start;justify-content:center;z-index:100;padding:40px 16px;overflow-y:auto}
+.ov.open{display:flex}
+.modal{background:#fff;border-radius:24px;width:100%;max-width:760px;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden}
+.mh{background:var(--blue);color:#fff;padding:28px 36px;position:relative}
+.mh .k{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--tint2)}
+.mh h2{margin:8px 0 6px;font-size:26px;line-height:33px;font-weight:600}
+.mh p{margin:0;font-size:14px;color:var(--tint2)}
+.x{position:absolute;right:20px;top:20px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+.x:hover{background:rgba(255,255,255,.25)}
+.steps{display:flex;gap:8px;margin-top:20px}
+.steps span{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.steps span.on{background:#fff}
+.mb{padding:32px 36px 36px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.full{grid-column:1/-1}
+.fld>label,.fld>.lab{font-size:13px;font-weight:600;color:var(--ink)}
+.fld>label i,.fld>.lab i{color:var(--blue);font-style:normal}
+.fld input[type=text],.fld input[type=email],.fld input[type=tel],.fld select,.fld textarea{border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;font:15px Inter,sans-serif;color:var(--ink);min-height:46px;background:#fff}
+.fld textarea{min-height:90px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.fld .err{font-size:12px;color:#B42318;display:none}
+.fld.bad .err{display:block}.fld.bad input,.fld.bad select{border-color:#B42318}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border:1px solid #CBD5E1;border-radius:22px;font-size:14px;color:var(--ink);cursor:pointer}
+.chip input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{position:relative}
+.slot input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.slot span{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #CBD5E1;border-radius:14px;padding:12px 6px;font-size:13px;color:var(--body);cursor:pointer;min-height:64px;text-align:center}
+.slot span b{font-size:15px;color:var(--ink)}
+.slot input:checked+span{background:var(--tint);border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.slot input:checked+span b{color:var(--blue)}
+.slot input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.hint{font-size:12px;color:var(--mute);margin-top:2px}
+.consent2{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:19px;color:var(--body);grid-column:1/-1}
+.consent2 input{width:18px;height:18px;margin-top:1px;flex:none}
+.mf{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.mf small{color:var(--mute);font-size:13px}
+.done{text-align:center;padding:48px 36px}
+.done .tick{width:72px;height:72px;border-radius:50%;background:var(--tint);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.done h2{margin:0 0 10px;font-size:26px;font-weight:600}
+.done p{margin:0 auto 24px;max-width:460px;color:var(--body);font-size:15px;line-height:24px}
+.sum{text-align:left;max-width:460px;margin:0 auto 28px;background:var(--tint);border-radius:16px;padding:18px 22px;font-size:14px;line-height:22px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-top:1px solid #D3E1EE}.sum div:first-child{border-top:0}
+.sum span{color:var(--mute)}.sum b{color:var(--ink);text-align:right}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.slots{grid-template-columns:1fr 1fr}.mh,.mb{padding-left:22px;padding-right:22px}.mf{flex-direction:column-reverse;align-items:stretch}}
+
+.logo{text-decoration:none}
+button.news{font:inherit}
+.shb{width:44px;height:44px;border-radius:12px;background:var(--tint);border:0;font-size:14px;font-weight:600;color:var(--blue);cursor:pointer}
+.shb:hover{background:var(--tint2)}
+.galbox{background:#fff;border-radius:24px;width:100%;max-width:1100px;padding:28px 32px 32px}
+.galh{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.galh h2{margin:0;font-size:24px;font-weight:600}
+.x.dark{position:static;background:var(--tint);color:var(--ink)}
+.galgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.galgrid .pic{aspect-ratio:4/3;border-radius:14px}
+.galnote{margin:16px 0 0;font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-size:14px;line-height:20px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:700px){.galgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<a href="/" class="logo" data-page="Home page" aria-label="OMSONS home">OMSONS logo</a>
+<nav class="main" aria-label="Main"><a href="/products" data-page="Products page">Products</a><a href="/oem" data-page="OEM page">OEM</a><a href="/distributors" data-page="Distributors page">Distributors</a><a href="/knowledge-hub" data-page="Knowledge Hub">Knowledge Hub</a><a href="#top" class="on" data-home>News &amp; Events</a><a href="/about" data-page="About Us page">About</a></nav>
+<button class="btn" data-book="contact">Contact Sales</button>
+</div></header>
+
+<!-- ================= LISTING ================= -->
+<main id="list">
+<section class="hero"><div class="wrap">
+<div class="kick">News &amp; Events</div>
+<h1>Meet OMSONS around the world.</h1>
+<p>Exhibitions where you can meet our team, product launches, and news from our factory and laboratories.</p>
+</div></section>
+
+<div class="wrap">
+
+<!-- Next event -->
+<div class="next">
+<div class="pic">Booth or exhibition photo</div>
+<div class="info">
+<span class="pill" style="align-self:flex-start">Next exhibition</span>
+<h2>[Exhibition name] [Year]</h2>
+<p>Visit our stand to see our laboratory glassware, hydrometers, thermometers and filtration range, and meet our export team to discuss distribution and OEM partnerships.</p>
+<div class="facts">
+<div><span>Dates</span><b>[DD–DD Month YYYY]</b></div>
+<div><span>Venue</span><b>[Venue, City]</b></div>
+<div><span>Stand</span><b>[Hall X, Stand X]</b></div>
+</div>
+<div class="count" id="count" aria-live="polite">
+<div><b id="cd">–</b><span>Days</span></div><div><b id="ch">–</b><span>Hours</span></div><div><b id="cm">–</b><span>Min</span></div>
+</div>
+<div class="acts"><button class="btn" data-book="ev1">Book a meeting</button></div>
+</div>
+</div>
+
+<!-- Upcoming events -->
+<section class="block" id="events">
+<div class="sh"><div><div class="eb">Calendar</div><h2>Upcoming events</h2><p>Book a meeting in advance to make sure our team is available for you.</p></div><button class="btn ghost" data-book="video">Book a video meeting</button></div>
+<div class="events">
+<div class="ev">
+<div class="date"><b>[DD]</b><span>[Mon YYYY]</span></div>
+<div><span class="pill">Exhibition</span><h3>[Exhibition name]</h3><div class="meta"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>[City, Country]</span><span>[Hall / Stand]</span><span>[DD–DD Month]</span></div></div>
+<div class="go"><button class="btn" data-book="ev2">Book a meeting</button></div>
+</div>
+<div class="ev">
+<div class="date"><b>[DD]</b><span>[Mon YYYY]</span></div>
+<div><span class="pill">Exhibition</span><h3>[Exhibition name]</h3><div class="meta"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>[City, Country]</span><span>[Hall / Stand]</span><span>[DD–DD Month]</span></div></div>
+<div class="go"><button class="btn" data-book="ev3">Book a meeting</button></div>
+</div>
+<div class="ev">
+<div class="date"><b>[DD]</b><span>[Mon YYYY]</span></div>
+<div><span class="pill">Distributor meet</span><h3>[Regional distributor meeting]</h3><div class="meta"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>[City, Country]</span><span>By invitation</span></div></div>
+<div class="go"><button class="btn ghost" data-book="ev4">Request invitation</button></div>
+</div>
+<div class="ev">
+<div class="date"><b>[DD]</b><span>[Mon YYYY]</span></div>
+<div><span class="pill">Webinar</span><h3>[Webinar: e.g. Choosing the right syringe filter]</h3><div class="meta"><span>Online</span><span>[Time, time zone]</span><span>Free</span></div></div>
+<div class="go"><button class="btn ghost" data-book="web1">Register</button></div>
+</div>
+</div>
+</section>
+
+<!-- News -->
+<section class="block" id="newsblock">
+<div class="sh"><div><div class="eb">Newsroom</div><h2>Latest news</h2><p>Product launches, company updates and quality news.</p></div></div>
+<div class="filters" role="group" aria-label="Filter news">
+<button class="f on" data-f="all">All</button>
+<button class="f" data-f="product">Product launches</button>
+<button class="f" data-f="company">Company news</button>
+<button class="f" data-f="quality">Quality</button>
+<button class="f" data-f="events">Event reports</button>
+</div>
+<div class="ngrid" id="ngrid">
+
+<button class="news lead" data-cat="quality" data-open="n1">
+<div class="pic">Photo: QR code on glassware being scanned</div>
+<div class="txt"><div class="top"><span class="pill">Quality</span><span>[DD Month YYYY]</span></div>
+<h3>Every piece of OMSONS glassware now carries its own digital certificate</h3>
+<p>A QR code printed on each item opens its calibration certificate instantly, at goods receipt, at the bench or during an audit.</p>
+<span class="more">Read more →</span></div>
+</button>
+
+<button class="news" data-cat="product" data-open="n2">
+<div class="pic">Product photo</div>
+<div class="txt"><div class="top"><span class="pill">Product launch</span><span>[DD Month YYYY]</span></div>
+<h3>[New product name] added to the filtration range</h3>
+<p>[One-line summary of the new product and who it is for.]</p>
+<span class="more">Read more →</span></div>
+</button>
+
+<button class="news" data-cat="events" data-open="n3">
+<div class="pic">Photo from ARABLAB stand</div>
+<div class="txt"><div class="top"><span class="pill">Event report</span><span>[DD Month YYYY]</span></div>
+<h3>OMSONS at ARABLAB [Year]: thank you for visiting</h3>
+<p>[Summary: products shown, visitors met, highlights from the show.]</p>
+<span class="more">Read more →</span></div>
+</button>
+
+<button class="news" data-cat="company" data-open="n4">
+<div class="pic">Website screenshot</div>
+<div class="txt"><div class="top"><span class="pill">Company news</span><span>[DD Month YYYY]</span></div>
+<h3>New OMSONS Knowledge Hub: free technical guides for laboratories</h3>
+<p>Practical guides on choosing, using and caring for laboratory glassware, hydrometers, thermometers and filters.</p>
+<span class="more">Read more →</span></div>
+</button>
+
+<button class="news" data-cat="company" data-open="n5">
+<div class="pic">Factory photo</div>
+<div class="txt"><div class="top"><span class="pill">Company news</span><span>[DD Month YYYY]</span></div>
+<h3>[Production expansion / new facility headline]</h3>
+<p>[Summary of new capacity, machines or facility.]</p>
+<span class="more">Read more →</span></div>
+</button>
+
+
+</div>
+<p id="none" hidden style="color:var(--body)">No news in this category yet.</p>
+</section>
+
+<!-- Past events gallery -->
+<section class="block">
+<div class="sh"><div><div class="eb">Past events</div><h2>Where we have been</h2><p>Photos from exhibitions and customer visits.</p></div><button class="btn ghost" id="galbtn">View all photos</button></div>
+<div class="gal">
+<div class="pic">ARABLAB stand photo</div>
+<div class="pic">Exhibition photo</div>
+<div class="pic">Team with visitors</div>
+<div class="pic">Product display</div>
+<div class="pic">Distributor meeting</div>
+</div>
+</section>
+
+<!-- Subscribe -->
+<section class="sub">
+<div><h2>Get OMSONS news first</h2><p>Product launches, exhibition invitations and technical guides, about once a month. Unsubscribe anytime.</p></div>
+<form id="subf" novalidate>
+<div class="row"><label for="em" class="sr">Business email</label><input id="em" type="email" placeholder="Your business email" required><button class="btn" type="submit">Subscribe</button></div>
+<label class="c"><input type="checkbox" id="ok" required><span>I agree to receive emails from OMSONS and accept the <a href="/privacy-policy" data-page="Privacy Policy">Privacy Policy</a>.</span></label>
+<div class="thanks" id="thanks" hidden>Thank you. Please check your inbox to confirm your subscription.</div>
+</form>
+</section>
+
+</div>
+</main>
+
+<!-- ================= NEWS ARTICLE ================= -->
+<main id="article">
+<div class="aband"><div class="wrap">
+<button class="back" id="back">← News &amp; Events</button>
+<span class="pill" id="a_cat">Quality</span>
+<h1 id="a_title"></h1>
+<p class="lede" id="a_lede"></p>
+<div class="ameta"><span id="a_date"></span><span>Ambala, India</span><span id="a_read"></span></div>
+</div></div>
+<div class="wrap alay">
+<article class="abody" id="a_body">
+</article>
+<aside>
+<div class="side"><h4>Share</h4><div class="share"><button class="shb" id="sh_li" aria-label="Share on LinkedIn">in</button><button class="shb" id="sh_em" aria-label="Share by email">@</button><button class="shb" id="sh_cp" aria-label="Copy link">⧉</button></div></div>
+<div class="side"><h4>Related</h4>
+<a href="/knowledge-hub#qr-certificate" class="rel" data-page="Knowledge Hub guide">Your QR certificate, explained<small>Knowledge Hub</small></a>
+<a href="/knowledge-hub#calibration" class="rel" data-page="Knowledge Hub guide">How volumetric glassware is calibrated<small>Knowledge Hub</small></a>
+<a href="#" class="rel" data-open="n3">OMSONS at ARABLAB [Year]<small>Event report</small></a>
+</div>
+<div class="side media"><h4>Media contact</h4><p>For press enquiries, images and interviews, contact [Name] at [media@omsons.com].</p><a href="/downloads/omsons-press-kit.zip" class="btn ghost" data-page="Press kit download (upload the file to this address)" download>Download press kit</a></div>
+</aside>
+</div>
+</main>
+
+<!-- ================= BOOKING MODAL ================= -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+<div class="modal">
+<div class="mh">
+<button class="x" id="mx" aria-label="Close">×</button>
+<div class="k" id="mkick">Book a meeting</div>
+<h2 id="mtitle">Meet OMSONS at [Exhibition name]</h2>
+<p id="msub">[Venue, City] · [Hall X, Stand X] · [DD–DD Month YYYY]</p>
+<div class="steps"><span class="on" id="st1"></span><span id="st2"></span></div>
+</div>
+
+<form id="bk" novalidate>
+<!-- step 1 -->
+<div class="mb" id="p1">
+<div class="grid2">
+<div class="fld"><label for="b_name">Full name <i>*</i></label><input id="b_name" type="text" autocomplete="name"><span class="err">Please enter your name.</span></div>
+<div class="fld"><label for="b_co">Company <i>*</i></label><input id="b_co" type="text" autocomplete="organization"><span class="err">Please enter your company.</span></div>
+<div class="fld"><label for="b_em">Business email <i>*</i></label><input id="b_em" type="email" autocomplete="email"><span class="err">Please enter a valid email.</span></div>
+<div class="fld"><label for="b_wa">Phone / WhatsApp</label><input id="b_wa" type="tel" autocomplete="tel" placeholder="+971 …"></div>
+<div class="fld"><label for="b_ct">Country <i>*</i></label><select id="b_ct"><option value="">Select country</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Kuwait</option><option>Oman</option><option>Egypt</option><option>Kenya</option><option>Nigeria</option><option>South Africa</option><option>Germany</option><option>United Kingdom</option><option>United States</option><option>Other</option></select><span class="err">Please select your country.</span></div>
+<div class="fld" id="b_evf"><label for="b_ev">Event <i>*</i></label><select id="b_ev"><option value="ev1">[Exhibition name] [Year] – [City]</option><option value="ev2">[Exhibition name 2] – [City]</option><option value="ev3">[Exhibition name 3] – [City]</option><option value="ev4">[Regional distributor meeting] – [City]</option><option value="web1">[Webinar] – Online</option><option value="video">Video meeting (online)</option></select></div>
+<div class="fld full"><div class="lab">I am a <i>*</i></div>
+<div class="chips" role="radiogroup" aria-label="I am a">
+<label class="chip"><input type="radio" name="role" value="Distributor / dealer"><span>Distributor / dealer</span></label>
+<label class="chip"><input type="radio" name="role" value="OEM / private label buyer"><span>OEM / private-label buyer</span></label>
+<label class="chip"><input type="radio" name="role" value="Laboratory / end user"><span>Laboratory / end user</span></label>
+<label class="chip"><input type="radio" name="role" value="Tender / procurement"><span>Tender / procurement</span></label>
+<label class="chip"><input type="radio" name="role" value="Other"><span>Other</span></label>
+</div><span class="err">Please choose one.</span></div>
+</div>
+<div class="mf"><small id="b_step">Step 1 of 2 · About you</small><button type="button" class="btn" id="next">Continue →</button></div>
+</div>
+
+<!-- step 2 -->
+<div class="mb" id="p2" hidden>
+<div class="grid2">
+<div class="fld full" id="b_slotf"><div class="lab">Preferred day and time <i>*</i></div>
+<div class="slots" id="slots">
+<label class="slot"><input type="radio" name="slot" value="Day 1 · Morning"><span><b>Day 1</b>Morning</span></label>
+<label class="slot"><input type="radio" name="slot" value="Day 1 · Afternoon"><span><b>Day 1</b>Afternoon</span></label>
+<label class="slot"><input type="radio" name="slot" value="Day 2 · Morning"><span><b>Day 2</b>Morning</span></label>
+<label class="slot"><input type="radio" name="slot" value="Day 2 · Afternoon"><span><b>Day 2</b>Afternoon</span></label>
+<label class="slot"><input type="radio" name="slot" value="Day 3 · Morning"><span><b>Day 3</b>Morning</span></label>
+<label class="slot"><input type="radio" name="slot" value="Day 3 · Afternoon"><span><b>Day 3</b>Afternoon</span></label>
+</div>
+<div class="hint" id="tzhint">Times are local exhibition time. We will confirm the exact time with you.</div>
+<span class="err">Please choose a preferred slot.</span></div>
+<div class="fld full"><div class="lab">Products of interest</div>
+<div class="chips">
+<label class="chip"><input type="checkbox" name="prod" value="Laboratory glassware"><span>Laboratory glassware</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Hydrometers"><span>Hydrometers</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Thermometers"><span>Thermometers</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Filtration"><span>Filtration</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Plasticware"><span>Plasticware</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="Instruments"><span>Instruments</span></label>
+<label class="chip"><input type="checkbox" name="prod" value="OEM / private label"><span>OEM / private label</span></label>
+</div></div>
+<div class="fld full"><label for="b_msg" id="b_msgl">What would you like to discuss?</label><textarea id="b_msg" placeholder="e.g. distribution in our country, prices for Class A glassware, OEM syringe filters…"></textarea></div>
+<label class="consent2"><input type="checkbox" id="b_ok"><span>I agree that OMSONS may use my details to <span id="b_purpose">arrange this meeting</span> and follow up, as described in the <a href="/privacy-policy" data-page="Privacy Policy">Privacy Policy</a>. <i style="color:var(--blue);font-style:normal">*</i></span></label>
+<div class="fld full" id="okerr" style="margin-top:-10px"><span class="err">Please accept to continue.</span></div>
+</div>
+<div class="mf"><button type="button" class="btn ghost" id="prev">← Back</button><button type="submit" class="btn" id="b_submit">Send request</button></div>
+</div>
+
+<!-- done -->
+<div class="done" id="p3" hidden>
+<div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0066B3" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2>Thank you, <span id="dname"></span>.</h2>
+<p id="dtext"></p>
+<div class="sum" id="dsum"></div>
+<button type="button" class="btn" id="dclose">Done</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- ================= GALLERY ================= -->
+<div class="ov" id="gal" role="dialog" aria-modal="true" aria-label="Photo gallery">
+<div class="galbox">
+<div class="galh"><h2>Photo gallery</h2><button class="x dark" id="galx" aria-label="Close">×</button></div>
+<div class="galgrid">
+<div class="pic">ARABLAB stand</div><div class="pic">Product display</div><div class="pic">Team with visitors</div><div class="pic">Distributor meeting</div>
+<div class="pic">Exhibition photo</div><div class="pic">Factory visit</div><div class="pic">Calibration lab tour</div><div class="pic">Award or event</div>
+</div>
+<p class="galnote">Add your exhibition and event photos here.</p>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer><div class="wrap"><div>© [Year] OMSONS. All rights reserved.</div><div><a href="/privacy-policy" data-page="Privacy Policy">Privacy Policy</a><a href="/terms-of-sale" data-page="Terms of Sale">Terms of Sale</a><a href="#" data-book="contact">Contact</a></div></div></footer>
+
+<script>
+/* countdown: set the real exhibition start date here */
+const EVENT_START = new Date('2027-03-01T09:00:00'); // [placeholder date]
+function tick(){
+  const ms = EVENT_START - new Date();
+  if (ms <= 0) { document.getElementById('count').style.display='none'; return; }
+  document.getElementById('cd').textContent = Math.floor(ms/864e5);
+  document.getElementById('ch').textContent = Math.floor(ms/36e5)%24;
+  document.getElementById('cm').textContent = Math.floor(ms/6e4)%60;
+}
+tick(); setInterval(tick, 30000);
+
+/* news filters */
+const fs=[...document.querySelectorAll('.f')], cards=[...document.querySelectorAll('#ngrid .news')];
+fs.forEach(b=>b.addEventListener('click',()=>{
+  fs.forEach(x=>x.classList.toggle('on',x===b));
+  let n=0; cards.forEach(c=>{const ok=b.dataset.f==='all'||c.dataset.cat===b.dataset.f; c.style.display=ok?'':'none'; if(ok)n++;});
+  document.getElementById('none').hidden=n>0;
+}));
+
+/* ================= news articles ================= */
+const NEWS={
+ n1:{cat:'Quality',title:'Every piece of OMSONS glassware now carries its own digital certificate',lede:'A QR code printed on each item opens its calibration certificate instantly, so laboratories can verify accuracy at goods receipt, at the bench or during an audit.',date:'[DD Month YYYY]',read:'3 min read',pic:'Photo: scanning the QR code on a volumetric flask',
+  body:`<p>[City, Date] – OMSONS now prints a unique QR code on every piece of its laboratory glassware. Scanning the code with any smartphone opens the calibration certificate for that item, with no app and no paperwork.</p>
+<h2>Why we did it</h2><p>Paper certificates are easily lost or separated from the glass they belong to. Quality managers spend time searching for them before audits, and users at the bench rarely see them at all. By putting the certificate on the glass itself, the proof of accuracy stays with the product for its whole working life.</p>
+<h2>What customers get</h2><ul><li>Instant access to the certificate at goods receipt, at the bench and during audits</li><li>Batch-level traceability from production to the laboratory</li><li>Downloadable PDF certificates for equipment records</li><li>No app or login required</li></ul>
+<div class="quote">"[Quote from OMSONS management about quality and traceability.]"<span>[Name], [Title], OMSONS</span></div>
+<h2>Availability</h2><p>[Which product lines carry the QR code, and since when.] Distributors can request demonstration material from our export team.</p>`},
+ n2:{cat:'Product launch',title:'[New product name] added to the filtration range',lede:'[One or two sentences: what the product is, who it is for, and the main benefit.]',date:'[DD Month YYYY]',read:'2 min read',pic:'Product photo',
+  body:`<p>[City, Date] – [Opening paragraph announcing the product.]</p><h2>Key features</h2><ul><li>[Feature 1]</li><li>[Feature 2]</li><li>[Feature 3]</li></ul><h2>Applications</h2><p>[Where and how customers use it.]</p><h2>Availability</h2><p>[Sizes, pack sizes and availability date.] Contact our export team for samples and prices.</p>`},
+ n3:{cat:'Event report',title:'OMSONS at ARABLAB [Year]: thank you for visiting',lede:'[Summary of the exhibition: products shown, visitors met and highlights from the show.]',date:'[DD Month YYYY]',read:'2 min read',pic:'Photo from the ARABLAB stand',
+  body:`<p>[City, Date] – [Opening paragraph about OMSONS at the exhibition.]</p><h2>What we showed</h2><ul><li>[Product line 1]</li><li>[Product line 2]</li><li>[Product line 3]</li></ul><h2>Highlights</h2><p>[Meetings, new partners, visitor feedback.]</p><div class="quote">"[Quote from the OMSONS team at the show.]"<span>[Name], [Title], OMSONS</span></div><h2>Missed us?</h2><p>Book a video meeting with our export team, or see where we will exhibit next.</p>`},
+ n4:{cat:'Company news',title:'New OMSONS Knowledge Hub: free technical guides for laboratories',lede:'Practical guides on choosing, using and caring for laboratory glassware, hydrometers, thermometers and filters, written by OMSONS specialists.',date:'[DD Month YYYY]',read:'2 min read',pic:'Screenshot of the Knowledge Hub',
+  body:`<p>[City, Date] – OMSONS has launched the Knowledge Hub on its website: a free library of technical guides for laboratory users, quality managers and distributors.</p><h2>What is inside</h2><ul><li>Selection guides for syringe filters, hydrometers and volumetric glassware</li><li>How-to guides on reading a meniscus, pipetting, titration and hydrometer readings</li><li>Reference guides on glass composition, membrane chemical compatibility and joint sizes</li><li>Quality guides on calibration, traceability, measurement uncertainty and certificates</li></ul><h2>For distributors</h2><p>Distributors can share the guides with their customers to support sales and training.</p>`},
+ n5:{cat:'Company news',title:'[Production expansion / new facility headline]',lede:'[One or two sentences on the new capacity, machines or facility.]',date:'[DD Month YYYY]',read:'2 min read',pic:'Factory photo',
+  body:`<p>[City, Date] – [Opening paragraph.]</p><h2>What is new</h2><p>[Details of the expansion.]</p><h2>What it means for customers</h2><ul><li>[Shorter lead times]</li><li>[More capacity for OEM orders]</li><li>[Other benefit]</li></ul>`}
+};
+const ABOUT='<h2>About OMSONS</h2><p>OMSONS has manufactured laboratory products in Ambala, India, since 1983. Its range includes laboratory glassware, hydrometers, thermometers, filtration products, plasticware and laboratory instruments, supplied to customers and distribution partners worldwide.</p>';
+const list=document.getElementById('list'), art=document.getElementById('article');
+let currentNews='n1';
+function openNews(id){
+  const n=NEWS[id]; currentNews=id;
+  document.getElementById('a_cat').textContent=n.cat; document.getElementById('a_title').textContent=n.title;
+  document.getElementById('a_lede').textContent=n.lede; document.getElementById('a_date').textContent=n.date; document.getElementById('a_read').textContent=n.read;
+  document.getElementById('a_body').innerHTML=`<div class="pic">${n.pic}</div>`+n.body+ABOUT;
+  document.querySelectorAll('#article .rel[data-open]').forEach(r=>r.style.display=r.dataset.open===id?'none':'');
+  list.style.display='none'; art.style.display='block'; window.scrollTo(0,0);
+}
+function showList(){art.style.display='none';list.style.display='block';window.scrollTo(0,0)}
+document.querySelectorAll('[data-open]').forEach(c=>c.addEventListener('click',e=>{e.preventDefault();openNews(c.dataset.open)}));
+document.getElementById('back').addEventListener('click',showList);
+document.querySelector('[data-home]').addEventListener('click',e=>{e.preventDefault();showList()});
+
+/* share */
+function pageUrl(){return location.href.split('#')[0]+'#'+currentNews}
+document.getElementById('sh_li').addEventListener('click',()=>window.open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(pageUrl()),'_blank','noopener'));
+document.getElementById('sh_em').addEventListener('click',()=>{location.href='mailto:?subject='+encodeURIComponent(NEWS[currentNews].title)+'&body='+encodeURIComponent(NEWS[currentNews].lede+'\n\n'+pageUrl())});
+document.getElementById('sh_cp').addEventListener('click',()=>{
+  const done=()=>toast('Link copied to clipboard');
+  if(navigator.clipboard){navigator.clipboard.writeText(pageUrl()).then(done,()=>toast('Copy this link: '+pageUrl()))}else{toast('Copy this link: '+pageUrl())}
+});
+
+/* toast + links to other pages of the website */
+let tt;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
+const PREVIEW = location.protocol==='file:' || !/omsons/i.test(location.hostname);
+document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{
+  if(PREVIEW){e.preventDefault();toast('On the live website this opens: '+a.dataset.page+' ('+a.getAttribute('href')+')')}
+}));
+
+/* gallery */
+const gal=document.getElementById('gal');
+document.getElementById('galbtn').addEventListener('click',()=>{gal.classList.add('open');document.body.style.overflow='hidden';document.getElementById('galx').focus()});
+function closeGal(){gal.classList.remove('open');document.body.style.overflow='';document.getElementById('galbtn').focus()}
+document.getElementById('galx').addEventListener('click',closeGal);
+gal.addEventListener('click',e=>{if(e.target===gal)closeGal()});
+
+/* subscribe (front-end only; connect to your email system) */
+document.getElementById('subf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const em=document.getElementById('em'), ok=document.getElementById('ok');
+  if(!em.value.includes('@')){em.focus();return}
+  if(!ok.checked){ok.focus();return}
+  document.querySelector('#subf .row').style.display='none'; ok.parentElement.style.display='none';
+  document.getElementById('thanks').hidden=false;
+});
+
+/* ================= booking modal ================= */
+const ov=document.getElementById('ov'), bk=document.getElementById('bk');
+const EVENTS={
+  ev1:{type:'meeting',t:'Meet OMSONS at [Exhibition name]',s:'[Venue, City] · [Hall X, Stand X] · [DD–DD Month YYYY]',k:'Book a meeting'},
+  ev2:{type:'meeting',t:'Meet OMSONS at [Exhibition name 2]',s:'[Venue, City] · [Hall / Stand] · [DD–DD Month]',k:'Book a meeting'},
+  ev3:{type:'meeting',t:'Meet OMSONS at [Exhibition name 3]',s:'[Venue, City] · [Hall / Stand] · [DD–DD Month]',k:'Book a meeting'},
+  ev4:{type:'invite',t:'Request an invitation: [Regional distributor meeting]',s:'[City, Country] · [DD Month YYYY] · By invitation',k:'Distributor meeting'},
+  web1:{type:'webinar',t:'Register: [Webinar title]',s:'Online · [DD Month YYYY, time, time zone] · Free',k:'Webinar'},
+  video:{type:'meeting',t:'Book a video meeting',s:'Online · Microsoft Teams, Zoom or Google Meet · 30 minutes',k:'Video meeting'},
+  contact:{type:'contact',t:'Contact our sales team',s:'Export sales · We reply within one working day',k:'Contact sales'}
+};
+const TYPE={
+  meeting:{submit:'Send request',purpose:'arrange this meeting',msg:'What would you like to discuss?',done:'We have received your meeting request. A member of our export team will confirm the time by email or WhatsApp within one working day.'},
+  invite:{submit:'Request invitation',purpose:'process my invitation request',msg:'Tell us about your company and market',done:'We have received your invitation request. Our export team will reply within one working day.'},
+  webinar:{submit:'Register',purpose:'register me for this webinar',msg:'Questions you would like the speaker to answer',done:'You are registered. We will email you the joining link and a reminder before the webinar.'},
+  contact:{submit:'Send message',purpose:'answer my enquiry',msg:'Your message',done:'Thank you for your message. Our export team will reply by email or WhatsApp within one working day.'}
+};
+let curType='meeting';
+function setEvent(id){
+  const e=EVENTS[id], t=TYPE[e.type]; curType=e.type;
+  document.getElementById('mtitle').textContent=e.t; document.getElementById('msub').textContent=e.s; document.getElementById('mkick').textContent=e.k;
+  if(id!=='contact') document.getElementById('b_ev').value=id;
+  document.getElementById('b_evf').style.display=id==='contact'?'none':'';
+  document.getElementById('b_slotf').style.display=e.type==='meeting'?'':'none';
+  document.getElementById('b_submit').textContent=t.submit; document.getElementById('b_purpose').textContent=t.purpose;
+  document.getElementById('b_msgl').textContent=t.msg; document.getElementById('dtext').textContent=t.done;
+  document.getElementById('tzhint').textContent= id==='video' ? 'Choose a day and part of the day; we will propose an exact time in your time zone.' : 'Times are local exhibition time. We will confirm the exact time with you.';
+}
+let lastBtn=null;
+function step(n){
+  document.getElementById('p1').hidden=n!==1; document.getElementById('p2').hidden=n!==2; document.getElementById('p3').hidden=n!==3;
+  document.getElementById('st1').classList.toggle('on',n>=1); document.getElementById('st2').classList.toggle('on',n>=2);
+  ov.scrollTop=0;
+}
+function openBk(id,btn){lastBtn=btn; bk.reset(); document.querySelectorAll('.fld.bad').forEach(f=>f.classList.remove('bad')); setEvent(id); step(1); ov.classList.add('open'); document.body.style.overflow='hidden'; setTimeout(()=>document.getElementById('b_name').focus(),50);}
+function closeBk(){ov.classList.remove('open'); document.body.style.overflow=''; if(lastBtn)lastBtn.focus();}
+document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openBk(b.dataset.book,b)}));
+document.getElementById('mx').addEventListener('click',closeBk);
+document.getElementById('dclose').addEventListener('click',closeBk);
+ov.addEventListener('click',e=>{if(e.target===ov)closeBk()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeBk()});
+document.getElementById('b_ev').addEventListener('change',e=>setEvent(e.target.value));
+function need(id,ok){const f=document.getElementById(id).closest('.fld'); f.classList.toggle('bad',!ok); return ok;}
+function needGroup(name,ok){const f=document.querySelector(`[name="${name}"]`).closest('.fld'); f.classList.toggle('bad',!ok); return ok;}
+document.getElementById('next').addEventListener('click',()=>{
+  const v=id=>document.getElementById(id).value.trim();
+  const ok=[need('b_name',!!v('b_name')),need('b_co',!!v('b_co')),need('b_em',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('b_em'))),need('b_ct',!!v('b_ct')),needGroup('role',!!document.querySelector('[name=role]:checked'))];
+  if(ok.every(Boolean)) step(2); else document.querySelector('.fld.bad input, .fld.bad select')?.focus();
+});
+document.getElementById('prev').addEventListener('click',()=>step(1));
+bk.addEventListener('submit',e=>{
+  e.preventDefault();
+  const slot=document.querySelector('[name=slot]:checked'); const okc=document.getElementById('b_ok').checked;
+  const a= curType!=='meeting' ? true : needGroup('slot',!!slot); document.getElementById('okerr').classList.toggle('bad',!okc);
+  if(!a||!okc) return;
+  const prods=[...document.querySelectorAll('[name=prod]:checked')].map(x=>x.value).join(', ')||'–';
+  const evText=document.getElementById('b_ev').selectedOptions[0].textContent;
+  document.getElementById('dname').textContent=document.getElementById('b_name').value.trim().split(' ')[0];
+  const rows=(curType==='contact'?[]:[['Event',evText]]).concat(curType==='meeting'?[['Preferred slot',slot.value]]:[]).concat([['Company',document.getElementById('b_co').value],['Products',prods]]);
+  document.getElementById('dsum').innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b></b></div>`).join('');
+  document.querySelectorAll('#dsum b').forEach((b,i)=>b.textContent=rows[i][1]);
+  /* DEVELOPER: send the form data to your email system / CRM here */
+  step(3);
+});
+</script>
+</body>
+</html>

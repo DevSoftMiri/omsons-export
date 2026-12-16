@@ -32,7 +32,7 @@ jobs:
       - name: Sync frontend to Cloudways
         uses: burnett01/rsync-deployments@7.0.1
         with:
-          switches: -rlvz --delete --no-perms --no-owner --no-group --exclude='node_modules' --exclude='.next/cache' --exclude='.git' --exclude='.env*' --exclude='.htaccess' --exclude='.well-known'
+          switches: -rlvz --delete --no-perms --no-owner --no-group --exclude='node_modules' --exclude='.next/cache' --exclude='.git' --exclude='.env*' --exclude='.htaccess' --exclude='index.php' --exclude='.well-known'
           path: frontend/
           remote_path: ${{ secrets.CW_FRONTEND_PATH }}
           remote_host: ${{ secrets.CW_HOST }}
@@ -64,7 +64,7 @@ jobs:
       - name: Sync backend to Cloudways
         uses: burnett01/rsync-deployments@7.0.1
         with:
-          switches: -rlvz --delete --no-perms --no-owner --no-group --exclude='node_modules' --exclude='.git' --exclude='.env*' --exclude='.htaccess' --exclude='.well-known'
+          switches: -rlvz --delete --no-perms --no-owner --no-group --exclude='node_modules' --exclude='.git' --exclude='.env*' --exclude='.htaccess' --exclude='index.php' --exclude='.well-known'
           path: backend/
           remote_path: ${{ secrets.CW_BACKEND_PATH }}
           remote_host: ${{ secrets.CW_HOST }}

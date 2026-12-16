@@ -339,6 +339,7 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
                                     <Link
                                       key={link.slug}
                                       href={appRoutes.category(resolveCategorySlug(link.slug, categorySlugs))}
+                                      prefetch={false}
                                       >
                                         {splitExcelCardTitle(link.name).title}
                                     </Link>
@@ -400,7 +401,7 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
                       <div className={styles.mobileMenuContent}>
                         {item.submenus.map((submenu) => (
                           <div key={`${item.slug}-${submenu.title}`} className={styles.mobileSubmenuCard}>
-                            <Link href={appRoutes.category(resolveCategorySlug(submenu.slug, categorySlugs))}>
+                            <Link href={appRoutes.category(resolveCategorySlug(submenu.slug, categorySlugs))} prefetch={false}>
                               <strong>{submenu.title}</strong>
                             </Link>
                             {submenu.items?.length ? (
@@ -409,6 +410,7 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
                                   <Link
                                     key={link.slug}
                                     href={appRoutes.category(resolveCategorySlug(link.slug, categorySlugs))}
+                                    prefetch={false}
                                   >
                                     {link.name}
                                   </Link>

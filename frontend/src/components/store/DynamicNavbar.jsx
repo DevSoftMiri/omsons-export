@@ -16,6 +16,7 @@ export default function DynamicNavbar({ categories = [] }) {
                   <Link
                     key={item.slug}
                     href={appRoutes.category(item.slug)}
+                    prefetch={false}
                     style={styles.dropdownLink}
                   >
                     {item.name}

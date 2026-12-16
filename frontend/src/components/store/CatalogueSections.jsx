@@ -56,6 +56,8 @@ export default function CatalogueSections({ categories = [], singleSection = fal
                             src={productImage}
                             alt={product.name}
                             className="max-h-[220px] w-full object-contain"
+                            loading="lazy"
+                            decoding="async"
                           />
                         ) : (
                           <div className="grid h-[220px] w-full place-items-center rounded-[22px] border border-dashed border-sky-200 bg-white/80 text-sm text-slate-400">
@@ -71,7 +73,7 @@ export default function CatalogueSections({ categories = [], singleSection = fal
                             className="flex min-w-[72px] flex-col items-center justify-center gap-2 rounded-full border border-sky-200 bg-[linear-gradient(180deg,#fafdff_0%,#eef6ff_100%)] px-2 py-3 text-center text-[10px] font-semibold uppercase tracking-[0.12em] text-sky-700 shadow-[0_6px_14px_rgba(17,37,79,0.06)]"
                           >
                             {icon.imageUrl ? (
-                              <img src={icon.imageUrl} alt={icon.label} className="h-11 w-11 object-contain" />
+                              <img src={icon.imageUrl} alt={icon.label} loading="lazy" decoding="async" className="h-11 w-11 object-contain" />
                             ) : (
                               <span className="flex h-11 w-11 items-center justify-center rounded-full border border-sky-300 bg-white px-1 text-[9px] leading-tight shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
                                 {icon.label}

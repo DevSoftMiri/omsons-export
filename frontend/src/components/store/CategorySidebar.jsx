@@ -7,7 +7,7 @@ export default function CategorySidebar({ category }) {
       <h3 style={styles.heading}>{category.title}</h3>
       <p style={styles.description}>{category.description}</p>
       {category.subcategories.map((item) => (
-        <Link key={item.slug} href={appRoutes.category(item.slug)} style={styles.link}>
+        <Link key={item.slug} href={appRoutes.category(item.slug)} prefetch={false} style={styles.link}>
           {item.name}
         </Link>
       ))}

@@ -50,6 +50,7 @@ jobs:
           script: |
             export PATH="/home/master/.nvm/versions/node/v20.20.2/bin:$PATH"
             cd ${{ secrets.CW_FRONTEND_PATH }}
+            find public -mindepth 1 -maxdepth 1 ! -name 'index.php' -exec cp -R {} . \;
             npm ci --omit=dev
             PORT=3000 pm2 restart omsons-frontend --update-env || PORT=3000 pm2 start npm --name "omsons-frontend" -- start
             pm2 save

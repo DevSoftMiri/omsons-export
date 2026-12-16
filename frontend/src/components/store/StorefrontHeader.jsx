@@ -30,9 +30,9 @@ export default function StorefrontHeader() {
       </div>
       <header className={`${styles.siteHeader} ${isCompact ? styles.compactHeader : ""}`}>
         <div className={styles.headerInner}>
-        <Link href={appRoutes.home} className={styles.logo}>
+        <a href={appRoutes.home} className={styles.logo}>
           <img src="/omsons-germany-logo.png" alt="OMSONS" />
-        </Link>
+        </a>
         <SearchAutocomplete
           shellClassName={styles.searchShell}
           selectClassName={styles.searchSelect}

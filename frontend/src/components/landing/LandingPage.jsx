@@ -396,7 +396,7 @@ export default function LandingPage() {
               loop
               muted
               playsInline
-              preload="metadata"
+              preload="none"
               aria-label="OMSONS global presence animation"
             >
               <source src="/sales%20network%20video.mp4" type="video/mp4" />
@@ -420,7 +420,7 @@ export default function LandingPage() {
               loop
               muted
               playsInline
-              preload="metadata"
+              preload="none"
             >
               <source
                 src="https://res.cloudinary.com/dzrg0utcm/video/upload/v1779269772/omsons1_nakmxk.mp4"

@@ -48,6 +48,7 @@ jobs:
           key: ${{ secrets.CW_SSH_KEY }}
           port: 22
           script: |
+            export PATH="/home/master/.nvm/versions/node/v20.20.2/bin:$PATH"
             cd ${{ secrets.CW_FRONTEND_PATH }}
             npm ci --omit=dev
             PORT=3000 pm2 restart omsons-frontend --update-env || PORT=3000 pm2 start npm --name "omsons-frontend" -- start
@@ -79,6 +80,7 @@ jobs:
           key: ${{ secrets.CW_SSH_KEY }}
           port: 22
           script: |
+            export PATH="/home/master/.nvm/versions/node/v20.20.2/bin:$PATH"
             cd ${{ secrets.CW_BACKEND_PATH }}
             npm ci --omit=dev
             PORT=5000 pm2 restart omsons-backend --update-env || PORT=5000 pm2 start npm --name "omsons-backend" -- start

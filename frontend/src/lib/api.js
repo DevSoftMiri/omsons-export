@@ -1,20 +1,45 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api";
+export const API_BASE_URL =
+  process.env.API_BASE_URL ||
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  "http://localhost:5000/api";
 
-async function request(path, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {}),
-    },
-    cache: "no-store",
-  });
+const REQUEST_TIMEOUT_MS = 8000;
 
-  if (!response.ok) {
-    throw new Error(`Request failed: ${response.status}`);
+export async function request(path, options = {}) {
+  const { retries = 1, timeoutMs = REQUEST_TIMEOUT_MS, ...fetchOptions } = options;
+  let lastError;
+
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}${path}`, {
+        ...fetchOptions,
+        headers: {
+          "Content-Type": "application/json",
+          ...(fetchOptions.headers || {}),
+        },
+        signal: controller.signal,
+        cache: fetchOptions.cache || "no-store",
+      });
+
+      if (!response.ok) {
+        throw new Error(`API request failed (${response.status})`);
+      }
+
+      return response.json();
+    } catch (error) {
+      lastError = error;
+      if (attempt < retries) {
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
-  return response.json();
+  throw lastError;
 }
 
 export const api = {

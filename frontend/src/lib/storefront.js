@@ -1,25 +1,13 @@
-const API_BASE_URL =
-  process.env.API_BASE_URL ||
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  "http://localhost:5000/api";
+import { request as apiRequest } from "./api";
 
 async function request(path, fallbackValue = null, options = {}) {
   try {
-    const response = await fetch(`${API_BASE_URL}${path}`, {
+    const data = await apiRequest(path, {
+      retries: 1,
       cache: options.noStore ? "no-store" : undefined,
       next: { revalidate: options.revalidate ?? 60 },
     });
-
-    if (!response.ok) {
-      if (response.status === 404) {
-        return null;
-      }
-
-      console.error(`Storefront request failed for ${path} with status ${response.status}`);
-      return fallbackValue;
-    }
-
-    return response.json();
+    return data;
   } catch (error) {
     console.error(`Storefront request crashed for ${path}:`, error);
     return fallbackValue;

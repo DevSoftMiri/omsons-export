@@ -3,7 +3,7 @@ import { appRoutes } from "@/lib/routes";
 import { getOptimizedImageUrl, getResponsiveImageSources } from "@/lib/image-url";
 import styles from "./ProductCard.module.css";
 
-export default function ProductCard({ product, priority = false, compact = false }) {
+export default function ProductCard({ product, compact = false }) {
   const productName = getProductDisplayName(product);
   const image = getProductCardImage(product);
   const catNo = product.catalogueNumbers?.find(Boolean) || product.rows?.find((row) => row.values?.["Cat. No."])?.values?.["Cat. No."];
@@ -25,8 +25,8 @@ export default function ProductCard({ product, priority = false, compact = false
             sizes="(max-width: 720px) 92vw, (max-width: 1100px) 42vw, 300px"
             alt={productName}
             className={`${styles.image} ${String(image).includes("omsons-germany-logo") ? styles.fallbackImage : ""}`}
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : "auto"}
+            loading="lazy"
+            fetchPriority="low"
             decoding="async"
             onError={(event) => {
               event.currentTarget.src = "/omsons-germany-logo.png";

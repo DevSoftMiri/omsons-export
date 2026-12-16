@@ -491,11 +491,6 @@ export default function ProductCatalogClient({
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }
 
-  function prefetchCategory(slug) {
-    if (!isCategoryPage || slug === "all") return;
-    router.prefetch(appRoutes.category(slug));
-  }
-
   function handleQuery(event) {
     const value = event.target.value;
     // Keep typing responsive; only the URL synchronization is non-urgent.
@@ -610,7 +605,7 @@ export default function ProductCatalogClient({
                     <span>{group.label}</span><span className={styles.expandIcon}>{expandedMainCategories[group.slug] ? "−" : "+"}</span>
                   </button>
                   {(expandedMainCategories[group.slug] !== undefined ? expandedMainCategories[group.slug] : (selectedMainCategory === group.slug || group.active || selectedParentSlug === group.slug || (selectedHydrometerChild && group.slug === "hydrometers"))) ? <div className={styles.subcategoryList}>
-                    {group.children.map((category) => <button key={category.slug} type="button" className={`${styles.subcategoryButton} ${category.slug === selectedCategory ? styles.subcategoryActive : ""}`} onClick={() => handleCategory(category.slug)} onMouseEnter={() => prefetchCategory(category.slug)}><span>{category.label}</span><span>{category.count}</span></button>)}
+                    {group.children.map((category) => <button key={category.slug} type="button" className={`${styles.subcategoryButton} ${category.slug === selectedCategory ? styles.subcategoryActive : ""}`} onClick={() => handleCategory(category.slug)}><span>{category.label}</span><span>{category.count}</span></button>)}
                     <button type="button" className={styles.viewAllButton} onClick={() => setExpandedMainCategories((current) => ({ ...current, [group.slug]: false }))}>View less</button>
                   </div> : null}
                   </>}
@@ -819,7 +814,7 @@ export default function ProductCatalogClient({
           {pagedProducts.length ? (
             <div className={styles.grid}>
               {pagedProducts.map((product, index) => (
-                <ProductCard key={product.slug} product={product} priority={index < 8} />
+                <ProductCard key={product.slug} product={product} />
               ))}
             </div>
           ) : (

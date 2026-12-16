@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Let Apache serve deployed static assets directly instead of sending them
+# through the PHP/Next.js proxy. Next.js routes still fall through normally.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Preserve the existing application entry point for dynamic requests.
+RewriteRule ^ index.php [L]

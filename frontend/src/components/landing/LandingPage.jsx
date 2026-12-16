@@ -168,7 +168,7 @@ export default function LandingPage() {
                     View Products
                   </Link>
                 </div>
-                <img src={banner.image} alt={banner.title} />
+                <img src={banner.image} alt={banner.title} loading="lazy" decoding="async" />
               </div>
             ))}
           </div>
@@ -191,7 +191,7 @@ export default function LandingPage() {
                 <Reveal key={`${product.name}-${index}`} className={styles.productCard} delay={(index % featuredProducts.length) + 1}>
                   {product.promo ? <span className={styles.promoBadge}>Promo</span> : null}
                   <div className={styles.productImageWrap}>
-                    <img src={product.image} alt={product.name} />
+                    <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
                   </div>
                   <p className={styles.productCategory}>{product.category}</p>
                   <p className={styles.productName}>{product.name}</p>
@@ -223,11 +223,11 @@ export default function LandingPage() {
               <Reveal key={category.title} className={styles.categoryCard} delay={index + 1}>
                 <Link href="#" className={styles.categoryCardLink}>
                   <div className={styles.categoryImageWrap}>
-                    <img src={category.image} alt={category.title} />
+                    <img src={category.image} alt={category.title} loading="lazy" decoding="async" />
                   </div>
                   <div className={styles.categoryBody}>
                     <span className={`${styles.categoryIcon} ${!category.icon ? styles.categoryIconPlaceholder : ""}`}>
-                      {category.icon ? <img src={category.icon} alt="" /> : null}
+                      {category.icon ? <img src={category.icon} alt="" loading="lazy" decoding="async" /> : null}
                     </span>
                     <span className={styles.categoryEyebrow}>{category.eyebrow}</span>
                     <h3>{category.title}</h3>

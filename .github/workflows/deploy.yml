@@ -38,7 +38,7 @@ jobs:
         with:
           switches: -rlvz --delete --no-perms --no-owner --no-group --exclude='node_modules' --exclude='.next/cache' --exclude='.git' --exclude='.env*' --exclude='.htaccess' --exclude='index.php' --exclude='.well-known'
           path: frontend/
-          remote_path: ${{ secrets.CW_FRONTEND_PATH }}/../frontend-staging/
+          remote_path: ${{ secrets.CW_FRONTEND_PATH }}/.deploy-staging/
           remote_host: ${{ secrets.CW_HOST }}
           remote_port: 22
           remote_user: ${{ secrets.CW_USER }}
@@ -55,7 +55,7 @@ jobs:
             set -eu
             export PATH="/home/master/.nvm/versions/node/v20.20.2/bin:$PATH"
             live='${{ secrets.CW_FRONTEND_PATH }}'
-            stage="$live/../frontend-staging"
+            stage="$live/.deploy-staging"
             test -d "$live"
             cd "$stage"
             test -s .next/BUILD_ID
@@ -66,7 +66,7 @@ jobs:
             fi
             pm2 stop omsons-frontend || true
             trap 'pm2 restart omsons-frontend || true' EXIT
-            rsync -rl --delete --exclude='.env*' --exclude='index.php' --exclude='.htaccess' --exclude='.well-known' --exclude='_next' "$stage/" "$live/"
+            rsync -rl --delete --exclude='.env*' --exclude='index.php' --exclude='.htaccess' --exclude='.well-known' --exclude='_next' --exclude='.deploy-staging' "$stage/" "$live/"
             cd "$live"
             rsync -rl --exclude='index.php' --exclude='.htaccess' public/ ./
             mkdir -p _next/static

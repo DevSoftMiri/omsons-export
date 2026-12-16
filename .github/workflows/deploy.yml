@@ -32,7 +32,7 @@ jobs:
       - name: Sync frontend to Cloudways
         uses: burnett01/rsync-deployments@7.0.1
         with:
-          switches: -avzr --delete --exclude='node_modules' --exclude='.env' --exclude='.next/cache' --exclude='.htaccess' --exclude='.well-known'
+          switches: -rlvz --delete --no-perms --no-owner --no-group --exclude='node_modules' --exclude='.next/cache' --exclude='.git' --exclude='.env*' --exclude='.htaccess' --exclude='.well-known'
           path: frontend/
           remote_path: ${{ secrets.CW_FRONTEND_PATH }}
           remote_host: ${{ secrets.CW_HOST }}
@@ -50,7 +50,7 @@ jobs:
           script: |
             cd ${{ secrets.CW_FRONTEND_PATH }}
             npm ci --omit=dev
-            pm2 restart omsons-frontend || pm2 start npm --name "omsons-frontend" -- start
+            PORT=3000 pm2 restart omsons-frontend --update-env || PORT=3000 pm2 start npm --name "omsons-frontend" -- start
             pm2 save
 
   deploy-backend:
@@ -63,7 +63,7 @@ jobs:
       - name: Sync backend to Cloudways
         uses: burnett01/rsync-deployments@7.0.1
         with:
-          switches: -avzr --delete --exclude='node_modules' --exclude='.env' --exclude='.htaccess' --exclude='.well-known'
+          switches: -rlvz --delete --no-perms --no-owner --no-group --exclude='node_modules' --exclude='.git' --exclude='.env*' --exclude='.htaccess' --exclude='.well-known'
           path: backend/
           remote_path: ${{ secrets.CW_BACKEND_PATH }}
           remote_host: ${{ secrets.CW_HOST }}
@@ -81,5 +81,5 @@ jobs:
           script: |
             cd ${{ secrets.CW_BACKEND_PATH }}
             npm ci --omit=dev
-            pm2 restart omsons-backend || pm2 start npm --name "omsons-backend" -- start
+            PORT=5000 pm2 restart omsons-backend --update-env || PORT=5000 pm2 start npm --name "omsons-backend" -- start
             pm2 save

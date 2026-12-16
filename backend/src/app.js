@@ -9,7 +9,23 @@ const { errorHandler } = require("./middlewares/error.middleware");
 
 const app = express();
 
-app.use(cors());
+const allowedOrigins = [
+  "https://export.omsonslabs.com",
+  "http://localhost:3000",
+  ...(process.env.FRONTEND_ORIGIN ? [process.env.FRONTEND_ORIGIN] : []),
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Origin is not allowed by CORS"));
+    },
+  }),
+);
 app.use(compression());
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/store/CategoryNavigationLink";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { appRoutes } from "@/lib/routes";
@@ -201,7 +201,7 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
     setMobileOpen(false);
     const categorySlug = resolveCategorySlug(submenuSlug, categorySlugs);
     if (categorySlug) {
-      router.push(appRoutes.category(categorySlug));
+      window.location.assign(appRoutes.category(categorySlug));
     }
   }
 

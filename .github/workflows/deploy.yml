@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: cloudways-production
+  cancel-in-progress: false
+
 jobs:
   deploy-frontend:
     name: Build and deploy Next.js frontend
@@ -34,7 +38,7 @@ jobs:
         with:
           switches: -rlvz --delete --no-perms --no-owner --no-group --exclude='node_modules' --exclude='.next/cache' --exclude='.git' --exclude='.env*' --exclude='.htaccess' --exclude='index.php' --exclude='.well-known'
           path: frontend/
-          remote_path: ${{ secrets.CW_FRONTEND_PATH }}
+          remote_path: ${{ secrets.CW_FRONTEND_PATH }}/../frontend-staging/
           remote_host: ${{ secrets.CW_HOST }}
           remote_port: 22
           remote_user: ${{ secrets.CW_USER }}
@@ -48,11 +52,28 @@ jobs:
           key: ${{ secrets.CW_SSH_KEY }}
           port: 22
           script: |
+            set -eu
             export PATH="/home/master/.nvm/versions/node/v20.20.2/bin:$PATH"
-            cd ${{ secrets.CW_FRONTEND_PATH }}
-            find public -mindepth 1 -maxdepth 1 ! -name 'index.php' -exec cp -R {} . \;
+            live='${{ secrets.CW_FRONTEND_PATH }}'
+            stage="$live/../frontend-staging"
+            test -d "$live"
+            cd "$stage"
+            test -s .next/BUILD_ID
             npm ci --omit=dev
+            # Retain old hashed chunks for tabs opened before this deployment.
+            if [ -d "$live/.next/static" ]; then
+              rsync -r --ignore-existing "$live/.next/static/" .next/static/
+            fi
+            pm2 stop omsons-frontend || true
+            trap 'pm2 restart omsons-frontend || true' EXIT
+            rsync -rl --delete --exclude='.env*' --exclude='index.php' --exclude='.htaccess' --exclude='.well-known' --exclude='_next' "$stage/" "$live/"
+            cd "$live"
+            rsync -rl --exclude='index.php' --exclude='.htaccess' public/ ./
+            mkdir -p _next/static
+            rsync -rl .next/static/ _next/static/
             PORT=3000 pm2 restart omsons-frontend --update-env || PORT=3000 pm2 start npm --name "omsons-frontend" -- start
+            trap - EXIT
+            curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/health
             pm2 save
 
   deploy-backend:

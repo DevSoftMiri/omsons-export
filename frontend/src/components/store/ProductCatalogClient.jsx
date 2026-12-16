@@ -185,6 +185,7 @@ export default function ProductCatalogClient({
     if (!needsCompleteCatalogue || hasHydratedCatalogue.current || !nextCursor) return undefined;
 
     let cancelled = false;
+    const controller = new AbortController();
     const hydrateCatalogue = async () => {
       setIsLoadingMore(true);
       const loaded = [];
@@ -192,7 +193,7 @@ export default function ProductCatalogClient({
       try {
         while (cursor && !cancelled) {
           const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api";
-          const response = await fetch(`${apiBase}/products?limit=48&variants=1&cursor=${encodeURIComponent(cursor)}`);
+          const response = await fetch(`${apiBase}/products?limit=48&variants=1&cursor=${encodeURIComponent(cursor)}`, { signal: controller.signal });
           if (!response.ok) throw new Error("Unable to load catalogue filters");
           const data = await response.json();
           loaded.push(...(data.products || []));
@@ -216,8 +217,9 @@ export default function ProductCatalogClient({
     hydrateCatalogue();
     return () => {
       cancelled = true;
+      controller.abort();
     };
-  }, [activeFilters, defaultCategory, nextCursor, query, selectedCategory]);
+  }, [defaultCategory, nextCursor]);
 
   useEffect(() => {
     if (!openFilterGroup && !isSearchOpen) return undefined;
@@ -451,9 +453,7 @@ export default function ProductCatalogClient({
       }
 
       const queryString = params.toString();
-      router.push(`${destination}${queryString ? `?${queryString}` : ""}`, {
-        scroll: true,
-      });
+      window.location.assign(`${destination}${queryString ? `?${queryString}` : ""}`);
       return;
     }
 

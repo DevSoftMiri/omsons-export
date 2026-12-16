@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./CategoryNavigationLink";
 import { appRoutes } from "@/lib/routes";
 
 export default function DynamicNavbar({ categories = [] }) {

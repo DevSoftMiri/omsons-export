@@ -21,6 +21,7 @@ export default async function CategoryPage({ params }) {
     <StorefrontChrome>
       <Suspense fallback={null}>
         <ProductCatalogClient
+          key={categorySlug}
           products={products}
           categories={categories}
           navbars={navbars}

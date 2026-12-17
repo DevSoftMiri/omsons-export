@@ -553,6 +553,9 @@
   transform: translate(-50%, -50%);
 }
 .card:hover .fallbackImage { transform: translate(-50%, -50%) scale(1.03); }
+
+.card[role="link"] { cursor: pointer; }
+.card[role="link"]:focus-visible { outline: 3px solid rgba(20, 114, 196, .35); outline-offset: 3px; }
 @media (max-width: 420px) {
   .footer { flex-wrap: wrap; }
   .button { margin-left: auto; }

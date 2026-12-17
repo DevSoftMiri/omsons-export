@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { appRoutes } from "@/lib/routes";
 import { getOptimizedImageUrl, getResponsiveImageSources } from "@/lib/image-url";
@@ -12,7 +14,18 @@ export default function ProductCard({ product, compact = false }) {
   const chips = [capacity, product.standards || product.standard, product.material, getVariantValue(product, ["Standard", "Standards", "ASTM", "Material"])].filter((value, index, values) => value && values.indexOf(value) === index).slice(0, 2);
 
   return (
-    <article className={`${styles.card} ${styles.liftedCard} ${compact ? styles.compactCard : ""}`}>
+    <article
+      className={`${styles.card} ${styles.liftedCard} ${compact ? styles.compactCard : ""}`}
+      role="link"
+      tabIndex={0}
+      onClick={() => window.location.assign(appRoutes.product(product.slug))}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          window.location.assign(appRoutes.product(product.slug));
+        }
+      }}
+    >
       <div className={styles.imageWrap}>
         <div className={styles.imageGlow} />
         <div className={styles.imageStage}>

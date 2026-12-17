@@ -9,7 +9,7 @@ import { appRoutes } from "@/lib/routes";
 import styles from "./StorefrontChrome.module.css";
 import Footer from "@/components/landing/Footer";
 
-export default function StorefrontChrome({ children }) {
+export default function StorefrontChrome({ children, wide = false }) {
   const [isCompact, setIsCompact] = useState(false);
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export default function StorefrontChrome({ children }) {
           />
           <div className={styles.headerActionsNew}>
             <Link href="/oem" className={styles.oemButton}>OEM</Link>
-            <Link href="#" className={styles.distributorButton}><img src="/omsons_header_icons/become-distributor-blue.svg" alt="" />Become a Distributor</Link>
+            <Link href="/distributors" className={styles.distributorButton}><img src="/omsons_header_icons/become-distributor-blue.svg" alt="" />Become a Distributor</Link>
             <Link href="/under-development" className={styles.certificateButton}><img src="/omsons_header_icons/download-certificate-blue.svg" alt="" />Downloads</Link>
           </div>
           <div className={styles.inlineGlassNav}>
@@ -85,7 +85,7 @@ export default function StorefrontChrome({ children }) {
       <HomeNavbar compact={isCompact} hideGlassUtility />
 
       <main className={styles.main}>
-        <div className={styles.container}>{children}</div>
+        <div className={`${styles.container} ${wide ? styles.wideContainer : ""}`}>{children}</div>
       </main>
 
       <Footer />    </div>

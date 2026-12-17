@@ -338,7 +338,7 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
                                     {submenu.items.map((link) => (
                                     <Link
                                       key={link.slug}
-                                      href={appRoutes.category(resolveCategorySlug(link.slug, categorySlugs))}
+                                      href={appRoutes.category(resolveCategorySlug(link.slug, categorySlugs, item.slug))}
                                       prefetch={false}
                                       >
                                         {splitExcelCardTitle(link.name).title}
@@ -401,7 +401,7 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
                       <div className={styles.mobileMenuContent}>
                         {item.submenus.map((submenu) => (
                           <div key={`${item.slug}-${submenu.title}`} className={styles.mobileSubmenuCard}>
-                            <Link href={appRoutes.category(resolveCategorySlug(submenu.slug, categorySlugs))} prefetch={false}>
+                            <Link href={appRoutes.category(resolveCategorySlug(submenu.slug, categorySlugs, item.slug))} prefetch={false}>
                               <strong>{submenu.title}</strong>
                             </Link>
                             {submenu.items?.length ? (
@@ -409,7 +409,7 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
                                 {submenu.items.map((link) => (
                                   <Link
                                     key={link.slug}
-                                    href={appRoutes.category(resolveCategorySlug(link.slug, categorySlugs))}
+                                    href={appRoutes.category(resolveCategorySlug(link.slug, categorySlugs, item.slug))}
                                     prefetch={false}
                                   >
                                     {link.name}
@@ -462,18 +462,23 @@ function buildCategorySlugMap(categories) {
     const slug = String(category?.slug || "").trim();
     if (!slug) return map;
 
+    const parentKey = normalizeCategoryValue(category?.description);
+
     [category.name, category.slug, category.submenuTitle].forEach((value) => {
       const key = normalizeCategoryValue(value);
-      if (key) map[key] = slug;
+      if (!key) return;
+      if (parentKey) map[`${parentKey}::${key}`] = slug;
+      if (!map[key]) map[key] = slug;
     });
 
     return map;
   }, {});
 }
 
-function resolveCategorySlug(value, categorySlugs) {
+function resolveCategorySlug(value, categorySlugs, parentSlug = "") {
   const key = normalizeCategoryValue(value);
-  return categorySlugs[key] || (key ? value : "");
+  const parentKey = normalizeCategoryValue(parentSlug);
+  return categorySlugs[`${parentKey}::${key}`] || categorySlugs[key] || (key ? value : "");
 }
 
 function resolveTopLevelSlug(item, categorySlugs) {

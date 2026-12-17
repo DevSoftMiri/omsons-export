@@ -37,6 +37,11 @@
   margin: 0 auto;
 }
 
+.wideContainer {
+  width: min(1600px, calc(100% - 40px));
+}
+.wideContainer{width:min(1360px,calc(100% - 32px))}
+
 .siteHeader {
   position: fixed;
   top: 0;

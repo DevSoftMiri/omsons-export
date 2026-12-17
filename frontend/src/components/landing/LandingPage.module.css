@@ -413,9 +413,9 @@
   content: "";
   position: absolute;
   top: -18px;
-  left: 0;
-  right: 0;
-  height: 18px;
+  left: -100vw;
+  right: -100vw;
+  height: calc(100% + 18px);
 }
 
 .navItem:hover .megaMenu {
@@ -843,6 +843,16 @@
 .megaMenu .megaColumns {
   gap: 10px;
   align-items: stretch;
+}
+
+/* Restore the original visible dropdown width; only the pseudo-element above
+   expands the hover target. */
+.megaMenu {
+  width: min(calc(100vw - 24px), 1320px);
+  max-width: 90vw;
+  padding: 0;
+  box-sizing: content-box;
+  transition-delay: 180ms;
 }
 
 .megaMenu .megaCard {

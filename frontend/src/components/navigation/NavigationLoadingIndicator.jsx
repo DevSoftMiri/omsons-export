@@ -60,6 +60,12 @@ export default function NavigationLoadingIndicator() {
         return;
       }
 
+      // Category routes render their own skeleton via loading.js; showing the
+      // toast as well would mean two loading states for one navigation.
+      if (destination.pathname.startsWith("/category/")) {
+        return;
+      }
+
       setIsLoading(true);
       if (timeoutRef.current) {
         window.clearTimeout(timeoutRef.current);

@@ -201,7 +201,7 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
     setMobileOpen(false);
     const categorySlug = resolveCategorySlug(submenuSlug, categorySlugs);
     if (categorySlug) {
-      window.location.assign(appRoutes.category(categorySlug));
+      router.push(appRoutes.category(categorySlug));
     }
   }
 

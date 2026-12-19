@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { appRoutes } from "@/lib/routes";
 import { getOptimizedImageUrl, getResponsiveImageSources } from "@/lib/image-url";
 import styles from "./ProductCard.module.css";
 
 export default function ProductCard({ product, compact = false }) {
+  const router = useRouter();
   const productName = getProductDisplayName(product);
   const image = getProductCardImage(product);
   const catNo = product.catalogueNumbers?.find(Boolean) || product.rows?.find((row) => row.values?.["Cat. No."])?.values?.["Cat. No."];
@@ -18,11 +20,11 @@ export default function ProductCard({ product, compact = false }) {
       className={`${styles.card} ${styles.liftedCard} ${compact ? styles.compactCard : ""}`}
       role="link"
       tabIndex={0}
-      onClick={() => window.location.assign(appRoutes.product(product.slug))}
+      onClick={() => router.push(appRoutes.product(product.slug))}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          window.location.assign(appRoutes.product(product.slug));
+          router.push(appRoutes.product(product.slug));
         }
       }}
     >

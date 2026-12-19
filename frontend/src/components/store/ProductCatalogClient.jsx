@@ -453,7 +453,9 @@ export default function ProductCatalogClient({
       }
 
       const queryString = params.toString();
-      window.location.assign(`${destination}${queryString ? `?${queryString}` : ""}`);
+      startTransition(() => {
+        router.push(`${destination}${queryString ? `?${queryString}` : ""}`, { scroll: true });
+      });
       return;
     }
 

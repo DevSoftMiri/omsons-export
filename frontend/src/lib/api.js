@@ -14,6 +14,13 @@ export async function request(path, options = {}) {
     const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
     try {
+      // Next refuses `cache: "no-store"` together with `next.revalidate`, and
+      // forcing no-store here used to silently kill every caller's revalidate
+      // window - which made each storefront navigation re-hit the API.
+      const hasRevalidate =
+        fetchOptions.next && typeof fetchOptions.next.revalidate === "number";
+      const cacheMode = fetchOptions.cache || (hasRevalidate ? undefined : "no-store");
+
       const response = await fetch(`${API_BASE_URL}${path}`, {
         ...fetchOptions,
         headers: {
@@ -21,7 +28,8 @@ export async function request(path, options = {}) {
           ...(fetchOptions.headers || {}),
         },
         signal: controller.signal,
-        cache: fetchOptions.cache || "no-store",
+        ...(cacheMode ? { cache: cacheMode } : {}),
+        ...(cacheMode === "no-store" ? { next: undefined } : {}),
       });
 
       if (!response.ok) {

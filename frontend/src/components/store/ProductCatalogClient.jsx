@@ -188,16 +188,29 @@ export default function ProductCatalogClient({
     const controller = new AbortController();
     const hydrateCatalogue = async () => {
       setIsLoadingMore(true);
-      const loaded = [];
-      let cursor = nextCursor;
       try {
-        while (cursor && !cancelled) {
-          const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api";
-          const response = await fetch(`${apiBase}/products?limit=48&variants=1&cursor=${encodeURIComponent(cursor)}`, { signal: controller.signal });
-          if (!response.ok) throw new Error("Unable to load catalogue filters");
-          const data = await response.json();
-          loaded.push(...(data.products || []));
-          cursor = data.pagination?.nextCursor || null;
+        // One cached request for the whole catalogue. This used to walk the
+        // cursor-paginated endpoint ~16 times in sequence, which cost tens of
+        // seconds before search and filters became usable.
+        const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api";
+        let loaded = [];
+        const response = await fetch(`${apiBase}/products/catalogue-index`, { signal: controller.signal });
+
+        if (response.ok) {
+          loaded = (await response.json()).products || [];
+        } else if (response.status === 404) {
+          // Backend not yet on the build that serves the single-request index
+          // (for example during a deploy): walk the paginated endpoint instead.
+          let cursor = nextCursor;
+          while (cursor && !cancelled) {
+            const page = await fetch(`${apiBase}/products?limit=48&variants=1&cursor=${encodeURIComponent(cursor)}`, { signal: controller.signal });
+            if (!page.ok) throw new Error("Unable to load catalogue filters");
+            const pageData = await page.json();
+            loaded.push(...(pageData.products || []));
+            cursor = pageData.pagination?.nextCursor || null;
+          }
+        } else {
+          throw new Error("Unable to load catalogue filters");
         }
         if (!cancelled) {
           setProducts((current) => {
@@ -208,6 +221,7 @@ export default function ProductCatalogClient({
           hasHydratedCatalogue.current = true;
         }
       } catch (error) {
+        if (error.name === "AbortError") return;
         console.error("Unable to load catalogue filters:", error);
       } finally {
         if (!cancelled) setIsLoadingMore(false);
@@ -603,9 +617,17 @@ export default function ProductCatalogClient({
               <div className={styles.categoryScroller}>
                 {categoryTree.map((group) => <div key={group.slug} className={styles.categoryBranch}>
                   {group.slug === "all" ? <button type="button" className={`${styles.mainCategoryButton} ${selectedCategory === "all" ? styles.mainCategoryActive : ""}`} onClick={() => handleCategory("all")}><span>{group.label}</span><span className={styles.count}>{group.count}</span></button> : <>
-                  <button type="button" data-category-slug={group.slug} className={`${styles.mainCategoryButton} ${group.active || selectedMainCategory === group.slug || selectedParentSlug === group.slug || (selectedHydrometerChild && group.slug === "hydrometers") ? styles.mainCategoryActive : ""}`} onClick={() => handleMainCategory(group)}>
-                    <span>{group.label}</span><span className={styles.expandIcon}>{expandedMainCategories[group.slug] ? "−" : "+"}</span>
-                  </button>
+                  <div data-category-slug={group.slug} className={`${styles.mainCategoryButton} ${group.active || selectedMainCategory === group.slug || selectedParentSlug === group.slug || (selectedHydrometerChild && group.slug === "hydrometers") ? styles.mainCategoryActive : ""}`}>
+                    <button type="button" className={styles.mainCategoryName} onClick={() => handleMainCategory(group)}>{group.label}</button>
+                    <button
+                      type="button"
+                      className={styles.expandIcon}
+                      aria-label={`${expandedMainCategories[group.slug] ? "Collapse" : "Expand"} ${group.label}`}
+                      onClick={() => handleMainCategory(group)}
+                    >
+                      {((expandedMainCategories[group.slug] !== undefined ? expandedMainCategories[group.slug] : (selectedMainCategory === group.slug || group.active || selectedParentSlug === group.slug || (selectedHydrometerChild && group.slug === "hydrometers")))) ? "−" : "+"}
+                    </button>
+                  </div>
                   {(expandedMainCategories[group.slug] !== undefined ? expandedMainCategories[group.slug] : (selectedMainCategory === group.slug || group.active || selectedParentSlug === group.slug || (selectedHydrometerChild && group.slug === "hydrometers"))) ? <div className={styles.subcategoryList}>
                     {group.children.map((category) => <button key={category.slug} type="button" className={`${styles.subcategoryButton} ${category.slug === selectedCategory ? styles.subcategoryActive : ""}`} onClick={() => handleCategory(category.slug)}><span>{category.label}</span><span>{category.count}</span></button>)}
                     <button type="button" className={styles.viewAllButton} onClick={() => setExpandedMainCategories((current) => ({ ...current, [group.slug]: false }))}>View less</button>

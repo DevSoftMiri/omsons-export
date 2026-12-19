@@ -3,7 +3,7 @@ import StorefrontChrome from "@/components/store/StorefrontChrome";
 import ProductCatalogClient from "@/components/store/ProductCatalogClient";
 import { fetchAllProducts, fetchCategories, fetchNavbar } from "@/lib/storefront";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function ProductsPage() {
   const [products, categories, navbars] = await Promise.all([
@@ -13,7 +13,7 @@ export default async function ProductsPage() {
   ]);
 
   return (
-    <StorefrontChrome>
+    <StorefrontChrome navbars={navbars} categories={categories}>
       <Suspense fallback={null}>
         <ProductCatalogClient
           products={products.products}

@@ -1,13 +1,21 @@
 import ProductDetailClient from "@/components/store/ProductDetailClient";
 import StorefrontChrome from "@/components/store/StorefrontChrome";
 import {
+  fetchCategories,
   fetchCategoryProducts,
+  fetchNavbar,
   fetchProduct,
 } from "@/lib/storefront";
 
 export default async function ProductPage({ params }) {
   const { productSlug } = await params;
-  const product = await fetchProduct(productSlug);
+  // The chrome needs the navbar either way, so fetch it alongside the product
+  // instead of letting the client request it after hydration.
+  const [product, categories, navbars] = await Promise.all([
+    fetchProduct(productSlug),
+    fetchCategories(),
+    fetchNavbar(),
+  ]);
 
   if (!product) {
     return <main style={styles.empty}>Product not found.</main>;
@@ -23,7 +31,7 @@ export default async function ProductPage({ params }) {
     : [];
 
   return (
-    <StorefrontChrome>
+    <StorefrontChrome navbars={navbars} categories={categories}>
       <ProductDetailClient product={product} relatedProducts={relatedProducts} />
     </StorefrontChrome>
   );

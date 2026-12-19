@@ -9,7 +9,7 @@ import { appRoutes } from "@/lib/routes";
 import styles from "./StorefrontChrome.module.css";
 import Footer from "@/components/landing/Footer";
 
-export default function StorefrontChrome({ children, wide = false }) {
+export default function StorefrontChrome({ children, wide = false, navbars = [], categories = [] }) {
   const [isCompact, setIsCompact] = useState(false);
 
   useEffect(() => {
@@ -82,7 +82,7 @@ export default function StorefrontChrome({ children, wide = false }) {
         </div>
       </header>
 
-      <HomeNavbar compact={isCompact} hideGlassUtility />
+      <HomeNavbar compact={isCompact} hideGlassUtility navbars={navbars} categories={categories} />
 
       <main className={styles.main}>
         <div className={`${styles.container} ${wide ? styles.wideContainer : ""}`}>{children}</div>

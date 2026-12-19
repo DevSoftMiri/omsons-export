@@ -1,10 +1,16 @@
 const asyncHandler = require("../utils/asyncHandler");
 const Navbar = require("../models/Navbar");
 const slugify = require("../utils/slugify");
+const { withCache } = require("../utils/withCache");
 
 const getNavbar = asyncHandler(async (_req, res) => {
-  const navbars = await Navbar.find().sort({ order: 1, createdAt: -1 });
-  res.json({ success: true, navbars });
+  const payload = await withCache("navbar", 60000, async () => {
+    const navbars = await Navbar.find().sort({ order: 1, createdAt: -1 }).lean();
+    return { success: true, navbars };
+  });
+
+  res.set("Cache-Control", "public, max-age=60, s-maxage=120, stale-while-revalidate=300");
+  res.json(payload);
 });
 
 const createNavbarItem = asyncHandler(async (req, res) => {

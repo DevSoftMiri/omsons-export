@@ -8,6 +8,7 @@ const {
   deleteProductRow,
   getAdminProductList,
   getAllProducts,
+  getCatalogueIndex,
   getProductForAdmin,
   getProductsByCategory,
   getProductBySlug,
@@ -28,6 +29,8 @@ router.get("/", getAllProducts);
 router.get("/get-all", getAllProducts);
 router.get("/admin/list", requireAdmin, getAdminProductList);
 router.get("/search", searchProducts);
+// Must stay above "/:productSlug" or the slug route swallows it.
+router.get("/catalogue-index", getCatalogueIndex);
 router.get("/manage/:id", requireAdmin, getProductForAdmin);
 router.post(
   "/upload-image",

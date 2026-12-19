@@ -4,22 +4,33 @@ const Product = require("../models/Product");
 const ProductRow = require("../models/ProductRow");
 const slugify = require("../utils/slugify");
 const { serializeCatalogueProduct } = require("../utils/catalogueProduct");
+const { withCache } = require("../utils/withCache");
 
 const getCategories = asyncHandler(async (_req, res) => {
-  const categories = await Category.find().sort({ sortOrder: 1, createdAt: 1 }).lean();
-  const counts = await Product.aggregate([
-    { $match: { isActive: true } },
-    { $group: { _id: "$categoryId", count: { $sum: 1 } } },
-  ]);
-  const countMap = new Map(counts.map((item) => [String(item._id), item.count]));
+  // The category list and its product counts only change from the admin panel,
+  // but the storefront reads them on every render. The count aggregate was the
+  // expensive half of this request.
+  const payload = await withCache("categories", 60000, async () => {
+    const [categories, counts] = await Promise.all([
+      Category.find().sort({ sortOrder: 1, createdAt: 1 }).lean(),
+      Product.aggregate([
+        { $match: { isActive: true } },
+        { $group: { _id: "$categoryId", count: { $sum: 1 } } },
+      ]),
+    ]);
+    const countMap = new Map(counts.map((item) => [String(item._id), item.count]));
 
-  res.json({
-    success: true,
-    categories: categories.map((category) => ({
-      ...category,
-      productCount: countMap.get(String(category._id)) || 0,
-    })),
+    return {
+      success: true,
+      categories: categories.map((category) => ({
+        ...category,
+        productCount: countMap.get(String(category._id)) || 0,
+      })),
+    };
   });
+
+  res.set("Cache-Control", "public, max-age=60, s-maxage=120, stale-while-revalidate=300");
+  res.json(payload);
 });
 
 const getCatalogueCategories = asyncHandler(async (req, res) => {
@@ -75,6 +86,7 @@ const getCategoryBySlug = asyncHandler(async (req, res) => {
     .lean();
 
   const grouped = groupProductsByCategory(products, rows, [category], serializeCatalogueProduct);
+  res.set("Cache-Control", "public, max-age=60, s-maxage=120, stale-while-revalidate=300");
   res.json({
     success: true,
     category: {

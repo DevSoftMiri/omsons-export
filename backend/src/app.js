@@ -6,6 +6,7 @@ const morgan = require("morgan");
 const apiRoutes = require("./routes");
 const { notFound } = require("./middlewares/notFound.middleware");
 const { errorHandler } = require("./middlewares/error.middleware");
+const { invalidateCache } = require("./utils/withCache");
 
 const app = express();
 
@@ -40,6 +41,17 @@ function healthHandler(_req, res) {
 
 app.get("/health", healthHandler);
 app.get("/api/health", healthHandler);
+
+// Any successful write from the admin panel drops the read caches, so edits
+// show up immediately instead of waiting out the TTL.
+app.use("/api", (req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.on("finish", () => {
+      if (res.statusCode < 400) invalidateCache();
+    });
+  }
+  next();
+});
 
 app.use("/api", apiRoutes);
 app.use(notFound);

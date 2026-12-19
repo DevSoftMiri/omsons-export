@@ -6,6 +6,7 @@ const Product = require("../models/Product");
 const ProductRow = require("../models/ProductRow");
 const slugify = require("../utils/slugify");
 const cloudinary = require("../config/cloudinary");
+const { withCache } = require("../utils/withCache");
 
 const getAllProducts = asyncHandler(async (req, res) => {
   // The storefront must only expose active catalogue entries. Keeping inactive
@@ -578,6 +579,56 @@ function serializeProduct(product, rows = [], category = null) {
   };
 }
 
+/**
+ * The whole active catalogue in one response.
+ *
+ * The storefront filters and searches on the client, which previously meant
+ * walking the cursor-paginated /products endpoint ~16 times in sequence. This
+ * serves the same data in a single cached request.
+ */
+const getCatalogueIndex = asyncHandler(async (_req, res) => {
+  const payload = await withCache("catalogue-index", 60000, async () => {
+    const products = await Product.find({ isActive: true })
+      .select(
+        "name slug parentCategory subcategory variantCount capacity material standards sterility imageUrl galleryImages technicalTags categoryId sortOrder"
+      )
+      .populate({ path: "categoryId", select: "name slug tableColumns" })
+      .sort({ _id: 1 })
+      .lean();
+
+    const rows = await ProductRow.find({
+      productId: { $in: products.map((product) => product._id) },
+      isActive: true,
+    })
+      .select("productId values sortOrder")
+      .sort({ sortOrder: 1 })
+      .lean();
+
+    const rowsByProduct = rows.reduce((map, row) => {
+      const key = String(row.productId);
+      if (!map[key]) map[key] = [];
+      map[key].push({ _id: row._id, sortOrder: row.sortOrder || 0, values: row.values || {} });
+      return map;
+    }, {});
+
+    const serialized = products.map((product) => {
+      const card = serializeProductCard(product);
+      card.rows = rowsByProduct[String(product._id)] || [];
+      card.rowCount = card.rows.length || card.variantCount || 0;
+      return card;
+    });
+
+    return {
+      success: true,
+      products: serialized,
+      pagination: { limit: serialized.length, total: serialized.length, hasMore: false, nextCursor: null },
+    };
+  });
+
+  res.set("Cache-Control", "public, max-age=60, s-maxage=120, stale-while-revalidate=300");
+  res.json(payload);
+});
+
 function serializeProductCard(product) {
   const category = product.categoryId
     ? { _id: product.categoryId._id, name: product.categoryId.name, slug: product.categoryId.slug, tableColumns: product.categoryId.tableColumns || [] }
@@ -932,6 +983,7 @@ module.exports = {
   getAdminProductList,
   deleteProductRow,
   getAllProducts,
+  getCatalogueIndex,
   getProductBySlug,
   getProductForAdmin,
   getProductsByCategory,

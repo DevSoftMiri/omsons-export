@@ -23,4 +23,9 @@ const categorySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// Storefront reads are slug lookups and ordered active listings; without these
+// every category page did a full collection scan.
+categorySchema.index({ slug: 1, isActive: 1 });
+categorySchema.index({ isActive: 1, sortOrder: 1, createdAt: 1 });
+
 module.exports = mongoose.models.Category || mongoose.model("Category", categorySchema);

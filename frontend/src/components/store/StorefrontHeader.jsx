@@ -7,7 +7,7 @@ import HomeNavbar from "@/components/landing/HomeNavbar";
 import { appRoutes } from "@/lib/routes";
 import styles from "./StorefrontChrome.module.css";
 
-export default function StorefrontHeader() {
+export default function StorefrontHeader({ navbars = [], categories = [] }) {
   const [isCompact, setIsCompact] = useState(false);
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function StorefrontHeader() {
         </div>
       </div>
       </header>
-      <HomeNavbar compact={isCompact} hideGlassUtility />
+      <HomeNavbar compact={isCompact} hideGlassUtility navbars={navbars} categories={categories} />
     </>
   );
 }

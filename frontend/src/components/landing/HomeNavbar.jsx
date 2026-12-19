@@ -4,6 +4,7 @@ import Link from "@/components/store/CategoryNavigationLink";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { appRoutes } from "@/lib/routes";
+import { applyCategorySlugAlias } from "@/lib/categoryAliases";
 import { getNavbarPreviewData, omsonsNavbarPreset } from "@/lib/navbarPreset";
 import styles from "./LandingPage.module.css";
 
@@ -102,12 +103,25 @@ const categoryVisuals = {
   },
 };
 
-export default function HomeNavbar({ compact = false, hideGlassUtility = false }) {
+export default function HomeNavbar({
+  compact = false,
+  hideGlassUtility = false,
+  navbars = [],
+  categories = [],
+}) {
   const router = useRouter();
   const pathname = usePathname();
+  const hasServerData = Array.isArray(categories) && categories.length > 0;
   const [hasMounted, setHasMounted] = useState(false);
-  const [items, setItems] = useState(() => getNavbarPreviewData(omsonsNavbarPreset));
-  const [categorySlugs, setCategorySlugs] = useState({});
+  const [items, setItems] = useState(() =>
+    getNavbarPreviewData(pickNavbarSource(navbars))
+  );
+  // Server-rendered pages pass the category list down, so the slug map is
+  // correct on the first paint. Without it every menu link fell back to its
+  // raw preset slug until a client fetch landed.
+  const [categorySlugs, setCategorySlugs] = useState(() =>
+    hasServerData ? buildCategorySlugMap(categories) : {}
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(() => omsonsNavbarPreset[0]?.slug || "");
   const [openDesktopMenu, setOpenDesktopMenu] = useState("");
@@ -133,6 +147,11 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
   }, []);
 
   useEffect(() => {
+    // Everything below is the fallback for callers that render the navbar
+    // without server data (the landing page). When props are present the data
+    // is already correct and another round trip would only add latency.
+    if (hasServerData) return undefined;
+
     let active = true;
 
     async function loadNavbar() {
@@ -155,14 +174,7 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
         if (active) {
           // Keep the workbook-driven header visible until the new preset is imported
           // into the navbar collection from Header Management.
-          const requiredExcelHeaders = omsonsNavbarPreset.map((item) => item.slug);
-          const hasExcelHeaders = requiredExcelHeaders.every((slug) =>
-            data.navbars.some((item) => item.slug === slug)
-          );
-          const sourceNavbars = hasExcelHeaders
-            ? data.navbars
-            : omsonsNavbarPreset;
-          const nextItems = getNavbarPreviewData(sourceNavbars);
+          const nextItems = getNavbarPreviewData(pickNavbarSource(data.navbars));
           setItems(nextItems);
           setMobileExpanded(nextItems[0]?.slug || "");
         }
@@ -176,7 +188,7 @@ export default function HomeNavbar({ compact = false, hideGlassUtility = false }
     return () => {
       active = false;
     };
-  }, []);
+  }, [hasServerData]);
 
   function toggleMobileItem(slug) {
     setMobileExpanded((current) => (current === slug ? "" : slug));
@@ -449,6 +461,20 @@ function buildFallbackVisual(item) {
   };
 }
 
+/**
+ * The workbook preset stays authoritative until every one of its top-level
+ * groups exists in the navbar collection. This mirrors the check the fallback
+ * fetch already made, so both paths pick the same source.
+ */
+function pickNavbarSource(navbars) {
+  if (!Array.isArray(navbars) || !navbars.length) return omsonsNavbarPreset;
+  const required = omsonsNavbarPreset.map((item) => item.slug);
+  const hasExcelHeaders = required.every((slug) =>
+    navbars.some((item) => item.slug === slug)
+  );
+  return hasExcelHeaders ? navbars : omsonsNavbarPreset;
+}
+
 function normalizeCategoryValue(value) {
   return String(value || "")
     .toLowerCase()
@@ -478,7 +504,11 @@ function buildCategorySlugMap(categories) {
 function resolveCategorySlug(value, categorySlugs, parentSlug = "") {
   const key = normalizeCategoryValue(value);
   const parentKey = normalizeCategoryValue(parentSlug);
-  return categorySlugs[`${parentKey}::${key}`] || categorySlugs[key] || (key ? value : "");
+  const matched = categorySlugs[`${parentKey}::${key}`] || categorySlugs[key];
+  if (matched) return matched;
+  // No category matched by name: fall back to the menu's own slug, corrected
+  // for the handful of known naming differences.
+  return key ? applyCategorySlugAlias(key) : "";
 }
 
 function resolveTopLevelSlug(item, categorySlugs) {

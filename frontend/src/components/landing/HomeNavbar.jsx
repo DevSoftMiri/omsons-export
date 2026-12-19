@@ -227,7 +227,7 @@ export default function HomeNavbar({
           {!hideGlassUtility ? <div className={styles.glassUtilityNav}>
             <div className={styles.glassPrimaryLinks}>
               <Link href="#">Knowledge Hub</Link>
-              <Link href="#">About Us</Link>
+              <Link href="/about">About Us</Link>
               <Link href="#">News &amp; Events</Link>
               <Link href="/under-development">Careers</Link>
               <Link href="/under-development">Contact Us</Link>

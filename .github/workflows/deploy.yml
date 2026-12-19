@@ -79,6 +79,11 @@ jobs:
   deploy-backend:
     name: Deploy and restart Express backend
     runs-on: ubuntu-latest
+    # Runs after the frontend rather than alongside it. Both jobs open several
+    # SSH connections in quick succession, and that burst from one runner is
+    # what trips the server's brute-force protection and leaves port 22
+    # dropping packets ("Operation timed out").
+    needs: deploy-frontend
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

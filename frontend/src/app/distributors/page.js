@@ -40,7 +40,43 @@ export default function DistributorsPage() {
 }
 
 function FeatureIcon({ type }) { const paths={qr:<><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM18 18h2M14 20h2M20 14v2"/></>,factory:<><path d="M3 21V10l7-4v5l5-3v5l6-3v11"/><path d="M3 21h18M7 16h2M12 16h2M17 16h2"/></>,flask:<><path d="M9 3h6M10 3v7L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l-6-10V3"/><path d="M7 16h10"/></>,standard:<><circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/></>,thermometer:<><path d="M12 4v11"/><circle cx="12" cy="18" r="3"/><path d="M9 18a3 3 0 1 0 6 0M12 4a2 2 0 0 1 2 2v8"/></>,growth:<><path d="M4 19l6-6 4 4 6-8"/><path d="M15 9h5v5"/></>}; return <span className={styles.cardIcon}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type]}</svg></span>; }
-function Stat({ value, suffix = "", label }) { const [current, setCurrent] = useState(0); const ref = React.useRef(null); React.useEffect(() => { const node = ref.current; if (!node) return undefined; const observer = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) return; const start = performance.now(); const duration = 1200; const tick = (now) => { const progress = Math.min((now - start) / duration, 1); setCurrent(Math.round(value * (1 - Math.pow(1 - progress, 3)))); if (progress < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); observer.disconnect(); }, { threshold: 0.35 }); observer.observe(node); return () => observer.disconnect(); }, [value]); return <div ref={ref}><b>{current.toLocaleString()}{suffix}</b><span>{label}</span></div>; }
+function Stat({ value, suffix = "", label }) {
+  const [current, setCurrent] = useState(0);
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const node = ref.current;
+    if (!node) return undefined;
+    let done = false;
+    let frame = 0;
+    const run = () => {
+      if (done) return;
+      done = true;
+      if (typeof window === "undefined" || typeof requestAnimationFrame !== "function"
+        || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setCurrent(value); return; }
+      const start = performance.now();
+      const duration = 1200;
+      const tick = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        setCurrent(Math.round(value * (1 - Math.pow(1 - progress, 3))));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    let observer;
+    if (typeof IntersectionObserver === "function") {
+      observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting || entry.intersectionRatio > 0)) return;
+        run();
+        observer.disconnect();
+      }, { threshold: [0, 0.25], rootMargin: "0px 0px -8% 0px" });
+      observer.observe(node);
+    }
+    // Safety net: never leave the number stuck at 0 if the observer never fires.
+    const fallback = setTimeout(run, 2500);
+    return () => { clearTimeout(fallback); cancelAnimationFrame(frame); observer?.disconnect(); };
+  }, [value]);
+  return <div ref={ref}><b>{current.toLocaleString()}{suffix}</b><span>{label}</span></div>;
+}
 function SectionHeading({ eyebrow, title, text }) { return <div className={styles.sectionHeading}><span className={styles.kicker}>{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</div>; }
 function FormStep({ title, children }) { return <div><h3 className={styles.formTitle}>{title}</h3>{children}</div>; }
 function Field({ label, children, full }) { return <label className={`${styles.field} ${full ? styles.full : ""}`}><span>{label}</span>{children}</label>; }

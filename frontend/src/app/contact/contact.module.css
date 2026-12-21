@@ -171,3 +171,363 @@
 @media(max-width:900px){.contactHero{min-height:0;padding:36px 0}.contactHeroGrid{width:90%;grid-template-columns:1fr;gap:30px}.contactHeroCopy h1{white-space:normal;font-size:clamp(32px,6vw,48px)}.contactHeroPhoto{max-height:420px}.quickActions{width:90%;gap:12px}.quickActions a{padding:14px;gap:8px}.quickActions svg{width:24px}}
 @media(max-width:600px){.quickActions{grid-template-columns:1fr}.contactHeroActions{gap:16px}.contactHeroCopy h1{margin:14px 0 18px}.contactHeroPhoto{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.quickActions a,.enquiryButton{transition:none}.fade{animation:none}}
+
+/* ---------- mobile responsive refinements ---------- */
+
+@media (max-width: 900px) {
+  /* the hero headline must never be forced onto one line on a narrow screen */
+  .contactHeroCopy h1 { white-space: normal }
+  .enquiryTopics { border-radius: 20px 20px 0 0 }
+}
+
+@media (max-width: 600px) {
+  .contactHero { padding: 24px 0 }
+  .contactHeroGrid { width: calc(100% - 28px); gap: 24px }
+  .contactHeroCopy h1 { font-size: clamp(27px, 8.4vw, 38px); line-height: 1.14 }
+  .contactHeroCopy p { font-size: 15px }
+  .contactHeroActions { margin-top: 22px }
+  .enquiryButton { width: 100%; padding: 14px 20px }
+  .quickActions { width: calc(100% - 28px) }
+  .quickActions a { justify-content: flex-start; min-height: 52px; font-size: 13.5px }
+
+  .enquiryTopics { padding: 24px 0 8px; background: linear-gradient(to bottom, #066bb5 0, #066bb5 96px, #fff 96px, #fff 100%) }
+  .enquiryTopicGrid { width: calc(100% - 28px); gap: 14px }
+  .enquiryTopicCard { padding: 20px }
+  .enquiryTopicCard h2 { font-size: 18px; margin-top: 14px }
+  .enquiryTopicCard p { font-size: 15px }
+  .enquiryTopicIcon { width: 44px; height: 44px; border-radius: 13px }
+
+  .section { padding-top: 48px }
+  .section:has(.formLayout) { padding: 44px 16px 56px }
+  .section:has(.formLayout) .formCard h3 { font-size: 24px }
+  .formCard { padding: 22px 18px; border-radius: 18px }
+  .formSub { font-size: 14px; margin-bottom: 20px }
+  .formGrid { gap: 16px }
+  .field input, .field select, .field textarea { min-height: 46px; font-size: 16px }
+  .field textarea { min-height: 120px }
+  .formEnd { align-items: stretch; flex-direction: column; gap: 12px; margin-top: 20px; padding-top: 18px }
+  .formEnd .submit { width: 100%; justify-content: center; text-align: center }
+  .box { padding: 22px 18px; border-radius: 18px }
+  .contactLine { padding-left: 42px }
+
+  .sectionHead h2 { font-size: 26px }
+  .sectionHead p { font-size: 15px }
+  .department { padding: 22px 18px }
+  .map, .map iframe { min-height: 280px }
+  .office { padding: 22px 18px; border-radius: 18px }
+  .office h3 { font-size: 20px }
+  .officeActions a, .officeActions button { flex: 1 1 auto; justify-content: center }
+
+  .section:has(.faq) { padding-top: 52px }
+  .section:has(.faq) .faq summary { padding: 18px 44px 18px 18px; font-size: 15px }
+  .section:has(.faq) .faq summary::after { right: 16px }
+  .section:has(.faq) .faq p { padding: 0 44px 18px 18px; font-size: 14px }
+}
+
+/* Small phones. */
+@media (max-width: 400px) {
+  .contactHeroCopy h1 { font-size: 26px }
+  .emailLink { font-size: 13.5px }
+  .emailLink svg { width: 20px; height: 20px }
+  .productChoices label { font-size: 12px; padding: 8px 11px }
+  .copyToast { width: max-content; max-width: calc(100% - 24px); font-size: 13px }
+}
+
+/* ===========================================================================
+   Mobile pass — breakpoints at 1024 / 768 / 480 px, checked at 375, 390, 430.
+   Desktop above 1024 px is untouched: every rule below sits in a max-width
+   query. Content, order, colours and type are unchanged.
+   =========================================================================== */
+
+@media (max-width: 1024px) {
+  /* anchor jumps (#form) must clear the fixed site chrome */
+  .section,
+  .page [id] {
+    scroll-margin-top: 120px;
+  }
+
+  .contactHeroPhoto {
+    width: 100%;
+    max-height: none;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .map iframe,
+  .enquiryTopicCard,
+  .formCard,
+  .box,
+  .department,
+  .office {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrap,
+  .contactHeroGrid,
+  .quickActions,
+  .enquiryTopicGrid {
+    width: calc(100% - 20px);
+  }
+
+  /* 8 topic cards, two to a row */
+  .enquiryTopicGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .enquiryTopicCard {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 18px 16px;
+  }
+
+  .enquiryTopicCard h2 {
+    margin: 12px 0 4px;
+    font-size: 16px;
+  }
+
+  .enquiryTopicCard p {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .enquiryTopicIcon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .enquiryTopicIcon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* the map fills its container instead of sitting small on the left */
+  .offices {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* .map is a centring grid on desktop, so the iframe keeps its own intrinsic
+     size once the min-height is lifted. Block layout plus an absolutely
+     positioned iframe makes it fill: a percentage height would not resolve
+     against a height that comes from aspect-ratio. */
+  .map {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 18px;
+  }
+
+  .map iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 0;
+  }
+
+  .officeActions a,
+  .officeActions button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 50px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  /* two departments to a row while the addresses still fit */
+  .departments {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .department a {
+    overflow-wrap: anywhere;
+  }
+
+  /* comfortable tap targets throughout */
+  .faq details {
+    min-height: 56px;
+  }
+
+  .faq summary,
+  .section:has(.faq) .faq summary {
+    min-height: 56px;
+    box-sizing: border-box;
+  }
+
+  .contactLine span,
+  .box a,
+  .contactLine a {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  .contactHeroCopy h1 {
+    font-size: clamp(27px, 8.4vw, 36px);
+  }
+
+  .contactHeroActions {
+    gap: 14px;
+  }
+
+  /* full-width primary action */
+  .enquiryButton {
+    width: 100%;
+    min-height: 54px;
+    padding: 0 20px;
+  }
+
+  .officeStatus {
+    margin-top: 18px;
+    line-height: 1.4;
+  }
+
+  .quickActions a {
+    min-height: 50px;
+  }
+
+  .enquiryTopicCard {
+    padding: 16px 14px;
+  }
+
+  .enquiryTopicCard h2 {
+    font-size: 15px;
+  }
+
+  /* short fields stay paired: name + company, email + country */
+  .formGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .field.full,
+  .productChoices,
+  .consent {
+    grid-column: 1 / -1;
+  }
+
+  .field > span {
+    font-size: 12.5px;
+  }
+
+  .field input,
+  .field select {
+    min-height: 54px;
+  }
+
+  /* 16px keeps iOS from zooming the page when a field is focused */
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 16px;
+  }
+
+  .field textarea {
+    min-height: 130px;
+  }
+
+  .productChoices label {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .consent {
+    min-height: 44px;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 13.5px;
+  }
+
+  .consent input {
+    width: 20px;
+    height: 20px;
+    margin-top: 0;
+  }
+
+  .formEnd .submit,
+  .submit {
+    width: 100%;
+    min-height: 56px;
+    font-size: 16px;
+  }
+
+  /* contact rows stay compact and never push an address off the edge */
+  .box h3 {
+    margin-bottom: 14px;
+  }
+
+  .contactLine {
+    min-height: 46px;
+    padding: 12px 0 12px 42px;
+  }
+
+  .contactLine span {
+    font-size: 13.5px;
+  }
+
+  /* one department per row once two columns would squeeze the addresses */
+  .departments {
+    grid-template-columns: 1fr;
+  }
+
+  .department {
+    min-height: 0;
+    padding: 18px 16px;
+  }
+
+  .department p {
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+
+  .department a {
+    display: inline-block;
+    min-height: 24px;
+    word-break: break-all;
+    font-size: 13.5px;
+  }
+
+  .office {
+    padding: 20px 16px;
+  }
+
+  .office p {
+    font-size: 15px;
+  }
+
+  .officeActions {
+    gap: 10px;
+  }
+
+  .section:has(.faq) .faq summary {
+    padding: 16px 44px 16px 16px;
+    font-size: 15px;
+  }
+
+  .section:has(.faq) .faq p {
+    padding: 0 44px 16px 16px;
+    font-size: 15px;
+  }
+}
+
+/* Very small phones: pairs would squeeze, so everything goes single file. */
+@media (max-width: 359px) {
+  .enquiryTopicGrid,
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}

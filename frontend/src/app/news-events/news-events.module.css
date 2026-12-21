@@ -35,3 +35,480 @@
 @media(min-width:901px){.meetingForm{padding-top:26px;padding-bottom:28px}.formFields{gap:14px 22px}.meetingForm fieldset{margin-top:18px}.modalFooter{margin-top:20px;padding-top:18px}}
 .meetingModal{max-height:none}.meetingForm{overflow:visible;padding:24px 34px}.modalHeader{padding:20px 34px 18px}.modalHeader h2{font-size:clamp(22px,2.1vw,28px);margin:7px 0 4px}.modalHeader p{font-size:14px}.modalProgress{margin-top:16px}.formFields{gap:10px 18px}.meetingForm label,.meetingForm legend{font-size:13px;gap:5px}.meetingForm input,.meetingForm select,.meetingForm textarea{padding:9px 12px;min-height:38px;font-size:14px}.meetingForm fieldset{margin-top:14px}.choiceRow{gap:6px;margin-top:7px}.choiceRow label{padding:7px 10px;font-size:12px}.meetingForm>label{margin-bottom:12px}.meetingForm textarea{min-height:88px}.modalFooter{margin-top:16px;padding-top:14px;font-size:12px}.modalFooter .primaryButton,.modalFooter .outlineButton{padding:9px 16px;font-size:13px}
 @media(max-width:650px){.meetingForm{padding:20px 22px}.modalHeader{padding:20px 22px 18px}.meetingModal{max-height:none;overflow:hidden}}
+
+/* ---------- mobile responsive refinements ---------- */
+
+@media (max-width: 900px) {
+  /* never force the hero headline onto a single line on a narrow screen */
+  .hero h1 { white-space: normal }
+}
+
+@media (max-width: 650px) {
+  .hero { padding: 28px 0 96px }
+  .hero h1 { font-size: clamp(28px, 8.4vw, 38px); margin: 12px 0 12px }
+  .hero p { font-size: 15px }
+  .hero:after { right: -190px; top: -220px; width: 420px; height: 420px; border-width: 64px }
+
+  .nextInfo { padding: 22px 18px }
+  .nextInfo h2 { font-size: 24px; margin: 12px 0 10px }
+  .nextInfo p { font-size: 15px; margin-bottom: 18px }
+  .facts div { padding: 12px }
+  .count { flex-wrap: wrap; gap: 8px }
+  .count div { flex: 1 1 60px; min-width: 0 }
+  .count b { font-size: 21px }
+  .nextInfo .primaryButton, .nextInfo .outlineButton { width: 100% }
+
+  .section { padding-top: 48px }
+  .sectionHeader h2 { font-size: 25px }
+  .sectionHeader p { font-size: 15px }
+  .eventTabs button { padding: 8px 13px; font-size: 14px }
+  .event { gap: 14px; padding: 16px 16px }
+  .date b { font-size: 24px }
+  .event h3 { font-size: 18px; margin: 6px 0 }
+  .meta { gap: 8px 14px; font-size: 13px }
+  .filters { gap: 8px; margin-bottom: 20px }
+  .filter, .newsroomSection .filter { padding: 9px 14px; font-size: 14px }
+
+  .newsText { padding: 18px }
+  .newsText h3 { font-size: 18px }
+  .newsroomSection .newsCard:not(.lead):not(.imageStory) { height: auto }
+  .newsroomSection .newsCard:not(.lead):not(.imageStory) .newsImage { height: 170px }
+
+  .subscribe { margin: 48px 0 32px; padding: 26px 20px; gap: 20px; border-radius: 20px }
+  .subscribe h2 { font-size: 24px }
+  .subscribe p { font-size: 15px }
+  .subscribe form { width: 100% }
+  .subscribe .emailRow { flex-wrap: wrap; border-radius: 18px; padding: 8px }
+  .subscribe .emailRow input { flex: 1 1 100%; padding: 10px 12px }
+  .subscribe .lightButton { flex: 1 1 100%; border-radius: 999px }
+
+  /* article pages */
+  .articleBand { padding: 24px 0 40px }
+  .articleBand h1 { font-size: clamp(26px, 7.8vw, 36px) }
+  .articleBand p { font-size: 16px }
+  .articleMeta { flex-wrap: wrap; gap: 8px }
+  .articleLayout { padding: 28px 0 56px }
+  .articleBody > img { height: 200px; margin-bottom: 22px }
+  .articleBody p { font-size: 16px }
+  .articleBody h2 { margin: 28px 0 10px; font-size: 22px }
+  .backLink { margin-bottom: 20px }
+}
+
+/* Small phones. */
+@media (max-width: 400px) {
+  .hero h1 { font-size: 27px }
+  .event { grid-template-columns: 58px minmax(0, 1fr) }
+  .date b { font-size: 21px }
+  .galleryTile b { font-size: 15px }
+  .pill { font-size: 10px }
+}
+
+/* ===========================================================================
+   Mobile layout pass — matches the approved phone design.
+   Everything sits in a max-width query, so the desktop page is unchanged.
+   Content, order and colours are untouched.
+   =========================================================================== */
+
+@media (max-width: 700px) {
+  /* --- hero: headline, copy and the trade-show photo all sit in the blue
+         band, with the white "Next exhibition" card starting below it --- */
+  .hero { padding: 30px 0 266px }
+  .hero h1 { font-size: clamp(27px, 7.8vw, 36px) }
+
+  .nextEvent {
+    display: block;
+    margin-top: -244px;
+    border-radius: 20px;
+  }
+
+  .nextImage,
+  .nextImage img { height: 228px; min-height: 228px }
+
+  .nextInfo { padding: 20px 18px 22px }
+
+  /* Dates / Venue / Stand as three compact boxes on one row */
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .facts div { padding: 10px 8px; border-radius: 10px }
+  .facts small { font-size: 9.5px; letter-spacing: .06em }
+  .facts b { margin-top: 4px; font-size: 11.5px; line-height: 1.3 }
+
+  /* countdown as three equal boxes */
+  .count {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .count div { min-width: 0; padding: 10px 6px }
+  .count b { font-size: 21px }
+  .count small { font-size: 9.5px }
+
+  .nextInfo .primaryButton { width: 100%; min-height: 48px }
+
+  /* --- upcoming events: filter pills on one row, compact cards --- */
+  .sectionHeader .outlineButton { width: 100%; min-height: 46px }
+
+  .eventTabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .eventTabs::-webkit-scrollbar { display: none }
+  .eventTabs button { flex: none; white-space: nowrap }
+
+  .event {
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 12px 14px;
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .date { align-self: start; padding: 9px 4px; border-radius: 12px }
+  .date b { font-size: 22px }
+  .date span { margin-top: 4px; font-size: 9.5px }
+  .event h3 { margin: 6px 0 6px; font-size: 16px; line-height: 1.3 }
+  .meta { gap: 5px 12px; font-size: 12.5px }
+
+  /* Book a meeting / Add to calendar as two equal buttons */
+  .eventActions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .eventActions .smallButton,
+  .calendarButton {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+
+  /* --- latest news: featured full width, the rest two to a row --- */
+  .newsroomSection .newsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .newsroomSection .newsCard { border-radius: 14px }
+
+  .newsroomSection .newsCard.lead {
+    grid-column: 1 / -1;
+    display: flex;
+    height: auto;
+    min-height: 0;
+  }
+
+  .newsroomSection .newsCard.lead .newsImage { height: 206px; min-height: 0 }
+  .newsroomSection .newsCard.lead .newsText { padding: 18px 16px }
+  .newsroomSection .newsCard.lead .newsText h3 { font-size: 19px }
+
+  /* the two overlay cards read as ordinary cards at this size */
+  .newsroomSection .newsCard.imageStory {
+    position: static;
+    display: flex;
+    height: auto;
+    min-height: 0;
+  }
+
+  .newsroomSection .newsCard.imageStory::after { display: none }
+
+  .newsroomSection .newsCard.imageStory .newsText {
+    position: static;
+    padding: 12px 14px 14px;
+    color: #10254b;
+    background: #fff;
+  }
+
+  .newsroomSection .newsCard.imageStory .newsText h3 { color: #10254b }
+  .newsroomSection .newsCard.imageStory .newsText p { color: #52657e }
+  .newsroomSection .newsCard.imageStory .newsMeta { color: #52657e }
+  .newsroomSection .newsCard.imageStory .readMore { color: #1572b6 }
+
+  .newsroomSection .newsCard.imageStory .newsMeta span:last-child {
+    position: static;
+    right: auto;
+    bottom: auto;
+  }
+
+  .newsroomSection .newsCard:not(.lead) { height: auto; min-height: 0 }
+
+  .newsroomSection .newsCard:not(.lead) .newsImage,
+  .newsroomSection .newsCard.imageStory .newsImage {
+    height: 112px;
+    min-height: 0;
+    flex: none;
+  }
+
+  .newsroomSection .newsCard:not(.lead) .newsText,
+  .newsroomSection .newsCard.imageStory .newsText {
+    padding: 12px 14px 14px;
+  }
+
+  .newsroomSection .newsCard:not(.lead) .newsMeta,
+  .newsroomSection .newsCard.imageStory .newsMeta {
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 8px;
+    font-size: 10.5px;
+    white-space: normal;
+  }
+
+  .newsroomSection .newsCard:not(.lead) .newsMeta span:last-child,
+  .newsroomSection .newsCard.imageStory .newsMeta span:last-child {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .newsroomSection .newsCard:not(.lead) .newsText h3,
+  .newsroomSection .newsCard.imageStory .newsText h3 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    line-height: 1.3;
+  }
+
+  .newsroomSection .newsCard:not(.lead) .newsText p,
+  .newsroomSection .newsCard.imageStory .newsText p {
+    margin-bottom: 10px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .newsroomSection .readMore { font-size: 12.5px }
+
+  /* --- past events: wide tile on top, four tiles two to a row --- */
+  .gallery { gap: 10px }
+  .newsroomSection ~ .section .gallery { grid-template-rows: 170px 140px 140px }
+  .galleryTile span { left: 12px; right: 12px; bottom: 12px }
+  .galleryTile b { font-size: 13px }
+  .galleryTile small { font-size: 11px }
+  .newsroomSection ~ .section .galleryTile:first-child b { font-size: 16px }
+
+  /* --- newsletter, then straight into the footer --- */
+  .subscribe { margin: 36px 0 4px }
+  .subscribe label { font-size: 11.5px }
+}
+
+/* ---------- mobile: latest news as an auto-advancing card slider ----------
+   One row of equal-height cards that scrolls sideways, snaps per card and
+   advances on its own. Swiping still works; the page itself never grows. */
+
+@media (max-width: 700px) {
+  .newsroomSection .newsGrid {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    /* full-bleed track so cards can run to both edges of the screen */
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 4px 16px 12px;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .newsroomSection .newsGrid::-webkit-scrollbar { display: none }
+
+  /* every card is the same shape, so the row reads as one band */
+  .newsroomSection .newsGrid .newsCard,
+  .newsroomSection .newsGrid .newsCard.lead,
+  .newsroomSection .newsGrid .newsCard.imageStory,
+  .newsroomSection .newsGrid .newsCard:not(.lead):not(.imageStory) {
+    flex: 0 0 min(78%, 300px);
+    grid-column: auto;
+    height: auto !important;
+    min-height: 0 !important;
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: start;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+
+  .newsroomSection .newsGrid .newsCard .newsImage,
+  .newsroomSection .newsGrid .newsCard.lead .newsImage,
+  .newsroomSection .newsGrid .newsCard.imageStory .newsImage {
+    height: 152px !important;
+    min-height: 0 !important;
+    flex: none;
+  }
+
+  .newsroomSection .newsGrid .newsText {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 14px 16px 16px !important;
+  }
+
+  .newsroomSection .newsGrid .newsText h3 {
+    margin: 0 0 8px !important;
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+  }
+
+  .newsroomSection .newsGrid .newsText p {
+    margin: 0 0 14px !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+
+  .newsroomSection .newsGrid .newsMeta {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+
+  .newsroomSection .newsGrid .newsMeta span:last-child {
+    position: static;
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .newsroomSection .newsGrid .readMore { margin-top: auto }
+
+  /* the card the slider has brought into view lifts slightly */
+  .newsroomSection .newsGrid .newsCard:active { transform: scale(.985) }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .newsroomSection .newsGrid { scroll-behavior: auto }
+  .newsroomSection .newsGrid .newsCard { transition: none }
+}
+
+/* ---------- mobile slider: every card the same height ----------
+   The track stretches its items, and the title and summary are clamped to a
+   fixed number of lines, so the cards line up whatever the copy length and
+   nothing spills past the card edge. */
+
+@media (max-width: 700px) {
+  .newsroomSection .newsGrid .newsCard,
+  .newsroomSection .newsGrid .newsCard.lead,
+  .newsroomSection .newsGrid .newsCard.imageStory {
+    align-self: stretch;
+  }
+
+  .newsroomSection .newsGrid .newsText h3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .newsroomSection .newsGrid .newsText p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: none;
+  }
+}
+
+/* ---------- desktop: plain news cards, stated once and completely ----------
+   These cards pick up rules from a long stack of earlier overrides, which is
+   how the image came to escape its box and sit under the text. This block
+   states the whole card from scratch at a specificity above all of them, so
+   the image is clipped to a fixed band and the copy sits below it. Scoped to
+   701 px and up so the mobile slider is untouched. */
+
+@media (min-width: 701px) {
+  .newsroomSection .newsGrid .newsCard:not(.lead):not(.imageStory) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 300px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .newsroomSection .newsGrid .newsCard:not(.lead):not(.imageStory) .newsImage {
+    position: relative;
+    z-index: 0;
+    flex: none;
+    height: 150px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .newsroomSection .newsGrid .newsCard:not(.lead):not(.imageStory) .newsImage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .newsroomSection .newsGrid .newsCard:not(.lead):not(.imageStory) .newsText {
+    position: static;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 16px 22px 18px;
+    color: #10254b;
+    background: #fff;
+  }
+
+  .newsroomSection .newsGrid .newsCard:not(.lead):not(.imageStory) .newsMeta {
+    position: static;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #52657e;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .newsroomSection .newsGrid .newsCard:not(.lead):not(.imageStory) .newsMeta span:last-child {
+    position: static;
+    right: auto;
+    bottom: auto;
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .newsroomSection .newsGrid .newsCard:not(.lead):not(.imageStory) .newsText h3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 8px;
+    color: #10254b;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+
+  .newsroomSection .newsGrid .newsCard:not(.lead):not(.imageStory) .newsText p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: none;
+    margin: 0 0 12px;
+    color: #52657e;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .newsroomSection .newsGrid .newsCard:not(.lead):not(.imageStory) .readMore {
+    margin-top: auto;
+    color: #1572b6;
+  }
+}

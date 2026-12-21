@@ -1,8 +1,9 @@
  "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import StorefrontChrome from "@/components/store/StorefrontChrome";
+import usePinnedToc from "@/lib/usePinnedToc";
 import styles from "./privacy-policy.module.css";
 import zoom from "./privacy-policy-zoom.module.css";
 import finalSizing from "./privacy-policy-final.module.css";
@@ -34,6 +35,13 @@ function Icon({ type }) {
 
 export default function PrivacyPolicyPage() {
   const [activeSection, setActiveSection] = useState("who-we-are");
+  // On a phone the table of contents is pinned under the header, so it starts
+  // collapsed; on a desktop it stays open beside the text as before.
+  const tocRef = useRef(null);
+  const pageRef = useRef(null);
+  const isNarrow = () => window.matchMedia("(max-width: 760px)").matches;
+
+  usePinnedToc(tocRef, pageRef);
 
   useEffect(() => {
     const sectionElements = sections
@@ -85,13 +93,13 @@ export default function PrivacyPolicyPage() {
     return () => observer.disconnect();
   }, []);
 
-  return <StorefrontChrome><div className={`${styles.page} ${zoom.page} ${finalSizing.page} ${heroLayout.page} ${heroCards.page} ${heroForce.page} ${imageFix.page} ${viewport.page} ${reading.page} ${redesign.page}`}>
+  return <StorefrontChrome><div ref={pageRef} className={`${styles.page} ${zoom.page} ${finalSizing.page} ${heroLayout.page} ${heroCards.page} ${heroForce.page} ${imageFix.page} ${viewport.page} ${reading.page} ${redesign.page}`}>
     <section className={styles.hero}>
       <div className={styles.heroCopy}><p className={styles.crumb}><Link href="/">Home</Link><span>/</span> Privacy Policy</p><p className={styles.eyebrow}>LEGAL &amp; TRANSPARENCY</p><h1>Your <span>privacy</span> matters.</h1><p className={styles.lead}>Learn how OMSONS Germany handles personal information when you browse our laboratory products, download resources, or contact our team.</p></div>
       <div className={styles.heroImage}><img src="/heroimages/export1-white.png" alt="OMSONS laboratory glassware" /></div>
     </section>
     <div className={styles.summary}>{[["collect", "What we collect", "Name, company, job title, business email, phone / WhatsApp, address, and enquiry and order details.", "collect-and-why"], ["use", "Why", "To answer enquiries, send quotations and samples, process orders, issue certificates and support distributors.", "collect-and-why"], ["choices", "Who sees it", "OMSONS staff, authorised distributors, and providers such as couriers, banks and IT services.", "sharing"], ["collect", "Where it is stored", "Mainly in India, with safeguards for international transfers.", "transfers"], ["use", "How long", "Only as long as needed for business, legal and tax purposes.", "retention"], ["choices", "Your choices", "See, correct or delete your data, and unsubscribe from marketing at any time.", "rights"]].map(([icon, title, text, id]) => <a href={`#${id}`} data-privacy-reveal className={styles.summaryCard} key={title}><Icon type={icon} /><span><strong>{title}</strong><small>{text}</small></span></a>)}</div>
-      <div className={`${styles.content} ${redesign.reading}`}><aside className={`${styles.toc} ${redesign.toc}`}><details className={redesign.tocDetails} open><summary className={redesign.tocTitle}>On this page</summary><nav className={redesign.tocNav}>{sections.map(([id, title], i) => <a className={`${redesign.tocLink} ${activeSection === id ? redesign.tocLinkActive : ""}`} href={`#${id}`} aria-current={activeSection === id ? "true" : undefined} key={id}><b className={redesign.tocLinkNumber}>{i + 1}.</b><span>{title}</span></a>)}</nav></details></aside>
+      <div className={`${styles.content} ${redesign.reading}`}><aside className={`${styles.toc} ${redesign.toc}`}><details className={redesign.tocDetails} ref={tocRef} open><summary className={redesign.tocTitle}>On this page</summary><nav className={redesign.tocNav}>{sections.map(([id, title], i) => <a className={`${redesign.tocLink} ${activeSection === id ? redesign.tocLinkActive : ""}`} href={`#${id}`} aria-current={activeSection === id ? "true" : undefined} key={id} onClick={() => { if (tocRef.current && isNarrow()) tocRef.current.open = false; }}><b className={redesign.tocLinkNumber}>{i + 1}.</b><span>{title}</span></a>)}</nav></details></aside>
       <PrivacySourceContent /><article className={`${styles.policy} ${redesign.policy} ${styles.legacyPolicy}`}>
         <Section id="overview" number="1" title="Overview"><p>This Privacy Policy explains how OMSONS Glassware Pvt. Ltd. ("OMSONS," "we," "us") handles personal information collected through this website and related website enquiries.</p><p>For questions about this policy or your personal information, contact us at <a href="mailto:business@omsonsnsi.com">business@omsonsnsi.com</a> or at Motorstraße 62, 80809 München, Germany.</p></Section>
         <Section id="information" number="2" title="Information we collect"><p>We may collect information you provide when you request a quotation, ask about a product, contact us, apply to become a distributor, download a catalogue or certificate, or submit another website form.</p><ul><li><b>Information you provide:</b> name, company name, email address, phone number and details of your request.</li><li><b>Technical information:</b> IP address, browser type, device information, pages visited and cookie preferences.</li><li><b>Cookies and similar technologies:</b> information used to operate the website and remember your preferences.</li></ul></Section>

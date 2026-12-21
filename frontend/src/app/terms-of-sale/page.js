@@ -1,8 +1,9 @@
  "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import StorefrontChrome from "@/components/store/StorefrontChrome";
+import usePinnedToc from "@/lib/usePinnedToc";
 import styles from "./terms-of-sale.module.css";
 import heroCards from "./terms-hero-cards.module.css";
 import heroForce from "./terms-hero-force.module.css";
@@ -18,6 +19,13 @@ function Section({ id, index, title, children }) { return <section data-terms-re
 
 export default function TermsOfSalePage() {
   const [activeSection, setActiveSection] = useState("scope");
+  // On a phone the table of contents is pinned under the header, so it starts
+  // collapsed; on a desktop it stays open beside the text as before.
+  const tocRef = useRef(null);
+  const pageRef = useRef(null);
+  const isNarrow = () => window.matchMedia("(max-width: 760px)").matches;
+
+  usePinnedToc(tocRef, pageRef);
 
   useEffect(() => {
     const elements = ids.map((id) => document.getElementById(id)).filter(Boolean);
@@ -56,10 +64,10 @@ export default function TermsOfSalePage() {
     return () => observer.disconnect();
   }, []);
 
-  return <StorefrontChrome><main className={`${styles.page} ${heroCards.page} ${heroForce.page} ${imageFix.page} ${viewport.page} ${redesign.page}`}>
+  return <StorefrontChrome><main ref={pageRef} className={`${styles.page} ${heroCards.page} ${heroForce.page} ${imageFix.page} ${viewport.page} ${redesign.page}`}>
   <section className={styles.hero}><div className={styles.heroCopy}><p className={styles.crumb}><Link href="/">Home</Link><span>/</span>Terms of Sale</p><p className={styles.eyebrow}>LEGAL</p><h1>General Terms and<br /><span>Conditions of Sale</span></h1><p className={styles.lead}>These terms apply to every export quotation, proforma invoice and order for OMSONS products. Please read them before placing an order.</p></div><div className={styles.heroImage}><img src="/heroimages/export1-white.png" alt="OMSONS laboratory glassware" /></div></section>
   <div className={`${styles.quickLinks} ${redesign.quickLinks}`}><a data-terms-reveal href="#delivery-and-risk"><span><b>DELIVERY</b><strong>EXW / FCA</strong><small>Incoterms® 2020, factory in India</small></span></a><a data-terms-reveal href="#payment"><span><b>PAYMENT</b><strong>Advance or LC</strong><small>Credit for approved distributors only</small></span></a><a data-terms-reveal href="#inspection-and-claims"><span><b>CLAIMS</b><strong>14 days</strong><small>From delivery, in writing with photos</small></span></a><a data-terms-reveal href="#governing-law"><span><b>LAW</b><strong>India</strong><small>Arbitration seated in Ambala</small></span></a></div>
-  <div className={`${styles.layout} ${redesign.layout}`}><aside className={`${styles.toc} ${redesign.toc}`}><details open><summary>On this page</summary><nav>{sections.map((title, i) => <a href={`#${ids[i]}`} aria-current={activeSection === ids[i] ? "true" : undefined} className={activeSection === ids[i] ? redesign.activeLink : ""} key={title}><b>{i + 1}.</b><span>{title}</span></a>)}</nav></details></aside><TermsSourceContent /><article className={`${styles.document} ${redesign.document} ${styles.legacyDocument}`}>
+  <div className={`${styles.layout} ${redesign.layout}`}><aside className={`${styles.toc} ${redesign.toc}`}><details ref={tocRef} open><summary>On this page</summary><nav>{sections.map((title, i) => <a href={`#${ids[i]}`} aria-current={activeSection === ids[i] ? "true" : undefined} className={activeSection === ids[i] ? redesign.activeLink : ""} key={title} onClick={() => { if (tocRef.current && isNarrow()) tocRef.current.open = false; }}><b>{i + 1}.</b><span>{title}</span></a>)}</nav></details></aside><TermsSourceContent /><article className={`${styles.document} ${redesign.document} ${styles.legacyDocument}`}>
     <p className={styles.notice}>These Terms of Sale are a draft for website review. Confirm the selling entity, effective date, payment terms, return conditions, warranty coverage and governing law before publication.</p>
     <Section id="scope" index="1" title="Scope"><p>These draft Terms of Sale apply to quotations, orders and product support supplied by <strong>[registered selling entity]</strong> through the OMSONS Germany website or by agreement with a customer.</p></Section>
     <Section id="quotations-and-orders" index="2" title="Quotations and orders"><p>Quotations are provided for the period stated in the quotation and are subject to product availability. An order becomes binding when accepted in writing by OMSONS. Product specifications, quantities, delivery requirements and any approved changes should be recorded in the order confirmation.</p></Section>

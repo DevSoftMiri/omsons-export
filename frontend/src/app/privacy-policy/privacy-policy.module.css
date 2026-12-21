@@ -6,3 +6,46 @@
 .page [data-privacy-reveal]{opacity:1!important;transform:none!important}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.summaryCard{min-width:0}.summaryCard span{min-width:0}@media(max-width:760px){.summary{grid-template-columns:1fr}}
 .lead{max-width:700px;font-size:clamp(17px,1.2vw,20px);line-height:1.6;letter-spacing:-.01em}@media(max-width:760px){.lead{font-size:16px;line-height:1.55}}
 .contactBanner{display:none!important}
+
+/* ---------- mobile responsive: hero, summary cards, source content ----------
+   The hero's second column has a 360 px minimum, so without this the whole
+   page scrolls sideways on a phone. */
+@media (max-width: 900px) {
+  .hero { display: block; min-height: 0 }
+  .heroCopy { max-width: none; margin-left: 0; padding: 28px 24px 26px }
+  /* show the whole glassware shot, centred, instead of a cropped slice */
+  .heroImage { min-height: 0; display: flex; justify-content: center; background: #fff }
+  .heroImage:after { display: none }
+  .heroImage img {
+    width: 100%;
+    height: 260px;
+    padding: 0 18px 12px;
+    box-sizing: border-box;
+    object-fit: contain;
+    object-position: center;
+  }
+  .hero h1 { font-size: clamp(30px, 5.4vw, 44px) }
+  .summary { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+
+@media (max-width: 600px) {
+  .heroCopy { padding: 22px 18px 22px }
+  .crumb { margin-bottom: 18px }
+  .hero h1 { font-size: clamp(28px, 8.2vw, 38px); line-height: 1.1 }
+  .lead { font-size: 15.5px }
+  .heroImage img { height: 200px; padding: 0 14px 10px }
+  .summary { grid-template-columns: 1fr; margin: 16px auto 24px; padding: 0 16px; gap: 12px }
+  .summaryCard { gap: 12px; padding: 14px 16px }
+  .summaryCard svg { width: 34px; height: 34px }
+  .summaryCard strong { font-size: 15px }
+  .privacyTable { font-size: 13px }
+  .privacyTable th, .privacyTable td { padding: 10px 12px }
+  .sourceContact { gap: 14px; margin-top: 28px; padding: 20px 18px }
+  .sourceContact strong { font-size: 18px }
+  .sourceContact > a { width: 100%; text-align: center }
+}
+
+@media (max-width: 400px) {
+  .hero h1 { font-size: 27px }
+  .heroImage img { height: 175px; padding: 0 10px 8px }
+}

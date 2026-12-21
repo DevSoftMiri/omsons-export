@@ -51,3 +51,62 @@
 .featureGrid .feature{background-image:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.9)),url('/header%20images/filter%20and%20membrane2.png');background-position:center;background-size:cover}
 .featureGrid .featureBig{background-image:linear-gradient(135deg,rgba(8,119,201,.84),rgba(7,82,139,.91)),url('/header%20images/filter%20and%20membrane2.png')}
 .decisionGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.decision{padding:20px;border-radius:14px;background:#edf5fb}.decision>b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0877c9;color:#fff}.decision strong{display:block;margin-top:18px;color:#10254b}.decision p{margin:8px 0 0;font-size:14px;line-height:1.5}.articleSection p{color:#52657e}.articleSection table th{white-space:normal}.numberList{list-style:none;padding:0;margin:0}.numberList li{display:flex;gap:14px;align-items:flex-start;margin:14px 0}.numberList b{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#0877c9;color:#fff}.articleSection .do{display:grid;grid-template-columns:1fr 1fr;gap:16px}.articleSection .do>div{padding:24px;border:1px solid #dce8f1;border-radius:14px;background:#fff}.articleSection .do>div:last-child{background:#edf8ff}.articleSection .do h4{margin:0 0 10px;color:#10254b}.articleSection .do ul{margin:0;padding-left:20px}.productRow{display:block;padding:12px 0;border-top:1px solid #dce8f1}@media(max-width:1000px){.decisionGrid{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.decisionGrid,.articleSection .do{grid-template-columns:1fr}.articleGrid .keyBox{padding:28px 24px}.articleSection table{font-size:13px;display:block;overflow-x:auto;white-space:normal}}
+
+/* ---------- mobile responsive refinements ---------- */
+
+@media (max-width: 650px) {
+  .hero { padding: 24px 0 20px }
+  .heroGrid { gap: 24px }
+  .heroCopy h1 { font-size: clamp(27px, 8.2vw, 36px); margin: 12px 0 10px }
+  .heroLead { font-size: 15px; margin-bottom: 14px }
+  .heroBadge { padding: 7px 11px }
+  .heroBadge::before { font-size: 10px }
+  .hero .search { flex-wrap: wrap; gap: 8px; padding: 10px 12px; border-radius: 18px }
+  .hero .search span { font-size: 24px }
+  .hero .search input { font-size: 16px; padding: 6px 0 }
+  .hero .search button { flex: 1 1 100%; min-width: 0; height: 44px; font-size: 15px }
+  .popular { gap: 7px; font-size: 12px }
+  .popular button { padding: 6px 11px; font-size: 12px }
+  .stats { gap: 10px 18px; font-size: 13px }
+
+  .hero + .wrap .familyGrid { padding-top: 24px; gap: 12px }
+  .hero + .wrap .family { min-height: 0; padding: 18px }
+  .hero + .wrap .family b { font-size: 16px; margin-top: 10px }
+  .hero + .wrap .family small { font-size: 13px; margin-top: 10px; padding-top: 10px }
+  .hero + .wrap .family em { top: 16px; right: 16px; font-size: 14px }
+
+  .start, .group { padding-top: 44px }
+  .sectionHead h2, .groupHead h2 { font-size: 25px }
+  .groupHead p { font-size: 14px }
+  .feature { min-height: 0; padding: 20px }
+  .feature h3 { font-size: 19px; margin: 16px 0 8px }
+  .feature b { padding-top: 16px }
+  .card { min-height: 0; padding: 18px }
+  .filterNotice { align-items: flex-start; flex-direction: column; gap: 8px }
+
+  /* guide articles */
+  .articleHero { padding: 24px 0 32px }
+  .article h1, .articleHero h1 { font-size: clamp(26px, 7.8vw, 36px) }
+  .lede { font-size: 16px }
+  .articleMeta { flex-wrap: wrap; gap: 8px }
+  .articleGrid { gap: 28px; margin-top: 28px }
+  .articleGrid article { font-size: 16px }
+  .articleGrid h2, .articleHeading { font-size: 22px; gap: 10px }
+  .articleHeading > b { width: 32px; height: 32px; font-size: 13px }
+  .articleGrid .keyBox { padding: 22px 18px; border-radius: 18px; font-size: 16px }
+  .guideButton { width: 100%; justify-content: center }
+  .tableSearch { align-items: stretch; flex-direction: column; gap: 8px }
+  .decision { padding: 18px }
+  .back { margin-bottom: 20px }
+}
+
+/* Small phones. */
+@media (max-width: 400px) {
+  .heroCopy h1 { font-size: 26px }
+  .tileIcon { width: 36px; height: 36px }
+  .articleGrid article { font-size: 15.5px }
+  .articleSection .do > div { padding: 20px 16px 14px }
+  .articleSection .do h4 { font-size: 19px; gap: 10px }
+  .articleSection .do h4::before { width: 34px; height: 34px; font-size: 21px }
+  .articleSection .do li { font-size: 14px; gap: 10px }
+}

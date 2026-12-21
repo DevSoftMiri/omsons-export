@@ -892,3 +892,176 @@
     transition: none;
   }
 }
+
+/* ---------- mobile responsive refinements ---------- */
+
+/* Tablets in portrait: the 6-up process band and 5-up timeline still crowd. */
+@media (max-width: 820px) {
+  .process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .timelineGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .signature {
+    padding: 36px 26px;
+    gap: 32px;
+  }
+
+  .cta {
+    padding: 34px 28px;
+    gap: 20px;
+  }
+}
+
+/* Phones. */
+@media (max-width: 640px) {
+  /* the site chrome only leaves a 10 px gutter on phones; give the copy a little more */
+  .wrap {
+    width: min(1240px, calc(100% - 12px));
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .sectionTight {
+    padding-bottom: 52px;
+  }
+
+  .sectionHeadCenter,
+  .sectionHeadSplit {
+    margin-bottom: 30px;
+  }
+
+  .sectionHeadSplit {
+    gap: 18px;
+  }
+
+  .sectionHeadSplit .lead {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  .title {
+    font-size: clamp(26px, 7.6vw, 34px);
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .hero {
+    padding: 26px 0 44px;
+    gap: 26px;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 8.8vw, 40px);
+  }
+
+  .hero .lead {
+    max-width: none;
+  }
+
+  .actions {
+    gap: 10px;
+  }
+
+  .actions .primary,
+  .actions .secondary {
+    flex: 1 1 100%;
+    justify-content: center;
+    padding: 13px 20px;
+  }
+
+  .heroMedia {
+    grid-template-rows: repeat(3, clamp(150px, 44vw, 200px));
+  }
+
+  .stats {
+    padding: 26px 0 4px;
+    gap: 14px;
+  }
+
+  .stat {
+    padding: 20px 18px;
+  }
+
+  .process,
+  .timelineGrid {
+    gap: 14px;
+  }
+
+  .step {
+    min-height: 0;
+    padding: 20px 18px;
+  }
+
+  .timelineGrid {
+    gap: 22px 14px;
+  }
+
+  .signature,
+  .signatureMedia {
+    padding: 0;
+  }
+
+  .signature {
+    padding: 28px 20px;
+    gap: 24px;
+    border-radius: 20px;
+  }
+
+  .certCard {
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .cta {
+    padding: 26px 20px;
+    gap: 18px;
+    border-radius: 20px;
+  }
+
+  .scrollCue {
+    display: none;
+  }
+
+  .badges {
+    gap: 8px;
+  }
+
+  .badge {
+    padding: 7px 13px;
+    font-size: 12px;
+  }
+}
+
+/* Small phones (360 px and below). */
+@media (max-width: 400px) {
+  .process,
+  .timelineGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+    letter-spacing: -0.03em;
+  }
+
+  .title {
+    font-size: 25px;
+  }
+
+  .label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .heroMedia {
+    grid-template-rows: repeat(3, 165px);
+  }
+}

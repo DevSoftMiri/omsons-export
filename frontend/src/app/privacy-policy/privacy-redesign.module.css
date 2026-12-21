@@ -554,3 +554,181 @@
   .page :global(.hero) { width: 100vw; border-radius: 0; border-left: 0; border-right: 0; }
   .page :global(.heroImage img) { padding: 8px 18px; }
 }
+
+/* ---------- small-phone refinements ---------- */
+
+@media (max-width: 480px) {
+  .reading {
+    width: calc(100% - 24px);
+    gap: 14px;
+  }
+
+  .tocDetails {
+    padding: 12px 8px 8px;
+  }
+
+  .tocTitle {
+    font-size: 16px !important;
+  }
+
+  .tocLink {
+    min-height: 40px;
+    font-size: 14.5px;
+  }
+
+  .sectionHeading {
+    font-size: 21px !important;
+    line-height: 1.22;
+  }
+
+  .section {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+
+  .policy .section p,
+  .policy .section li,
+  .policy .section address,
+  .sectionCopy,
+  .sectionList,
+  .sectionAddress {
+    font-size: 14.5px !important;
+  }
+
+  .sectionList {
+    padding-left: 20px;
+  }
+}
+
+/* ---------- mobile: "On this page" pinned under the fixed header ----------
+   The site chrome is position:fixed and is 158 px tall down to 641 px and
+   130 px at 640 px and below (StorefrontChrome .shell padding-top), so the
+   table of contents is offset by exactly that much. */
+
+@media (max-width: 760px) {
+  .page {
+    --chrome: 158px;
+  }
+
+  /* full-bleed and flush against the header, so no page text is ever visible
+     behind, beside or above the pinned bar */
+  .toc {
+    position: sticky;
+    top: var(--chrome);
+    z-index: 30;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    border-bottom: 1px solid #cfe3ef;
+    border-radius: 0;
+    background: #eef6fb;
+    box-shadow: 0 10px 18px rgba(31, 75, 112, 0.13);
+  }
+
+  .tocDetails {
+    width: min(1280px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 6px 0;
+  }
+
+  /* the summary reads as a tappable bar with an open/close affordance */
+  .tocTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 6px 8px;
+    font-size: 17px !important;
+  }
+
+  .tocTitle::after {
+    content: "+";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--reading-blue, #0877c9);
+    border-radius: 50%;
+    color: var(--reading-blue, #0877c9);
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .tocDetails[open] .tocTitle {
+    margin-bottom: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #d9eaf4;
+  }
+
+  .tocDetails[open] .tocTitle::after {
+    content: "\2212";
+    background: var(--reading-blue, #0877c9);
+    color: #fff;
+  }
+
+  /* when open, the list scrolls inside the pinned bar instead of filling the screen */
+  .tocNav {
+    max-height: min(44vh, 320px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tocLink {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  /* anchor jumps have to clear the header and the pinned bar */
+  .section {
+    scroll-margin-top: calc(var(--chrome) + 74px);
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    --chrome: 130px;
+  }
+}
+
+/* ---------- mobile: the open list floats over the page ---------- */
+
+@media (max-width: 760px) {
+  .toc {
+    /* softened bottom edge; squared off again while the panel is open */
+    border-radius: 0 0 16px 16px;
+    overflow: visible;
+  }
+
+  .toc:has(.tocDetails[open]) {
+    border-radius: 0;
+    border-bottom-color: #dceaf3;
+  }
+
+  /* the panel sits directly below the bar, so the in-bar divider goes */
+  .tocDetails[open] .tocTitle {
+    margin-bottom: 0;
+    padding-bottom: 6px;
+    border-bottom: 0;
+  }
+
+  /* taken out of the flow so the text underneath stays put and the list
+     drops over it instead of pushing it down */
+  .tocNav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    max-height: min(56vh, 380px);
+    padding: 8px 24px 14px;
+    border-bottom: 1px solid #cfe3ef;
+    border-radius: 0 0 16px 16px;
+    background: #fff;
+    box-shadow: 0 18px 30px rgba(31, 75, 112, 0.2);
+  }
+}

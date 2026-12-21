@@ -233,7 +233,7 @@ export default function HomeNavbar({
               <Link href="/under-development">Contact Us</Link>
             </div>
             <div className={styles.glassUtilityLinks}>
-              <Link href="#" className={styles.glassUtilityAction}>
+              <Link href="/downloads" className={styles.glassUtilityAction}>
                 <span className={styles.glassActionIcon} aria-hidden="true">⇩</span>
                 <span>Download<br />Certificate</span>
               </Link>

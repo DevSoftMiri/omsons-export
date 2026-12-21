@@ -45,7 +45,7 @@ export default function StorefrontChrome({ children, wide = false, navbars = [],
           <div className={styles.headerActionsNew}>
             <Link href="/oem" className={styles.oemButton}>OEM</Link>
             <Link href="/distributors" className={styles.distributorButton}><img src="/omsons_header_icons/become-distributor-blue.svg" alt="" />Become a Distributor</Link>
-            <Link href="/under-development" className={styles.certificateButton}><img src="/omsons_header_icons/download-certificate-blue.svg" alt="" />Downloads</Link>
+            <Link href="/downloads" className={styles.certificateButton}><img src="/omsons_header_icons/download-certificate-blue.svg" alt="" />Downloads</Link>
           </div>
           <div className={styles.inlineGlassNav}>
             <div className={styles.inlineGlassPrimary}>
@@ -57,7 +57,7 @@ export default function StorefrontChrome({ children, wide = false, navbars = [],
             </div>
             <div className={styles.inlineGlassActions}>
               <Link href="#" className={styles.inlineDistributor}>Become a Distributor</Link>
-              <Link href="#">⇩ Download Certificate</Link>
+              <Link href="/downloads">⇩ Download Certificate</Link>
               <Link href="#">♧ Distributors</Link>
               <Link href="#" className={styles.inlineDealer}>♢ Join as Dealer ›</Link>
             </div>

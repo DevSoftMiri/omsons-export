@@ -53,3 +53,192 @@
 @media(max-width:1000px){.applySection .applyGrid{grid-template-columns:1fr}.applySection .applyIntro{padding:28px}.applySection .formCard{padding:24px}}
 .applySection .applyIntro{background:linear-gradient(135deg,#0b78c9 0%,#0877c9 48%,#0b4f86 100%);border-color:#0b5e9d;box-shadow:0 14px 30px rgba(8,119,201,.16)}
 .faq summary{color:#1572b6}
+
+/* ---------- mobile responsive refinements ---------- */
+
+/* Foundations (safe at every width). */
+.page, .page *, .page *::before, .page *::after { box-sizing: border-box }
+.page img { max-width: 100% }
+.page h1, .page h2, .page h3, .page p, .page li, .page dd, .page dt,
+.page summary, .page b, .page strong, .page small, .page span, .page a { overflow-wrap: break-word }
+.page section[id], .page [id] { scroll-margin-top: 120px }
+
+/* ---- Tablet / small laptop: collapse the desktop multi-column grids. ---- */
+@media (max-width: 1024px) {
+  .hero > .wrap, .supportGrid, .applySection .applyGrid { grid-template-columns: 1fr }
+  .supportGrid .terms { position: static }
+  .whyGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .whyGrid .featureCard, .whyGrid .capacityCard { grid-column: 1 / -1 }
+  .portfolioSection .rangeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .profileGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .processSection .step:not(:last-child)::after { display: none }
+  .hero { min-height: auto }
+}
+
+/* ---- Phones / small tablets. ---- */
+@media (max-width: 768px) {
+  .page { overflow-x: clip }
+
+  /* 20px side padding everywhere in the body. */
+  .page > .wrap:not(.portfolioSection),
+  .page .finalCta,
+  .portfolioSection { width: calc(100% - 40px) }
+  #why { width: calc(100% - 40px); padding-top: 40px }
+  .section { padding-top: 44px }
+  .portfolioSection { padding-top: 44px }
+  .sectionHeading { margin-bottom: 18px }
+  .sectionHeading h2 { font-size: clamp(24px, 6vw, 32px); line-height: 1.14 }
+  .sectionHeading p { font-size: 15px; line-height: 1.6 }
+
+  /* Hero: one column — copy, full-width buttons, then the image. */
+  .hero > .wrap { padding: 32px 0 36px; gap: 24px }
+  .hero h1 { font-size: clamp(32px, 8vw, 44px); line-height: 1.08; margin: 12px 0 14px }
+  .hero p { font-size: 15px; line-height: 1.6 }
+  .actions { margin-top: 22px; gap: 10px }
+  .actions .primary, .actions .secondary { flex: 1 1 100%; width: 100%; justify-content: center }
+  .hero .heroVisual { height: auto; min-height: 0; aspect-ratio: 16 / 10; border-radius: 18px }
+  .hero .heroVisual img { width: 100%; height: 100%; min-height: 0; max-height: none;
+    object-fit: cover; object-position: center; transform: none }
+
+  /* Stats: 2 x 2. */
+  .stats { grid-template-columns: 1fr 1fr; margin-top: 0; border-radius: 18px; overflow: hidden }
+  .stats > div:nth-child(n) { min-height: 96px; margin-left: 0; padding: 18px 16px;
+    clip-path: none; justify-content: center }
+  .stats > div:nth-child(n)::after { width: 150px; height: 150px; right: -40px; bottom: -110px }
+  .stats b { font-size: 27px }
+  .stats span { font-size: 12.5px; line-height: 1.35; margin-top: 7px }
+
+  /* Card grids: 2 columns, 14px gap, compact. Featured cards stay full width. */
+  .whyGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+  .whyGrid .card { min-height: 0; padding: 16px 15px; border-radius: 14px }
+  .whyGrid .cardIcon { width: 34px; height: 34px; border-radius: 10px }
+  .whyGrid .cardIcon svg { width: 20px; height: 20px }
+  .whyGrid .card:not(.featureCard):not(.capacityCard) h3 { font-size: 15px; margin: 12px 0 6px }
+  .whyGrid .card p { font-size: 12.5px; line-height: 1.45 }
+
+  .whyGrid .featureCard { grid-column: 1 / -1; min-height: 0; display: block;
+    padding: 20px 18px; border-radius: 16px }
+  .featureCopy { display: block; max-width: none; gap: 0 }
+  .featureCard .cardIcon { flex: none; width: 44px; height: 44px; margin-bottom: 14px }
+  .featureCard .cardIcon svg { width: 25px; height: 25px }
+  .featureCard h3 { font-size: 19px !important; margin: 0 0 8px !important }
+  .featureCard p { font-size: 14px !important; line-height: 1.55 !important }
+  .featureCard .featureImage { display: block; width: 100%; max-width: 100%; height: auto;
+    aspect-ratio: 16 / 10; object-fit: contain; margin: 16px 0 0 }
+
+  .whyGrid .capacityCard { grid-column: 1 / -1; min-height: 0; display: flex;
+    flex-direction: row; align-items: flex-start; gap: 14px; padding: 18px 16px; border-radius: 14px }
+  .whyGrid .capacityCard .cardIcon { margin-bottom: 0 }
+  .whyGrid .capacityCard h3 { font-size: 16px; white-space: normal; margin: 0 0 5px }
+  .whyGrid .capacityCard p { font-size: 13px; max-width: none; line-height: 1.5 }
+
+  /* Numbered support list: number left, text right, compact rows. */
+  .supportList { gap: 0 }
+  .supportItem { gap: 12px; padding: 13px 0 }
+  .supportItem > b { flex: 0 0 26px; height: 26px; font-size: 13px }
+  .supportItem strong { font-size: 15px; line-height: 1.3 }
+  .supportItem small { font-size: 13px; line-height: 1.5 }
+
+  /* Terms card: stacked label / value rows. */
+  .supportGrid { gap: 24px }
+  .terms { padding: 20px 18px; border-radius: 16px }
+  .terms h3 { font-size: 20px; margin-bottom: 14px }
+  .terms dl { grid-template-columns: 1fr }
+  .terms dt { padding: 12px 0 0; border-top: 1px solid #dce8f1; font-size: 13px }
+  .terms dd { padding: 4px 0 2px; border-top: 0; font-size: 14px }
+  .terms a { min-height: 46px; display: inline-flex; align-items: center }
+
+  /* Portfolio range cards: 2 up. */
+  .portfolioSection .rangeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+  .portfolioSection .rangeCard { min-height: 0; border-radius: 14px }
+  .portfolioSection .rangeImage { height: 118px }
+  .portfolioSection .rangeCard > div:last-child { padding: 14px 13px }
+  .portfolioSection .rangeCard h3 { font-size: 15px; margin: 0 0 5px; line-height: 1.25 }
+  .portfolioSection .rangeCard p { font-size: 12.5px; line-height: 1.45 }
+
+  /* Partner profile: 2 up. */
+  .profileSection .profileGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+  .profileSection .profileItem { padding: 16px 15px; gap: 10px; border-radius: 14px }
+  .profileSection .profileItem::before { left: 15px; top: 17px; width: 24px; height: 24px }
+  .profileSection .profileItem .check { width: 24px; height: 24px; font-size: 16px }
+  .profileItem b { font-size: 14px; line-height: 1.3; margin-bottom: 4px }
+  .profileItem span { font-size: 12.5px; line-height: 1.45 }
+
+  /* Process steps: 2 up, compact. */
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+  .processSection .step { padding: 18px 16px; border-radius: 14px }
+  .processSection .step > b { width: 30px; height: 30px; font-size: 14px }
+  .step h3 { font-size: 16px; margin: 14px 0 6px }
+  .step p { font-size: 13px; line-height: 1.5 }
+
+  /* Application form. */
+  .applySection { padding-top: 44px }
+  .applySection .applyGrid { gap: 16px }
+  .applySection .applyIntro { padding: 24px 20px; border-radius: 18px }
+  .applySection .applyIntro h2 { font-size: clamp(24px, 6vw, 32px); line-height: 1.12 }
+  .applySection .applyIntro p { font-size: 15px; line-height: 1.6 }
+  .applySection .applyIntro li { font-size: 15px; line-height: 1.5; align-items: flex-start }
+  .emailNote a { overflow-wrap: anywhere }
+  .applySection .formCard { padding: 20px 18px; border-radius: 18px }
+  .progress { gap: 8px; padding-bottom: 14px; margin-bottom: 18px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none }
+  .progress::-webkit-scrollbar { display: none }
+  .progress span { white-space: nowrap }
+  .applySection .formTitle { font-size: 20px; margin-bottom: 14px }
+  .applySection .formGrid { grid-template-columns: 1fr 1fr; gap: 12px }
+  .applySection .formGrid > .field { grid-column: 1 / -1 }
+  .applySection .formGrid > .field:nth-child(3):not(.full),
+  .applySection .formGrid > .field:nth-child(4):not(.full) { grid-column: auto }
+  .applySection .full { grid-column: 1 / -1 }
+  .applySection .field input, .applySection .field textarea {
+    min-height: 54px; padding: 12px 14px; font-size: 16px; border-radius: 12px }
+  .applySection .field textarea { min-height: 120px }
+  .applySection .choiceGroup > div { gap: 8px; margin-top: 9px }
+  .applySection .choiceGroup label { min-height: 44px; padding: 10px 14px; font-size: 13px }
+  .consent { font-size: 13px; line-height: 1.5 }
+  .formActions { flex-direction: column-reverse; gap: 10px; margin-top: 18px }
+  .formActions .primaryButton, .formActions .secondaryButton {
+    width: 100%; justify-content: center; min-height: 50px }
+  .success { padding: 26px 6px }
+
+  /* FAQ. */
+  .faq details { min-height: 56px; border-radius: 14px }
+  .faq summary { min-height: 56px; padding: 16px 48px 16px 18px; font-size: 15px; line-height: 1.4 }
+  .faq summary::after { right: 16px }
+  .faq p { padding: 0 44px 18px 18px; font-size: 14px }
+
+  /* Final CTA: stacked, full-width button. */
+  .page .finalCta { margin-top: 48px; padding: 26px 20px; border-radius: 18px;
+    flex-direction: column; align-items: stretch; gap: 18px }
+  .finalCta h2 { font-size: clamp(24px, 6vw, 32px); line-height: 1.14; max-width: none }
+  .finalCta .primary { width: 100%; justify-content: center }
+
+  /* Tap targets. */
+  .primary, .secondary, .primaryButton, .secondaryButton { min-height: 46px; padding: 13px 20px }
+}
+
+/* ---- Small phones. ---- */
+@media (max-width: 480px) {
+  .page > .wrap:not(.portfolioSection), .page .finalCta, .portfolioSection,
+  #why { width: calc(100% - 40px) }
+  .section, .portfolioSection, .applySection { padding-top: 38px }
+  #why { padding-top: 34px }
+  .hero > .wrap { padding: 26px 0 32px }
+  .whyGrid, .portfolioSection .rangeGrid, .profileSection .profileGrid, .steps { gap: 12px }
+  .whyGrid .card { padding: 14px 13px }
+  .portfolioSection .rangeImage { height: 100px }
+  .applySection .formGrid { gap: 11px }
+  .terms { padding: 18px 16px }
+}
+
+/* ---- Very narrow phones: single column. ---- */
+@media (max-width: 359px) {
+  .whyGrid, .portfolioSection .rangeGrid, .profileSection .profileGrid, .steps {
+    grid-template-columns: 1fr }
+  .applySection .formGrid { grid-template-columns: 1fr }
+  .applySection .formGrid > .field:nth-child(3):not(.full),
+  .applySection .formGrid > .field:nth-child(4):not(.full) { grid-column: 1 / -1 }
+  .stats { grid-template-columns: 1fr 1fr }
+  .whyGrid .capacityCard { flex-direction: column }
+}

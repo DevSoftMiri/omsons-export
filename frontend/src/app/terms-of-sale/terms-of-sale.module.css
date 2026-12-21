@@ -18,3 +18,19 @@
 .layout{grid-template-columns:260px minmax(0,1fr)!important}.layout>.toc{width:260px!important;min-width:260px!important}.toc a{grid-template-columns:30px minmax(0,1fr)!important}@media(max-width:760px){.layout{grid-template-columns:1fr!important}.layout>.toc{width:100%!important;min-width:0!important}}
 .heroCopy{animation:termsCopyIn .75s cubic-bezier(.22,.61,.36,1) both}.heroImage img{animation:termsImageIn .9s cubic-bezier(.22,.61,.36,1) both,termsImageFloat 7s ease-in-out 1s infinite}.quickLinks a{animation:termsCardIn .65s cubic-bezier(.22,.61,.36,1) both}.quickLinks a:nth-child(2){animation-delay:.08s}.quickLinks a:nth-child(3){animation-delay:.16s}.quickLinks a:nth-child(4){animation-delay:.24s}.document>.section{transition:background .25s ease,border-color .25s ease,transform .25s ease}.document>.section:hover{background:linear-gradient(90deg,rgba(238,247,252,.72),transparent);border-bottom-color:#0877c9}.toc a{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}.toc a:hover{transform:translateX(3px)}@keyframes termsCopyIn{from{opacity:0;filter:blur(5px);clip-path:inset(0 0 12% 0)}to{opacity:1;filter:blur(0);clip-path:inset(0)}}@keyframes termsImageIn{from{opacity:0;filter:blur(4px);transform:scale(.96)}to{opacity:1;filter:blur(0);transform:scale(1)}}@keyframes termsImageFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes termsCardIn{from{opacity:0;filter:blur(4px);clip-path:inset(0 0 18% 0)}to{opacity:1;filter:blur(0);clip-path:inset(0)}}@media(prefers-reduced-motion:reduce){.heroCopy,.heroImage img,.quickLinks a{animation:none!important}.toc a,.document>.section{transition:none!important}}
 .document>.section{animation:termsSectionReveal .72s cubic-bezier(.22,.61,.36,1) both}.document>.section:nth-child(2){animation-delay:.06s}.document>.section:nth-child(3){animation-delay:.12s}.document>.section:nth-child(4){animation-delay:.18s}.document>.section:nth-child(5){animation-delay:.24s}.document>.section:nth-child(6){animation-delay:.3s}.document>.section:nth-child(7){animation-delay:.36s}.document>.section:nth-child(8){animation-delay:.42s}.document>.section:nth-child(9){animation-delay:.48s}.document>.section:nth-child(10){animation-delay:.54s}.document>.section:nth-child(11){animation-delay:.6s}@keyframes termsSectionReveal{from{opacity:.18;filter:blur(5px);clip-path:inset(0 0 18% 0)}to{opacity:1;filter:blur(0);clip-path:inset(0)}}
+
+/* ---------- small-phone refinements ---------- */
+@media (max-width: 480px) {
+  .hero { width: calc(100% - 16px); margin: 0 8px }
+  .heroCopy { padding: 22px 18px }
+  .crumb { font-size: 13px; margin-bottom: 20px }
+  .hero h1 { font-size: clamp(27px, 8.2vw, 36px); line-height: 1.1 }
+  .lead { font-size: 15.5px }
+  .heroImage, .heroImage img { height: 180px; min-height: 180px }
+  .notice { padding: 12px 14px; font-size: 12.5px }
+  .section { padding-bottom: 16px; margin-bottom: 16px }
+  .section h2 { font-size: 19px }
+  .section p { font-size: 14px }
+  .contactBanner { padding: 20px 18px }
+  .contactBanner h2 { font-size: 21px }
+}

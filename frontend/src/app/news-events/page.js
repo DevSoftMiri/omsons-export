@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import StorefrontChrome from "@/components/store/StorefrontChrome";
+import useAutoSlider from "@/lib/useAutoSlider";
 import styles from "./news-events.module.css";
 
 const events = [
@@ -25,6 +26,7 @@ function PinIcon() {
 }
 
 export default function NewsEventsPage() {
+  const newsTrackRef = useRef(null);
   const [eventFilter, setEventFilter] = useState("All Events");
   const [meetingOpen, setMeetingOpen] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState("OMSONS Exhibition 2026");
@@ -34,6 +36,8 @@ export default function NewsEventsPage() {
   const visibleNews = news;
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
+
+  useAutoSlider(newsTrackRef);
 
   return <StorefrontChrome wide>
     <main className={styles.page}>
@@ -61,7 +65,7 @@ export default function NewsEventsPage() {
           <div className={styles.eventList}>{events.filter(([, , type]) => eventFilter === "All Events" || (eventFilter === "Exhibitions" ? type === "Exhibition" : type === "Distributor meet")).map(([day, month, type, title, city, stand, date], index) => <article className={styles.event} key={`${title}-${index}`}><div className={styles.date}><b>{day}</b><span>{month}</span></div><div className={styles.eventDetails}><span className={styles.pill}>{type}</span><h3>{title}</h3><div className={styles.meta}><span><PinIcon/>{city}</span>{stand && <span>▦&nbsp; {stand}</span>}{date && <span>◫&nbsp; {date}</span>}</div></div><div className={styles.eventActions}><button type="button" className={styles.smallButton} onClick={() => openMeeting(title)}>▣&nbsp; Book a meeting</button><button className={styles.calendarButton} type="button">▣&nbsp; Add to calendar</button></div></article>)}</div>
         </section>
 
-        <section className={`${styles.section} ${styles.newsroomSection}`} id="news"><div className={styles.sectionHeader}><div><span className={styles.eyebrow}>Newsroom</span><h2>Latest news</h2><p>Product launches, company updates and quality news.</p></div><button type="button" className={styles.outlineButton}>View all news →</button></div><div className={styles.newsGrid}>{visibleNews.map((item) => <Link href={`/news-events/${item.slug}`} className={`${styles.newsCard} ${item.lead ? styles.lead : ""} ${item.slug === "arablab-event-report" || item.slug === "production-expansion" ? styles.imageStory : ""}`} key={item.title}><div className={styles.newsImage}>{item.image && <img src={item.image} alt=""/>}</div><div className={styles.newsText}><div className={styles.newsMeta}><span>{item.category}</span><span>{item.date} · 3 min read</span></div><h3>{item.title}</h3><p>{item.text}</p><span className={styles.readMore}>Read more →</span></div></Link>)}</div></section>
+        <section className={`${styles.section} ${styles.newsroomSection}`} id="news"><div className={styles.sectionHeader}><div><span className={styles.eyebrow}>Newsroom</span><h2>Latest news</h2><p>Product launches, company updates and quality news.</p></div><button type="button" className={styles.outlineButton}>View all news →</button></div><div className={styles.newsGrid} ref={newsTrackRef}>{visibleNews.map((item) => <Link href={`/news-events/${item.slug}`} className={`${styles.newsCard} ${item.lead ? styles.lead : ""} ${item.slug === "arablab-event-report" || item.slug === "production-expansion" ? styles.imageStory : ""}`} key={item.title}><div className={styles.newsImage}>{item.image && <img src={item.image} alt=""/>}</div><div className={styles.newsText}><div className={styles.newsMeta}><span>{item.category}</span><span>{item.date} · 3 min read</span></div><h3>{item.title}</h3><p>{item.text}</p><span className={styles.readMore}>Read more →</span></div></Link>)}</div></section>
 
         <section className={styles.section}><div className={styles.sectionHeader}><div><span className={styles.eyebrow}>Past events</span><h2>Where we have been</h2><p>Photos from exhibitions and customer visits.</p></div><button className={styles.outlineButton} type="button">View all photos →</button></div><div className={styles.gallery}><div className={styles.galleryTile}><img src="/omsons_news_eventpage hero section.jpg" alt="OMSONS exhibition stand"/><span><b>Analytica Exhibition Stand</b><small>Munich, Germany · 2026</small></span></div><div className={styles.galleryTile}><img src="/event and news/event and news 2.jpg" alt="OMSONS product showcase"/><span><b>Product Showcase</b><small>Class A Volumetric Range</small></span></div><div className={styles.galleryTile}><img src="/event and news/event and news 3.jpg" alt="OMSONS customer meeting"/><span><b>Customer Meeting</b><small>Distributor &amp; Buyer Connect</small></span></div><div className={styles.galleryTile}><img src="/event and news/event and news 5.jpg" alt="OMSONS laboratory visit"/><span><b>Laboratory Visit</b><small>Quality &amp; Calibration Audit</small></span></div><div className={styles.galleryTile}><img src="/event and news/event and news 3.jpg" alt="OMSONS team"/><span><b>OMSONS Team</b><small>Global Exhibitions &amp; Support</small></span></div></div></section>
 

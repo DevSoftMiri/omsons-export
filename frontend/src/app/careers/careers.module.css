@@ -19,3 +19,222 @@
 .faq{grid-template-columns:1fr!important}
 .faq{width:min(850px,100%)!important;margin-left:0!important;margin-right:auto!important}
 .faq{margin-left:0!important;margin-right:auto!important}
+
+/* ==========================================================================
+   Responsive layer — tablet and mobile only.
+   Desktop (above 1024px) is untouched: content, order, colours and fonts
+   stay exactly as designed. Breakpoints: 1024px / 768px / 480px.
+   ========================================================================== */
+
+/* ---------- Foundations (all widths) ---------- */
+
+.page {
+  overflow-x: hidden;
+}
+
+.page img {
+  max-width: 100%;
+}
+
+.page section[id] {
+  scroll-margin-top: 120px;
+}
+
+/* ---------- Tablet / below desktop ---------- */
+
+@media (max-width: 1024px) {
+  /* The storefront container already gives 20px on each side here. */
+  .wrap { width: 100% }
+
+  .heroInner { grid-template-columns: 1fr; gap: 28px; padding: 44px 0 48px }
+  .hero h1 { max-width: none; font-size: clamp(32px, 5.6vw, 48px) }
+  .hero p { max-width: 62ch }
+
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -28px }
+  .whyGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .teamGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .process { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .lifeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto }
+  .lifeImage:first-child, .teamPhoto { grid-row: auto }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 768px) {
+  /* Hero: headline, text, two full-width buttons, then the image. */
+  .heroInner { padding: 30px 0 36px; gap: 22px }
+  .hero h1 { font-size: clamp(28px, 7.6vw, 40px) }
+  .hero p { font-size: 15px; line-height: 1.55 }
+  .actions { gap: 10px; margin-top: 22px }
+  .actions .primary,
+  .actions .secondary {
+    flex: 1 1 100%;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    font-size: 16px;
+  }
+  .visual { min-height: 0; border-radius: 18px }
+  .visual img { width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 3; object-fit: cover }
+  .visual span { left: 12px; right: 12px; bottom: 12px; padding: 10px 12px; font-size: 13px }
+
+  /* Section rhythm. */
+  .section { padding-top: 44px }
+  .sectionHead { margin-bottom: 22px }
+  .section h2 { font-size: clamp(24px, 6.4vw, 30px) }
+  .sectionHead p { font-size: 15px }
+
+  /* Stats: 2 x 2, compact. */
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: -24px }
+  .stat { padding: 16px 14px }
+  .stat b { font-size: 25px }
+  .stat span { margin-top: 4px; font-size: 12px; line-height: 1.35 }
+
+  /* Why OMSONS: 2 per row, compact. */
+  .whyGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+  .whyGrid .card { padding: 18px 15px }
+  .icon { width: 38px; height: 38px; border-radius: 11px }
+  .card h3 { margin: 12px 0 7px; font-size: 17px; line-height: 1.25 }
+  .card p, .processCard p, .teamCard p, .job p { overflow-wrap: break-word }
+  .card p { font-size: 15px; line-height: 1.45 }
+
+  /* Teams: 2 per row, equal heights, whole card tappable. */
+  .teamGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+  .teamCard {
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 15px;
+  }
+  .teamCard h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.25 }
+  .teamCard p { margin: 0 0 14px; font-size: 14px; line-height: 1.4 }
+  .teamCard b { margin-top: auto; font-size: 13px }
+
+  /* Open positions. */
+  .jobFilters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 22px 0 16px }
+  .jobFilters input { grid-column: 1 / -1 }
+  .jobFilters input, .jobFilters select { height: 50px; padding: 0 16px; font-size: 16px }
+  .jobCount { font-size: 15px }
+  .job {
+    padding: 18px !important;
+    border-radius: 18px !important;
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 14px;
+  }
+  .job h3 { margin: 10px 0 8px; font-size: 20px }
+  .job p { font-size: 15px; line-height: 1.5 }
+  .jobActions { width: 100%; gap: 10px; flex-wrap: nowrap }
+  .jobActions a,
+  .jobActions button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  /* Hiring process: 2 compact step cards per row. */
+  .process { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+  .processCard { min-height: 0 !important; padding: 18px 15px !important }
+  .processCard .icon { width: 36px; height: 36px }
+  .processCard h3 { margin: 14px 0 7px; font-size: 17px }
+  .processCard p { font-size: 15px; line-height: 1.45 }
+
+  /* Internships band. */
+  .band {
+    margin-top: 44px;
+    padding: 24px 20px;
+    border-radius: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .band h2 { font-size: 23px }
+  .band p { font-size: 15px }
+  .band a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Life at OMSONS: 4/3 images, quotes full width. */
+  .lifeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 12px }
+  .lifeImage, .teamPhoto, .labPhoto { grid-row: auto; aspect-ratio: 4 / 3; min-height: 0 }
+  .lifeImage img { height: 100%; aspect-ratio: 4 / 3; object-fit: cover }
+  .quote, .quoteWithLogo { grid-column: 1 / -1; padding: 22px }
+  .quote p { font-size: 16px }
+
+  /* Fraud notice and FAQ. */
+  .fraud { flex-direction: column; gap: 12px; padding: 20px }
+  .fraud p { font-size: 15px }
+  .faq summary { min-height: 46px; padding: 20px 46px 20px 18px !important; font-size: 16px }
+  .faq summary::after { right: 16px }
+  .faq p { padding: 0 46px 20px 18px !important; font-size: 15px }
+
+  /* Job modal. */
+  .closeButton { width: 46px; height: 46px }
+}
+
+/* Below 640px the storefront container narrows to 10px a side: top it up. */
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 20px) }
+}
+
+/* ---------- Small phones (375 / 390 / 430) ---------- */
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: clamp(26px, 8.2vw, 34px) }
+  .section h2 { font-size: 23px }
+
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+  .stat { padding: 14px 12px }
+  .stat b { font-size: 23px }
+
+  .whyGrid { gap: 10px }
+  .whyGrid .card { padding: 16px 13px }
+  .card h3 { font-size: 16px }
+
+  .teamGrid { gap: 10px }
+  .teamCard { padding: 16px 13px }
+  .teamCard h3 { font-size: 15px }
+
+  /* Department + location stay side by side; search keeps its own row. */
+  .jobFilters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+  .jobFilters select { padding: 0 12px; font-size: 15px }
+  .jobActions a, .jobActions button { padding: 0 6px; font-size: 14px }
+
+  /* Hiring process: compact vertical timeline — number left, text right. */
+  .process { grid-template-columns: 1fr; gap: 10px }
+  .processCard {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    grid-template-areas: "num title" "num text";
+    column-gap: 14px;
+    row-gap: 4px;
+    align-items: start;
+    padding: 14px 16px !important;
+    border-radius: 14px !important;
+  }
+  .processCard .icon { grid-area: num; width: 34px; height: 34px; font-size: 16px }
+  .processCard h3 { grid-area: title; margin: 5px 0 0; font-size: 16px }
+  .processCard p { grid-area: text; font-size: 15px }
+
+  .lifeGrid { gap: 10px }
+
+  .modalHeader { padding: 24px 18px !important }
+  .modalHeader h2 { font-size: 22px !important }
+  .modalBody { padding: 22px 18px 26px !important }
+  .modalBody h3 { font-size: 18px !important }
+  .modalBody .applyButton { width: 100%; min-height: 50px; justify-content: center }
+}

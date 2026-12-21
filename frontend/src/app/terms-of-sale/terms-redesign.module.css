@@ -311,3 +311,153 @@
   .page :global(.hero) { width: 100vw; border-radius: 0; border-left: 0; border-right: 0; }
   .page :global(.heroImage img) { padding: 8px 18px; }
 }
+
+/* ---------- small-phone refinements ---------- */
+@media (max-width: 480px) {
+  .quickLinks { width: calc(100% - 24px) !important; margin: 14px auto 22px !important; gap: 12px !important }
+  .quickLinks a { min-height: 0 !important; padding: 18px !important }
+  .quickLinks a b { font-size: 15px !important; margin-bottom: 6px }
+  .quickLinks a strong { font-size: 20px !important }
+  .quickLinks a small { font-size: 12.5px !important }
+
+  .layout { width: calc(100% - 24px) !important; margin: 0 12px !important; gap: 14px !important }
+  .toc { padding: 12px 8px !important }
+  .toc summary { font-size: 17px !important; padding-bottom: 10px !important }
+  .toc a { min-height: 38px !important; font-size: 14px !important }
+  .document > .section { padding-bottom: 16px; margin-bottom: 16px }
+}
+
+/* ---------- mobile: "On this page" pinned under the fixed header ----------
+   --chrome is the measured height of the fixed site header, written by the
+   page on mount (and whenever the header compacts or the window resizes).
+   The 158 px / 130 px below are only the no-JavaScript fallback. */
+
+@media (max-width: 760px) {
+  .page {
+    --chrome: 158px;
+  }
+
+  /* full-bleed and flush against the header, so no page text is ever visible
+     behind, beside or above the pinned bar */
+  .layout > .toc,
+  .toc {
+    position: sticky !important;
+    top: var(--chrome) !important;
+    z-index: 30 !important;
+    width: 100vw !important;
+    max-width: none !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    padding: 6px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #cfe3ef !important;
+    border-radius: 0 !important;
+    background: #eef6fb !important;
+    box-shadow: 0 10px 18px rgba(31, 75, 112, 0.13) !important;
+  }
+
+  .toc > details {
+    width: min(1280px, calc(100% - 32px));
+    margin: 0 auto;
+  }
+
+  /* the summary reads as a tappable bar with an open/close affordance */
+  .toc summary {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px;
+    min-height: 46px;
+    padding: 6px 8px !important;
+    font-size: 17px !important;
+  }
+
+  .toc summary::after {
+    content: "+";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid #0877c9;
+    border-radius: 50%;
+    color: #0877c9;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .toc details[open] summary {
+    margin-bottom: 6px;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #d9eaf4;
+  }
+
+  .toc details[open] summary::after {
+    content: "\2212";
+    background: #0877c9;
+    color: #fff;
+  }
+
+  /* when open, the list scrolls inside the pinned bar instead of filling the screen */
+  .toc nav {
+    max-height: min(44vh, 320px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .toc a {
+    min-height: 46px !important;
+    align-items: center !important;
+    font-size: 15px !important;
+  }
+
+  /* anchor jumps have to clear the header and the pinned bar */
+  .section {
+    scroll-margin-top: calc(var(--chrome) + 76px);
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    --chrome: 130px;
+  }
+}
+
+/* ---------- mobile: the open list floats over the page ---------- */
+
+@media (max-width: 760px) {
+  .layout > .toc,
+  .toc {
+    /* softened bottom edge; squared off again while the panel is open */
+    border-radius: 0 0 16px 16px !important;
+    overflow: visible !important;
+  }
+
+  .toc:has(details[open]) {
+    border-radius: 0 !important;
+    border-bottom-color: #dceaf3 !important;
+  }
+
+  /* the panel sits directly below the bar, so the in-bar divider goes */
+  .toc details[open] summary {
+    margin-bottom: 0;
+    padding-bottom: 6px !important;
+    border-bottom: 0;
+  }
+
+  /* taken out of the flow so the text underneath stays put and the list
+     drops over it instead of pushing it down */
+  .toc nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    max-height: min(56vh, 380px);
+    padding: 8px 24px 14px;
+    border-bottom: 1px solid #cfe3ef;
+    border-radius: 0 0 16px 16px;
+    background: #fff;
+    box-shadow: 0 18px 30px rgba(31, 75, 112, 0.2);
+  }
+}

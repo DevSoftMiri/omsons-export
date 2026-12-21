@@ -42,7 +42,7 @@ export default function StorefrontHeader({ navbars = [], categories = [] }) {
         <div className={styles.headerActionsNew}>
           <Link href="/oem" className={styles.oemButton}>OEM</Link>
           <Link href="#" className={styles.distributorButton}><img src="/omsons_header_icons/become-distributor-blue.svg" alt="" />Become a Distributor</Link>
-          <Link href="/under-development" className={styles.certificateButton}><img src="/omsons_header_icons/download-certificate-blue.svg" alt="" />Downloads</Link>
+          <Link href="/downloads" className={styles.certificateButton}><img src="/omsons_header_icons/download-certificate-blue.svg" alt="" />Downloads</Link>
         </div>
       </div>
       </header>

@@ -3389,3 +3389,58 @@
   }
   .footer .footerBottom .footerSocials a { width: 38px; height: 38px; }
 }
+
+/* ==========================================================================
+   Below 1024px the blue category bar docks to the bottom of the viewport
+   (the pattern already used on phones) instead of floating at top: 126px,
+   where it covered the hero image and the first cards. The desktop bar
+   above 1024px is unchanged.
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .navDesktop {
+    display: none;
+  }
+
+  .navMobile {
+    display: block;
+    position: relative;
+    padding: 0;
+  }
+
+  .siteNav,
+  .compactNav,
+  .siteNavStatic,
+  .compactNav.siteNavStatic {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    z-index: 80;
+  }
+
+  .navInner {
+    width: 100%;
+    padding: 0;
+  }
+
+  .mobileMenuToggle {
+    min-height: 48px;
+  }
+
+  .mobileMenuPanel {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    max-height: 68vh;
+    overflow-y: auto;
+    padding: 10px 0 14px;
+    background: linear-gradient(135deg, rgba(0, 79, 138, 0.98), rgba(0, 102, 176, 0.98));
+    box-shadow: 0 -12px 28px rgba(0, 50, 100, 0.22);
+  }
+
+  /* Keep the docked bar clear of the last line of the footer. */
+  .footer .footerBottomBar {
+    padding-bottom: 58px;
+  }
+}
